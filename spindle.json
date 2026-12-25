@@ -1,0 +1,16 @@
+{
+  "version": "5.6.0",
+  "name": "Overgeared Companion",
+  "identifier": "overgeared_companion",
+  "author": "Izzy",
+  "github": "https://github.com/j01463562-collab/Overgeared-Companion",
+  "homepage": "https://github.com/j01463562-collab/Overgeared-Companion",
+  "description": "Bars, skill trees, maps, music and people for the Overgeared world card.",
+  "permissions": [
+    "interceptor",
+    "generation"
+  ],
+  "entry_frontend": "dist/frontend.js",
+  "entry_backend": "dist/backend.js",
+  "frontend_assets_dir": "."
+}

@@ -1,0 +1,11 @@
+{
+  "display_name": "Overgeared Companion",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "HMS",
+  "version": "5.6.0",
+  "homePage": "https://github.com/j01463562-collab/Overgeared-Companion"
+}
