@@ -54,14 +54,14 @@ export function setPrompt(h, w, base) {
 export function hourOf(h) { const m = String((h?.real ? h.outside || h.time : h?.time) || '').match(/(\d{1,2})[:.](\d\d)\s*([ap]\.?m)?/i); if (!m) return null; let n = Number(m[1]) % 24; if (/^p/i.test(m[3] || '') && n < 12) n += 12; if (/^a/i.test(m[3] || '') && n === 12) n = 0; return n; }
 /** One walk through the chat for the things core.js doesn't count: who was seen where and when, news, sales, deeds, names that fell. */
 export function readWorld(chat) {
-  const o = { met: new Map(), news: [], traces: [], gone: new Map(), deeds: 0, big: [], ach: [], craft: new Map(), rankMoves: [], rep: [], turns: 0, last: null, spelt: [], text: '', lastText: '', firstTurn: 0, skill: new Map(), firstDay: null };
+  const o = { met: new Map(), news: [], traces: [], gone: new Map(), deeds: 0, big: [], ach: [], craft: new Map(), rankMoves: [], rep: [], turns: 0, last: null, spelt: [], text: '', lastText: '', firstTurn: 0, skill: new Map(), firstDay: null, lastIn: null };
   const T = [];
   for (let i = 0; i < (chat?.length || 0); i++) {
     const m = chat[i]; if (!m || m.is_system) continue;
     if (m.is_user) { o.turns++; continue; }
     const s = String(m.mes ?? ''); if (/^\s*\[OG CATALOG PAGE\]/.test(s)) continue;
     const h = K.readHeader(s), d = h ? today(h) : o.last;
-    if (h) { o.last = d; if (o.firstDay == null) { o.firstDay = d; o.firstTurn = o.turns; } for (const c of h.cast) { const n = c.who?.n || c.name, x = o.met.get(n) || { n, who: c.who, first: d, times: 0 }; Object.assign(x, { last: d, turn: o.turns, place: h.place.n, spot: h.parts?.[h.parts.length - 1] || '' }); x.times++; (x.where ??= new Set()).add(h.place.n); o.met.set(n, x); } }
+    if (h) { o.last = d; if (!h.real) o.lastIn = d; if (o.firstDay == null) { o.firstDay = d; o.firstTurn = o.turns; } for (const c of h.cast) { const n = c.who?.n || c.name, x = o.met.get(n) || { n, who: c.who, first: d, times: 0 }; Object.assign(x, { last: d, turn: o.turns, place: h.place.n, spot: h.parts?.[h.parts.length - 1] || '' }); x.times++; (x.where ??= new Set()).add(h.place.n); o.met.set(n, x); } }
     T.push(s); o.lastText = s.slice(-700);
     for (const q of s.matchAll(/^[ \t>*_]*\[([^\]\n[]{4,300})\][ \t*_]*$/gm)) {
       const t = q[1].trim(); let k;
@@ -84,13 +84,13 @@ const DEEP = /\b(?:dungeon|cave|cavern|crypt|tomb|mine|labyrinth|vault|catacombs
 const TOWNISH = /\b(?:inn|tavern|market|square|street|gate|smithy|forge|shop|hall|palace|castle|temple|quarter|ward|row|harbou?r|city|town|village|capital|district)\b/i;
 export function ground(h) {
   const last = (h.parts || []).slice(-2).join(' '), all = (h.parts || []).join(' ');
-  if (h.real) return 'tokyo'; if (/in transit/i.test(all)) return SEA.test(all) ? 'sea' : 'road';
+  if (h.real) return 'seoul'; if (/in transit/i.test(all)) return SEA.test(all) ? 'sea' : 'road';
   if (DEEP.test(last) && !TOWNISH.test((h.parts || []).slice(-1)[0] || '')) return 'deep';
   if (HELLISH.test(all)) return 'hell'; if (SEA.test(last)) return 'sea'; if (SKY.test(last)) return 'sky';
   if (TOWNISH.test(last)) return 'town'; if (ROAD.test(last)) return 'road'; if (WILD.test(last)) return 'wild';
   return h.known ? 'town' : 'wild';
 }
-const BASE = { town: 0.11, road: 0.065, wild: 0.04, deep: 0.03, sea: 0.055, hell: 0.055, sky: 0.05, tokyo: 0.055 };
+const BASE = { town: 0.11, road: 0.065, wild: 0.04, deep: 0.03, sea: 0.055, hell: 0.055, sky: 0.05, seoul: 0.055 };
 export const RATES = { off: 0, low: 0.42, medium: 1, high: 2.6, rare: 0.42, normal: 1, lively: 2.6 };       // the last three are version 4's names
 const pickW = (L, r) => { const t = L.reduce((a, x) => a + x[1], 0); let x = r * t; for (const [v, w] of L) { x -= w; if (x < 0) return v; } return L[L.length - 1]?.[0]; };
 const of = (L, r) => L[Math.floor(r * L.length) % L.length];
@@ -115,7 +115,7 @@ const STR = {
   hell: ['reading a contract by the light of something burning', 'queueing', 'counting heads, theirs included', "carrying water nobody asked for", 'sharing a bench with a demon', 'looking for a name on a wall'],
   sky: ['hanging from a line, whistling', 'arguing with a griffon', 'delivering post', 'falling, slowly, glider half open', "fishing off an island's edge"],
   night: ['a watchman with a lantern and a theory about boots', 'a baker outside his door, white to the elbows', 'a midwife going home the wrong way', 'two people carrying a chair, quickly', 'a lamplighter who has lost count', 'a drunk with excellent manners', "a boy who should've been in bed at nine", 'a gambler walking home without his coat', 'a nun with a ladder', 'a widow feeding somebody else\'s cat', 'a thief on his night off, or so he says', 'a cat with a fish that was somebody\'s supper'],
-  tokyo: ['a woman with a capsule-hair crease on one cheek', 'a courier who knows every lift in the ward', 'a schoolboy in an Overgeared cap', 'an old man feeding a crow', 'a salaryman asleep standing up', 'a former classmate, richer or thinner', 'a neighbour with a radish too many', 'a grandmother who asks whether that game pays', 'somebody whose voice is familiar from a dungeon'],
+  seoul: ['a woman with a capsule-hair crease on one cheek', 'a delivery rider who knows every lift in the district', 'a schoolboy in an Overgeared cap', 'an old man doing pull-ups in the park', 'a man in a suit asleep standing up', 'a former classmate, richer or thinner', 'a neighbour with one box of kimchi too many', 'a grandmother with a shopping cart who asks whether that game pays', 'somebody whose voice is familiar from a dungeon'],
 };
 /** How far the player's name has gone: 0 nobody to 5 legend. */
 export function fame(st, w, rank) {
@@ -142,23 +142,23 @@ export function meet(seed, st, x, w, { rate = 'medium', text = '', rank = null, 
     const e = E.find(([a, z]) => arc >= a && arc <= z); if (!e) continue;
     const at = e[2].some((q) => S.has(q)), k = x.met.get(n), long = k && day != null && k.last != null && (day - k.last > 14 || !k.where.has(h.place.n)), player = m === 'A';
     let q = 0;
-    if (g === 'tokyo') q = at ? 3 : 0;
+    if (g === 'seoul') q = at ? 3 : 0;
     else if (at) q = m === 'G' ? 0.35 : m === 'R' ? 2.2 : m === 'A' ? 1.6 : m === 'S' ? 1 : 2.6;
     else if (h.real) q = 0;
     else if (m === 'A') q = g === 'town' || g === 'road' ? 0.16 : 0.13; else if (m === 'R') q = g === 'road' ? 0.5 : g === 'town' ? 0.12 : 0.08;
     if (!q) continue;
     if (h.known && !at && g === 'town' && player === false && m !== 'R') continue;
-    if (at && (m === 'T' || m === 'S') && g !== 'town' && g !== 'hell' && g !== 'sky' && g !== 'tokyo') q = 0.3;       // townsfolk leave their street, but not often
+    if (at && (m === 'T' || m === 'S') && g !== 'town' && g !== 'hell' && g !== 'sky' && g !== 'seoul') q = 0.3;       // townsfolk leave their street, but not often
     if (late && (m === 'T' || m === 'S' || m === 'G')) q *= 0.25;                                                  // good people are asleep
     if (long) q *= mul > 2 ? 4 : 3.2; else if (k && !long) q *= 0.4;
     C.push([{ n, m, doing, who, again: long ? k : null }, q]);
   }
-  const strangers = { town: 9, road: 22, wild: 26, deep: 26, sea: 16, hell: 8, sky: 12, tokyo: 14 }[g] * (mul > 2 ? 0.6 : mul < 1 ? 1.6 : 1); C.push([null, strangers]);
+  const strangers = { town: 9, road: 22, wild: 26, deep: 26, sea: 16, hell: 8, sky: 12, seoul: 14 }[g] * (mul > 2 ? 0.6 : mul < 1 ? 1.6 : 1); C.push([null, strangers]);
   const c = pickW(C, r()), f = fame(st, w, rank), known = r() < [0.02, 0.12, 0.25, 0.5, 0.75, 0.95][f];
   const kind = c?.m === 'G' ? 'afar' : pickW(c?.again ? [['pass', 15], ['words', 35], ['meet', 35], ['want', 15]] : [['pass', 44], ['words', 30], ['meet', 15], ['want', 11]], r());
   const o = { t: turn, d: day, p: h.place.n, g, kind, known, n: c?.n || '' };
   if (c) { if (c.again) o.again = { p: c.again.place, d: c.again.last, times: c.again.times }; o.doing = c.doing; o.who = c.who; }
-  else if (g === 'tokyo') { o.who = of(STR.tokyo, r()); o.doing = of(STR.say, r()); }
+  else if (g === 'seoul') { o.who = of(STR.seoul, r()); o.doing = of(STR.say, r()); }
   else if (g === 'town' && r() < 0.62) { o.who = of(late ? STR.night : STR.who, r()); o.doing = of(STR.say, r()); }
   else { const lv = Math.max(3, Math.round((h.lv || 1) * (0.6 + r() * 0.9) + (r() < 0.12 ? 100 : 0))); o.n = of(STR.pn, r()); o.pl = true; o.who = `a player nobody knows, ${of(STR.cl, r())}, Lv ${lv}`; o.doing = `${of(STR[g] || STR.road, r())}; ${of(STR.mood, r())}`; }
   w.meets.push(o); if (w.meets.length > 60) w.meets.splice(0, w.meets.length - 60); return o;
@@ -313,8 +313,8 @@ export function raidLine(h, seed) { const o = raidOf(h); if (!o) return ''; cons
 
 // ---------------------------------------------------------------- the story on its dates
 /** What the calendar brings this turn. Events before the campaign's first day count as past. */
-export function clock(st, x, w) {
-  const h = st.head, now = today(h); if (!h || now == null) return null;
+export function clock(st, x, w, { ahead = 0, phone = false } = {}) {
+  const h = st.head, day = today(h), now = day == null ? null : day + ahead; if (!h || now == null) return null;
   w.from ??= now; if (Math.abs((x.firstDay ?? w.from) - w.from) > 1) { w.from = x.firstDay; w.told = {}; }     // another opening was picked
   const turn = x.turns, o = { now, arc: arcOf(now), due: null, next: null, live: [] };
   const fresh = (k) => w.told[k] == null || w.told[k] === turn;
@@ -323,6 +323,7 @@ export function clock(st, x, w) {
     if (d0 > now) { o.next ??= { i, t, a, in: d0 - now }; break; }
     if (d0 >= w.from && !o.due && fresh(`${i}b`)) o.due = { i, end: false };
     else if (d1 <= now && !o.due && fresh(`${i}e`)) o.due = { i, end: true };
+    if (phone) { o.due = null; for (const [k, d] of [[`${i}b`, d0], [`${i}e`, d1]]) if (d <= now && d >= w.from) w.told[k] ??= turn; }      // out there it comes over the phone, and only what everybody saw
     if (d0 <= now && d1 > now) o.live.push(i);
   }
   if (o.due) {
@@ -336,7 +337,7 @@ const dot = (s) => (/[.!?)”"]$/.test(s) ? s : `${s}.`);
 const FORM = { W: 'Print it once, inside the story, as its own line: [World message: …]', R: 'Print it once as [Region news, place: …] if it would be heard here, else let somebody bring it', F: 'It has no window: a forum headline, a rumour at the next table', S: 'Nobody is told. At most one small odd sign, far off' };
 export function clockPrompt(c, st, x, w, seed, more = {}) {
   if (!c) return '';
-  const h = st.head, L = [`Today is ${dateText(c.now)}, ${season(c.now)}, by the canon calendar arc OG-${String(c.arc).padStart(2, '0')}${h.arc && h.arc !== c.arc ? ` (the header says OG-${String(h.arc).padStart(2, '0')}; let the Arc line follow the date)` : ''}; ${ratio(c.now)} days here are one outside`];
+  const h = st.head, L = [`${h.real ? 'In Satisfy it is' : 'Today is'} ${dateText(c.now)}, ${season(c.now)}, by the canon calendar arc OG-${String(c.arc).padStart(2, '0')}${h.arc && h.arc !== c.arc ? ` (the header says OG-${String(h.arc).padStart(2, '0')}; let the Arc line follow the date)` : ''}; ${ratio(c.now)} days here are one outside`];
   if (more.sky) L.push(`Sky, unless the scene has already said otherwise: ${more.sky.t}${more.sky.roof ? ', heard from indoors' : ''}`);
   if (more.feast) L.push(`TODAY IS A FEAST, ${more.feast[2]}: ${more.feast[5]}. Eaten: ${more.feast[6]}`); else if (more.soon) L.push(`${more.soon.f[2]} is ${more.soon.in === 1 ? 'tomorrow' : `in ${more.soon.in} days`}; people are getting ready`);
   if (c.due) {
@@ -358,14 +359,16 @@ export function decide(seed, st, x, w, opt = {}) {
   const h = st.head, text = opt.text || '', id = opt.chat ?? String(seed).split('|')[0], k = `${x.turns}|${Math.floor(K.rng(text)() * 1e9)}`;
   if (w.now?.t === x.turns && (w.now.k == null || w.now.k === k)) return w.now;
   const back = (L) => L.filter((m) => m.t < x.turns); w.meets = back(w.meets); w.calls = back(w.calls ?? []); w.odd = back(w.odd ?? []); for (const o of [w.told, w.traces]) for (const q of Object.keys(o)) if (o[q] >= x.turns) delete o[q];   // turns taken back
-  const set = settingsOf(h, w, opt.base), rate = opt.rate ?? set.people, off = RATES[rate] === 0, rank = myRank(st, x, w), day = today(h), c = opt.clock === false ? null : clock(st, x, w);
+  const set = settingsOf(h, w, opt.base), rate = opt.rate ?? set.people, off = RATES[rate] === 0, rank = h.real && x.lastIn == null && !(h.classes || []).length ? null : myRank(st, x, w), day = today(h);
+  let c = opt.clock === false ? null : clock(st, x, w, { ahead: h.real ? Math.floor(opt.drift || 0) : 0, phone: !!h.real });
+  const more = opt.more?.(c) || {}; if (c && more.day > c.now) c = clock(st, x, w, { ahead: more.day - day, phone: true });          // the player lets time go by: the whole line speaks of the day it leads to
   const at = here(id, st, x, w, { text, people: off ? 'off' : 'medium' }), m = meet(seed, st, x, w, { rate, text, rank, skip: at?.in.map((p) => p.n) || [] });
-  const mail = m || c?.due || opt.calls === false ? null : call(seed, st, x, w, { contact: set.contact, text }), arc = h.arc || 1, feast = feastAt(day, arc), sky = weather(id, h, day);
+  const mail = m || c?.due || more.busy || opt.calls === false ? null : call(seed, st, x, w, { contact: set.contact, text }), arc = h.arc || 1, feast = h.real ? null : feastAt(day, arc), sky = weather(id, h, day);
   const quiet = c && !c.due && !m && !mail, bit = quiet ? small(seed, st, x, w, c.now, set.news) : '', odd = quiet && !bit ? oddity(seed, st, x, w, { news: set.news, text }) : null;
   const ev = c?.due && !c.due.end ? `\n[Event: ${EVENTS[c.due.i][0]}]` : '', fe = feast && ground(h) === 'town' ? `\n[OG-CLOCK, a feast today: ${feast[2]}. Never print this line.]` : '';
   const rk = rank == null || opt.clock === false ? '' : ` [OG-RANK, silent: the player's world rank is ${rank.toLocaleString('en-US')}, ${w.pub === false ? `shown to everybody as Anonymous ${anonNo(w, id)}; nobody knows it's them` : 'shown under their name'}. It goes into the Standing line and moves only when this number does. Never print this line.]`;
-  const scan = [setPrompt(h, w, opt.base), meetPrompt(m, day) + ev, herePrompt(at), callPrompt(mail)].filter(Boolean).join('\n') + fe;
-  return (w.now = { t: x.turns, k, m, at, mail, odd: odd?.n || null, due: c?.due ? { i: c.due.i, end: c.due.end } : null, scan, note: clockPrompt(c, st, x, w, seed, { sky, feast, soon: feast ? null : feastSoon(day, arc, 4), small: bit, odd, story: set.story }) + rk });
+  const scan = [setPrompt(h, w, opt.base), meetPrompt(m, day) + ev, herePrompt(at), callPrompt(mail), more.scan].filter(Boolean).join('\n') + fe;
+  return (w.now = { t: x.turns, k, m, at, mail, odd: odd?.n || null, due: c?.due ? { i: c.due.i, end: c.due.end } : null, scan, note: clockPrompt(c, st, x, w, seed, { sky, feast, soon: feast || h.real ? null : feastSoon(day, arc, 4), small: bit, odd, story: set.story }) + rk , aside: more.note || '' });
 }
 // ---------------------------------------------------------------- the unified ranking
 export const eraOf = (arc) => ERAS.find(([a, z]) => arc >= a && arc <= z) || ERAS[0];
@@ -375,7 +378,7 @@ export function placeFor(lv, arc) {
   for (let i = 1; i < R.length; i++) { const a = R[i - 1], b = R[i]; if (lv > b[2]) { const t = a[2] === b[2] ? 0 : (a[2] - lv) / (a[2] - b[2]); return Math.max(a[0] + 1, Math.round(Math.exp(Math.log(a[0]) + t * (Math.log(b[0]) - Math.log(a[0]))))); } }
   const z = R[R.length - 1], k = 11 * Math.max(1, z[2] / 225), p = z[0] * Math.exp((z[2] - lv) / k); return Math.round(Math.min(p, 1.94e9 - lv * 3e6));
 }
-export const isPlayer = (h) => !!h && !/\bnpc\b|\b(?:demon|dragon|god|goddess|spirit|beast|elf|orc|vampire) (?:born|native|by birth)|\bborn (?:inside|in Satisfy)\b/i.test(`${h.about} ${h.classLine}`) && !(h.me && h.me.h && h.me.h[0] === 'N');
+export const isPlayer = (h) => !!h && !/\bnpc\b|\b(?:demon|dragon|god|goddess|spirit|beast|elf|orc|vampire) (?:born|native|by birth)|\bborn (?:inside|here|in there|in Satisfy)\b|\bone life\b/i.test(`${h.about} ${h.classLine}`) && !(h.me && h.me.h && h.me.h[0] === 'N');
 const cleanN = (n) => n.replace(/ the ranker$/, '');
 /** The saved place moves only after something that would be told: a story checkpoint, a great deed, ten levels. */
 export function myRank(st, x, w) {
@@ -406,7 +409,7 @@ export const seenNames = (x, L) => { const t = norm(x.text); return new Set(L.fi
 // ---------------------------------------------------------------- the map that starts nearly empty
 /** Names of places the player may know: been there, heard of it in the story, next door to where they started, and the four names everybody knows. */
 export function knownPlaces(PLACES, st, x) {
-  const o = new Set(st.visited), t = norm(x.text), from = st.first?.place, WORLDKNOWN = /^(?:Patrian|Winston|Reinhardt|Titan|Rolling and the Vatican|Two worlds|Shinjuku|Nagamine house)$/;
-  for (const p of PLACES) { if (o.has(p.n)) continue; if (WORLDKNOWN.test(p.n) || (from && p.m === from.m && Math.hypot(p.x - from.x, (p.y - from.y) * 0.75) < (p.m === 'satisfy' ? 9 : 14))) o.add(p.n); else for (const k of [p.n, ...(p.k || [])]) { const q = norm(k); if (q.length > 3 && t.includes(q) && new RegExp(`(?:^|[^a-z])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z])`).test(t)) { o.add(p.n); break; } } }
+  const o = new Set(st.visited), t = norm(x.text), from = st.first?.place, WORLDKNOWN = /^(?:Patrian|Winston|Reinhardt|Titan|Rolling and the Vatican|Two worlds|Gangnam|Incheon Airport)$/, told = new Set((st.homes || []).map((x) => norm(x.n)));
+  for (const p of PLACES) { if (o.has(p.n)) continue; if (p.h && !p.pub) { if (told.has(norm(p.n))) o.add(p.n); continue; } if (WORLDKNOWN.test(p.n) || (from && p.m === from.m && Math.hypot(p.x - from.x, (p.y - from.y) * 0.75) < (p.m === 'satisfy' ? 9 : p.m === 'world' ? 2 : 14))) o.add(p.n); else for (const k of [p.n, ...(p.k || [])]) { const q = norm(k); if (q.length > 3 && t.includes(q) && new RegExp(`(?:^|[^a-z])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z])`).test(t)) { o.add(p.n); break; } } }
   return o;
 }

@@ -39,7 +39,7 @@ const MAKE = {
 export function mix({ ground, roof, sky, hour, fight, spot } = {}) {
   const o = {}, night = hour != null && (hour >= 21 || hour < 5); if (!ground) return o;
   const inn = /\b(?:inn|tavern|bar|restaurant|canteen|feast|hall|market|square|theatre|arena|stadium)\b/i.test(spot || ''), fire = /\b(?:smithy|forge|hearth|kitchen|inn|tavern|camp)\b/i.test(spot || ''), dim = roof ? 0.35 : 1;
-  if (ground === 'tokyo') o.city = roof ? 0.3 : 0.6; if (ground === 'hell') o.hell = 0.7; if (ground === 'deep') o.drips = 0.6; if (ground === 'sea') o.sea = 0.7;
+  if (ground === 'seoul') o.city = roof ? 0.3 : 0.6; if (ground === 'hell') o.hell = 0.7; if (ground === 'deep') o.drips = 0.6; if (ground === 'sea') o.sea = 0.7;
   if (ground === 'sky') o.wind = 0.5; if ((ground === 'town' && !night) || inn) o.crowd = inn ? (night ? 0.45 : 0.55) : 0.28; if (fire) o.fire = 0.45;
   if (ground !== 'deep') { if (sky === 'rain' || sky === 'storm') o.rain = 0.6 * dim; if (sky === 'storm') o.thunder = 0.7 * (roof ? 0.6 : 1); if (['wind', 'blizzard', 'sand'].includes(sky)) o.wind = Math.max(o.wind || 0, 0.6 * dim); }
   if (!roof && !o.rain && !o.wind && ['wild', 'road', 'town'].includes(ground)) { if (night) o.crickets = 0.5; else if (ground !== 'town' && hour != null && sky !== 'snow') o.birds = 0.4; }

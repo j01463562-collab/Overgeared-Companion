@@ -1,4 +1,4 @@
-// shared/backend.js
+// lumi/shared/backend.js
 var kept = /* @__PURE__ */ new Map(), waiting = /* @__PURE__ */ new Map(), nr = 0, key = (u, c) => `${u || ""}|${c}`, file = (c) => `chats/${String(c).replace(/[^A-Za-z0-9_-]/g, "_")}.json`;
 spindle.onFrontendMessage(async (m, user, session) => {
   let answer = (o) => spindle.sendToFrontend({ t: "answer", id: m.id, ...o }, user, session ? { frontendSessionId: session } : void 0);

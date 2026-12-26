@@ -7,14 +7,14 @@ Unofficial, free fan work for private use. *Overgeared* was written by Park Saen
 - **Key visuals:** Anime Corner and Anime Trending.
 - **Fan art of Overgeared's own people:** the fan art pages of wuxiaworld.com, artists below.
 - **Look-alike art:** pictures by other artists of other characters, chosen because they look like people nobody has drawn. The artists have nothing to do with this project and haven't endorsed it. Each one is named below, with a link to where the picture comes from.
-- **Maps** of Satisfy, Japan and Tokyo and the guild crests: drawn for this extension.
+- **Maps** of Satisfy, Korea and Seoul and the guild crests: drawn for this extension.
 - **Facts:** the novel first, then the wiki, then the anime. Text is in our own words.
 
 **Please don't repost, sell or upload these pictures anywhere.** They belong to the people below. If you like one, follow its link and tell the artist. If you own a picture and want it gone, delete the file; the extension then shows a letter instead.
 
 ## Music
 
-All 146 pieces were written for this extension; none is taken from the anime, a game or a film. They were played by a program (its scores are in the build folder) on these free recordings of real instruments:
+All 149 pieces were written for this extension; none is taken from the anime, a game or a film. They were played by a program (its scores are in the build folder) on these free recordings of real instruments:
 
 - **Sonatina Symphonic Orchestra** by Mattias Westlund and contributors, in the edition of Peter Eastman: strings, winds, brass, percussion, choir. Creative Commons Sampling Plus 1.0. The church organ in it was recorded by Nicholas Appleton.
 - **Versilian Studios Chamber Orchestra 2, Community Edition** (Versilian Studios, Sam Gossner; organ by Simon Dalzell). CC0.
@@ -41,6 +41,8 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Aden: anbe yoshirou, http://i2.pixiv.net/img-original/img/2015/01/06/01/13/23/48018853_p0.jpg, https://safebooru.donmai.us/posts/1895304
 - Adon: takurada, https://www.pixiv.net/artworks/133107429, https://safebooru.donmai.us/posts/9848053
 - Advent of Silence: shimizu en, https://www.pixiv.net/artworks/126991939, https://safebooru.donmai.us/posts/8823690
+- Adèle: gardavwar, https://www.pixiv.net/artworks/80125644, https://safebooru.donmai.us/posts/4192985
+- Ahn Taeri: joe kasumi, https://www.pixiv.net/artworks/148354736, https://safebooru.donmai.us/posts/12559291
 - Aileen: blondynkitezgraja, https://www.pixiv.net/artworks/111590069, https://safebooru.donmai.us/posts/11601586
 - Alanta: sayasushiswag, https://x.com/SayaSushiSwag/status/1979343551319412759, https://safebooru.donmai.us/posts/11373628
 - Albert: christian sloan hall, https://twitter.com/hall_sloan/status/1860296298395472340, https://safebooru.donmai.us/posts/10315687
@@ -59,7 +61,6 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Ansel Roth: konpeitou, https://www.pixiv.net/artworks/90339803, https://safebooru.donmai.us/posts/7358852
 - Ansgar Toft: jasdavi, https://twitter.com/jasdavi/status/1702319993269178687, https://safebooru.donmai.us/posts/6683241
 - Antrino: baozha mianhua ye, https://www.xiaohongshu.com/explore/65ef1b12000000001400579f, https://safebooru.donmai.us/posts/7711641
-- Aoi: rnna, https://twitter.com/rnna_7/status/1794230254703415662, https://safebooru.donmai.us/posts/9365319
 - Aoife Ellery, Lady Cinder: bw usagi, https://bwubwuart.tumblr.com/post/158362049142, https://safebooru.donmai.us/posts/11776232
 - Apollo: akningovo, https://x.com/Akningovo/status/1710365286300602568, https://safebooru.donmai.us/posts/12785919
 - Apprentice Odo: wu, https://www.pixiv.net/artworks/99366387, https://safebooru.donmai.us/posts/9093261
@@ -74,10 +75,13 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Astaroth: letmedomything3, https://twitter.com/letmedomything3/status/1798229997968392430, https://safebooru.donmai.us/posts/8052735
 - Asura (Monster): mabo9317, https://www.pixiv.net/artworks/122348903, https://safebooru.donmai.us/posts/8830849
 - Asura the god: sahi00000, https://twitter.com/sahi00000/status/1612017918530981888, https://safebooru.donmai.us/posts/10704777
+- Aunt Galya: patrick ganas, https://twitter.com/patrick_ganas/status/1876602052387938420, https://safebooru.donmai.us/posts/9919464
 - Aunt Korri: gittanart, https://twitter.com/gittanart/status/1890872324380926215, https://safebooru.donmai.us/posts/8888531
 - Aunt Philippa Butin: mitchinlearning, https://x.com/mitchinlearning/status/2071812944867074105, https://safebooru.donmai.us/posts/12476766
 - Auntie Gom: hiro, https://twitter.com/hiro_indk/status/860141760122454017, https://safebooru.donmai.us/posts/5809892
+- Auntie Rim: achan, https://x.com/vv10031_kiseki/status/1573432933427576832, https://safebooru.donmai.us/posts/11455384
 - Aurelio Fox: elto 0079, https://www.pixiv.net/artworks/81663276, https://safebooru.donmai.us/posts/3941491
+- Bae Sori: iluka, https://www.pixiv.net/artworks/77777460, https://safebooru.donmai.us/posts/3684827
 - Baek Dong-ha: xi zhang, https://zhangxii.artstation.com/projects/6AW66, https://safebooru.donmai.us/posts/3399350
 - Baget: dongho kang, https://www.artstation.com/artwork/oOwRzB, https://safebooru.donmai.us/posts/12338609
 - Bain: muyihui, https://muyihui.lofter.com/post/363820_12e0ceaf4, https://safebooru.donmai.us/posts/11413385
@@ -90,6 +94,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Baron Butin: bamcream, https://www.pixiv.net/artworks/104042944, https://safebooru.donmai.us/posts/10042269
 - Basara: woonight, https://twitter.com/woonight_/status/1891446841578848358, https://safebooru.donmai.us/posts/8949085
 - Basque: nablange, https://twitter.com/nablange/status/1292279693475893251, https://safebooru.donmai.us/posts/7806501
+- Batbayar: ununtied, https://twitter.com/_Ununtied/status/555578343928512512, https://safebooru.donmai.us/posts/12786744
 - Beiga: sa1k0p, https://twitter.com/OJI_157/status/2005974588396822820, https://safebooru.donmai.us/posts/10620586
 - Beleth: rinotuna, https://x.com/rinotuna/status/2030356382554493397, https://safebooru.donmai.us/posts/10925297
 - Beletra: klamol, https://twitter.com/Klamol_/status/1987442710861758504, https://safebooru.donmai.us/posts/10256828
@@ -100,6 +105,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Beoris: spindlesong, https://twitter.com/AidenR0/status/1492164293407690758, https://safebooru.donmai.us/posts/7865085
 - Bera: greenteaa, https://www.pixiv.net/artworks/41240490, https://safebooru.donmai.us/posts/6383525
 - Berith: cawasemi teu, https://www.pixiv.net/artworks/91454779, https://safebooru.donmai.us/posts/5033196
+- Bernadette: lanaposting, https://x.com/lana_posting/status/2081907121470185588, https://safebooru.donmai.us/posts/11935895
 - Berta: aruka, https://x.com/alka_p1/status/2058488326861238599, https://safebooru.donmai.us/posts/11447949
 - Bethell: cognacbear, https://twitter.com/cognacbear/status/1570826386063134720, https://safebooru.donmai.us/posts/6293904
 - Bettany Crook: carol cao, https://jiduquemidexiaocaocao.lofter.com/post/1fe4673c_2b5fd2519, https://safebooru.donmai.us/posts/5840118
@@ -121,6 +127,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Bobbin: elizabeth, https://www.instagram.com/strwbmoth/p/CwDyFB6PQCO/, https://safebooru.donmai.us/posts/8297717
 - Bocard: shuirun qingping, https://www.pixiv.net/artworks/108706111, https://safebooru.donmai.us/posts/7215892
 - Boris: asteroid ill, https://www.pixiv.net/artworks/137736058, https://safebooru.donmai.us/posts/10322780
+- Boss Gu: artist unknown, https://yanineko-anime.com/, https://safebooru.donmai.us/posts/12473130
 - Botis: bairizuomeng, https://twitter.com/bbbblebbbbb/status/1848946323204030681, https://safebooru.donmai.us/posts/9428760
 - Boutian: kgeroua, https://twitter.com/myss7777/status/2008398895349657806, https://safebooru.donmai.us/posts/10564165
 - Brannoch Ule: where hao, https://twitter.com/WHERE_HAO/status/993743168137904128, https://safebooru.donmai.us/posts/7362674
@@ -179,6 +186,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Clover: ema3, https://ema3art.tumblr.com/post/746460657677942784, https://safebooru.donmai.us/posts/8123363
 - Coachman Gree: liulianjingrua, https://twitter.com/liulianjingrua/status/1958419257848717346, https://safebooru.donmai.us/posts/10271601
 - Collina: hima, https://twitter.com/hima0jin/status/1545769676646494209, https://safebooru.donmai.us/posts/6209994
+- Constance Smith: nia, https://safebooru.donmai.us/posts/8667935
 - Constanza Brine: francisco mon, https://twitter.com/franmm127/status/1823493792147583417, https://safebooru.donmai.us/posts/7997486
 - Cook Dal-su: port, https://www.pixiv.net/artworks/112348732, https://safebooru.donmai.us/posts/6901209
 - Corin Vale: artist unknown, https://drive.google.com/file/d/1q2EJw_6Z06oJVrCQRl7KWggsluFdhBA-/view?usp=drive_link, https://safebooru.donmai.us/posts/8806236
@@ -194,6 +202,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Dais: fluffkaiser, https://safebooru.donmai.us/posts/11895617
 - Dalina: muraicchi, https://www.pixiv.net/artworks/64704577, https://safebooru.donmai.us/posts/3802347
 - Dame Hortense Bell: qi dongye yu, https://twitter.com/Mantangfeng_/status/1737032053055771039, https://safebooru.donmai.us/posts/7008417
+- Damian's Mother: artist unknown, https://kanokari-official.com/1st/character/, https://safebooru.donmai.us/posts/9754959
 - Damian's Sakura Guild: matsunaka hiro, http://i2.pixiv.net/img10/img/blackey/33883669.png, https://safebooru.donmai.us/posts/1367771
 - Dantalian: microw, https://twitter.com/whitecrowball/status/1643213240485416962, https://safebooru.donmai.us/posts/6959078
 - Dante: ctkcave, https://ctkcave.tumblr.com/post/111366165256, https://safebooru.donmai.us/posts/10248356
@@ -217,13 +226,17 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Dogan Ash: o natsuo88, https://twitter.com/o_natsuo88/status/1662834735310307328, https://safebooru.donmai.us/posts/6995776
 - Dolce the black magician: yhmncycz, https://www.xiaohongshu.com/explore/683686d9000000002002b653?xsec_token=ABDAGFZ9yvvStAMaY_4Scej23lMGswwfXQeFB6nEyKNwM=, https://safebooru.donmai.us/posts/12109207
 - Dolce the miner: mugen no sudadokei, https://twitter.com/Mugennosuna01/status/1901963375195930848, https://safebooru.donmai.us/posts/9235229
+- Dolores: misawa hiroshi, https://www.pixiv.net/artworks/4781675, https://safebooru.donmai.us/posts/10507829
 - Domiri: hinata, https://www.pixiv.net/artworks/92670705, https://safebooru.donmai.us/posts/5757100
 - Domotan: miyu kiyu, https://twitter.com/miyu_kiyu/status/2016273010647298177, https://safebooru.donmai.us/posts/10685265
+- Dona Célia: vivi llain, https://x.com/vivi_llain/status/2091264980981330268, https://safebooru.donmai.us/posts/12139361
 - Dorrit Vane: pluvium grandis, https://x.com/PluviumG/status/1850211153139613889, https://safebooru.donmai.us/posts/12790029
 - Dot Ferrow: gosari draw, https://x.com/gosari_draw/status/2103141678609744307, https://safebooru.donmai.us/posts/12253215
 - Dowager Celiane: izei1337, https://twitter.com/izei1337/status/2012572889594188206, https://safebooru.donmai.us/posts/10631553
+- Doña Montserrat: naramura, https://www.4gamer.net/games/657/G065762/20230909009/, https://safebooru.donmai.us/posts/9118534
 - Dr. Naomi Feld: p, https://www.pixiv.net/artworks/85794464, https://safebooru.donmai.us/posts/12355658
 - Drain: xiayimo, https://www.rednote.com/discovery/item/6b14e316000000001201e680?xsec_token=CBWx6yJ51tW-l_amhHOiKs6fMncLvEo0kgWeCwaWvfmFs=, https://safebooru.donmai.us/posts/12742458
+- Dre: st31010, https://x.com/st31010/status/1732376869566292279, https://safebooru.donmai.us/posts/9267940
 - Drew: wu, https://www.pixiv.net/artworks/101400087, https://safebooru.donmai.us/posts/9099110
 - Du Baeryong: mr goblin, https://www.pixiv.net/artworks/92555288, https://safebooru.donmai.us/posts/11635963
 - Duka: townoise, https://www.pixiv.net/artworks/122808879, https://safebooru.donmai.us/posts/8210000
@@ -232,6 +245,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Duke Kelpato: cluseller, https://cluseller.tumblr.com/post/188227047767/おっさん, https://safebooru.donmai.us/posts/4222637
 - Duke Ulbeos: arowana2111, https://twitter.com/arowana2111/status/1801479571067572514, https://safebooru.donmai.us/posts/7802155
 - Dulandal: cg gs6, https://twitter.com/cg_gs6/status/1686306971224612864, https://safebooru.donmai.us/posts/7676488
+- Dutch: o natsuo88, https://twitter.com/o_natsuo88/status/1668740754016206848, https://safebooru.donmai.us/posts/6877306
 - Earl Baron: redsakaone, https://twitter.com/redsakaone/status/1419928168220086273, https://safebooru.donmai.us/posts/10210788
 - Earl Dolce: rezia, https://twitter.com/yura_chuu/status/1484512630450446340, https://safebooru.donmai.us/posts/8766546
 - Earl Pedro: sa1k0p, https://x.com/OJI_157/status/2021556281342087464, https://safebooru.donmai.us/posts/10945473
@@ -251,10 +265,12 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Elemental King of Light: yureith, https://www.pixiv.net/artworks/101276386, https://safebooru.donmai.us/posts/8154996
 - Elemental King of Water: kyu yong eom, https://foundation.app/@KYUYONGEOM/foundation/84818, https://safebooru.donmai.us/posts/6223494
 - Elemental King of Wind: nurikabe, https://www.pixiv.net/artworks/109978580, https://safebooru.donmai.us/posts/6499060
+- Elif: tadano yukiko, https://x.com/aoiykk/status/2085307845290213438, https://safebooru.donmai.us/posts/11936524
 - Eligos: shousuke, https://www.pixiv.net/artworks/61531278, https://safebooru.donmai.us/posts/5505344
 - Elizabeth: nekomugiharu, https://twitter.com/09ra_19ra/status/2003301334343385422, https://safebooru.donmai.us/posts/10476835
 - Elnithana: the antin, https://www.pixiv.net/artworks/146979265, https://safebooru.donmai.us/posts/11995636
 - Emeric Vantongeren: chorefuji, http://gwtf.web.fc2.com/img/ori/ori_700.jpg, https://safebooru.donmai.us/posts/12034341
+- Emre and Zeynep: yoko.u, https://twitter.com/sc_ome/status/1211969364624195585, https://safebooru.donmai.us/posts/12006272
 - Enoch: teemi, https://www.pixiv.net/artworks/95284197, https://safebooru.donmai.us/posts/10031784
 - Enthusiastic Shot: draugnut, https://twitter.com/draugnut/status/1550112238790651904, https://safebooru.donmai.us/posts/5526896
 - Eruas: miyu kiyu, https://twitter.com/miyu_kiyu/status/2001037534399176906, https://safebooru.donmai.us/posts/10442945
@@ -296,11 +312,13 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Gilly Marrow: nozawa, https://www.pixiv.net/artworks/139510992, https://safebooru.donmai.us/posts/10626320
 - Gis: pigeon666, https://twitter.com/Angry82pigeon/status/1427318391237316609, https://safebooru.donmai.us/posts/4735766
 - Glant: rinotuna, https://rinotuna.artstation.com/projects/o2oybW, https://safebooru.donmai.us/posts/5525342
+- Go Taeho: panqlao, https://twitter.com/Pan_CCP/status/1633943389107367936, https://safebooru.donmai.us/posts/6157228
 - Goldhit: dekopoko, https://x.com/Kotoritoq/status/1885945373690409249, https://safebooru.donmai.us/posts/12229548
-- Goro Tachibana: krabat, https://x.com/Krabat__/status/2089980856450662611, https://safebooru.donmai.us/posts/12025855
 - Gorose: chun, https://x.com/gesusuzume/status/1914977183740879239, https://safebooru.donmai.us/posts/11626685
 - Goshar: soono, https://www.pixiv.net/artworks/93415816, https://safebooru.donmai.us/posts/7499324
 - Grandfather Gorm: chens art, https://guixinchen.artstation.com/projects/JenVJd, https://safebooru.donmai.us/posts/6207103
+- Grandfather Shin: furumi showichi, https://twitter.com/hasendow/status/1285125445331980289, https://safebooru.donmai.us/posts/4233928
+- Grandfather Sokolov: itou satoshi, https://twitter.com/munimunidenchi/status/1924852251698593956, https://safebooru.donmai.us/posts/9443243
 - Grandmother Baek: john su, http://johnsu.deviantart.com/art/Obaasan-266517349, https://safebooru.donmai.us/posts/1140736
 - Granny Slop: qi dongye yu, https://twitter.com/Mantangfeng_/status/1736832411517038650, https://safebooru.donmai.us/posts/7008403
 - Gray Bear: townoise, https://www.pixiv.net/artworks/124084964, https://safebooru.donmai.us/posts/8399626
@@ -319,6 +337,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Guseha: m., https://twitter.com/_emudotto/status/1972245479703654882, https://safebooru.donmai.us/posts/10042568
 - Gust Ranger: arowana2111, https://twitter.com/arowana2111/status/1797389848497807388, https://safebooru.donmai.us/posts/7811015
 - Guy: asipili, https://www.pixiv.net/artworks/9230595, https://safebooru.donmai.us/posts/740298
+- Gwen: hanasaki774, https://www.pixiv.net/artworks/114094148, https://safebooru.donmai.us/posts/6968611
 - Gwon the Tall: mossacannibalis, https://twitter.com/mossacannibalis/status/1522572873327849474, https://safebooru.donmai.us/posts/6025368
 - Ha Ye-jin: sam yang, https://twitter.com/samdoesarts/status/1737882458547220993, https://safebooru.donmai.us/posts/7030545
 - Haegak and the War God's followers: kita senri, https://senri-kita.sakura.ne.jp/scribble/pictures/hash.jpg, https://safebooru.donmai.us/posts/10671827
@@ -329,6 +348,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Haksen: ea ateu, https://twitter.com/irt_5433/status/1393469748994666497, https://safebooru.donmai.us/posts/7133416
 - Halle: faxparduo, https://x.com/faxparduo/status/2036390521204351357, https://safebooru.donmai.us/posts/11255133
 - Haltez: lunacle, https://www.pixiv.net/artworks/74902641, https://safebooru.donmai.us/posts/3517841
+- Han Ryeowon: mizoshi-x, https://www.pixiv.net/artworks/143273771, https://safebooru.donmai.us/posts/11117529
 - Han Woochan: hmmnam11, https://x.com/HMMNAM11/status/2075653342102192360, https://safebooru.donmai.us/posts/11850575
 - Han of the Seventh Lantern: gonggye hs, https://x.com/gonggye_hs/status/2042216864806502835, https://safebooru.donmai.us/posts/11129734
 - Hangyeol: bifuteki, https://twitter.com/bbdd029/status/1824459036559089841, https://safebooru.donmai.us/posts/8062920
@@ -375,12 +395,14 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Huo Jin: yishangui, https://shanhunde.lofter.com/post/1f0ae8da_1cd3fe18c, https://safebooru.donmai.us/posts/8238612
 - Hwang Gildong: suzaku, https://www.pixiv.net/artworks/112530396, https://safebooru.donmai.us/posts/6900107
 - Hwang Gildong the Sixth: sasi mozzi1, https://twitter.com/sasi_mozzi1/status/1729845967820607849, https://safebooru.donmai.us/posts/7224177
+- Hyesu: zaofeng, https://www.pixiv.net/artworks/152698899, https://safebooru.donmai.us/posts/12665362
 - Ian: ilion, https://x.com/ilion054/status/2092904257196617968, https://safebooru.donmai.us/posts/12084065
 - Ifrit: paul scott canavan, https://paulscottcanavan.artstation.com/projects/JQ8WR, https://safebooru.donmai.us/posts/7748269
 - Ikonikoski: mytea, https://www.pixiv.net/artworks/122524953, https://safebooru.donmai.us/posts/10495463
 - Ilvane of the Withered Grove: nekoln, https://twitter.com/rusino_mu/status/1538615448131936256, https://safebooru.donmai.us/posts/5445917
 - Ilya Brandt: ctkcave, https://ctkcave.tumblr.com/post/102379735776, https://safebooru.donmai.us/posts/10248232
 - Ines Ribeiro: elyonlz, https://www.weibo.com/5253486022/Ji1Eu3yZ3, https://safebooru.donmai.us/posts/7534147
+- Ingrid Hoffmann: momoulq, https://x.com/momoulq/status/2095468080898167122, https://safebooru.donmai.us/posts/12532880
 - Insomnia: tuda6, https://x.com/Tudasix/status/2045827924746817943, https://safebooru.donmai.us/posts/11197865
 - Isaure Trempe: dlgeria, https://twitter.com/dlgeria/status/1963227049017147554, https://safebooru.donmai.us/posts/9926019
 - Ivo Tremain: 23i2ko, https://twitter.com/23i2Ko/status/1944857918857469969, https://safebooru.donmai.us/posts/9649918
@@ -425,11 +447,13 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Kenen: namiki itsuki, https://www.pixiv.net/artworks/142731737, https://safebooru.donmai.us/posts/11033670
 - Kent: okubatomaeba, https://twitter.com/okubatomaeba/status/1802230174836199565, https://safebooru.donmai.us/posts/10531340
 - Kentrick: koro dou, https://www.facebook.com/photo?fbid=310424808339341&set=pb.100081154722962.-2207520000, https://safebooru.donmai.us/posts/9808208
+- Khulan and Nomin: sunnybunnybeach, https://twitter.com/sunnybunnybeach/status/1398992954442665986, https://safebooru.donmai.us/posts/8768249
+- Ki Narae: luode huayuan, https://www.pixiv.net/artworks/84620766, https://safebooru.donmai.us/posts/5417900
 - Kido: yhmncycz, https://www.xiaohongshu.com/explore/66cc4f12000000001f01be33?xsec_token=ABZQgQDceN3sYM-zbXGT9_-LeUlzETCQEE0wLerxRwSkc=, https://safebooru.donmai.us/posts/12109248
-- Kiko Arisugawa: luode huayuan, https://www.pixiv.net/artworks/84620766, https://safebooru.donmai.us/posts/5417900
 - Kildes: shishio, https://www.pixiv.net/artworks/43069491, https://safebooru.donmai.us/posts/10052019
 - Kim Jaeshik: sam yang, https://twitter.com/samdoesarts/status/1874138361495248961, https://safebooru.donmai.us/posts/9146107
 - Kim Jiyoung: kakashi, https://x.com/ka_kshi/status/2022299954979787178, https://safebooru.donmai.us/posts/10781226
+- Kim Wuseok: musasabiop, https://www.pixiv.net/artworks/107177667, https://safebooru.donmai.us/posts/11179110
 - King Dragon: ibuki satsuki, https://x.com/washanapple/status/2064028471270195350, https://safebooru.donmai.us/posts/11547003
 - Kinji: 0 5en, https://x.com/0__5en/status/1875886273183023247, https://safebooru.donmai.us/posts/11594661
 - Kir: mito itsuki, https://www.pixiv.net/artworks/73256808, https://safebooru.donmai.us/posts/5554171
@@ -443,6 +467,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Kubartos: nasuno posi, https://twitter.com/nasuno_Posi/status/1851220795726708941, https://safebooru.donmai.us/posts/8359770
 - Kube: yonomzasic, https://twitter.com/yonomzasic/status/1491971064640901126, https://safebooru.donmai.us/posts/5628727
 - Kujarak: atie1225, https://twitter.com/atie1225/status/1440896582052823046, https://safebooru.donmai.us/posts/6145957
+- Kurosawa Reiji: ctkcave, https://ctkcave.tumblr.com/post/90835271401, https://safebooru.donmai.us/posts/10247896
 - Kusar: jun, https://x.com/navigavi/status/890439692096724993, https://safebooru.donmai.us/posts/11935502
 - Kwame Asante-Bell: akke, https://www.pixiv.net/artworks/93481245, https://safebooru.donmai.us/posts/10018656
 - Kyle: carchet, https://www.pixiv.net/artworks/94106194, https://safebooru.donmai.us/posts/8780448
@@ -455,7 +480,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Lars: da2 zom, https://x.com/dada_zom/status/2047994165708104027, https://safebooru.donmai.us/posts/11249954
 - Latvihi: toot, https://www.pixiv.net/artworks/86221457, https://safebooru.donmai.us/posts/4252993
 - Latz: muyihui, https://muyihui.lofter.com/post/363820_2b76df25f, https://safebooru.donmai.us/posts/11400583
-- Lawyer Mizuno: hara kenshi, https://www.pixiv.net/artworks/129630692, https://safebooru.donmai.us/posts/9202673
+- Lawyer Pyeon: las91214, https://twitter.com/las91214/status/1697286085074899446, https://safebooru.donmai.us/posts/6644386
 - Lea: noisykoala, https://x.com/noisykoala2/status/2068008155619922429, https://safebooru.donmai.us/posts/11635683
 - Leah: oysi mysi, https://x.com/oysi_mysi_/status/2094000831641317837, https://safebooru.donmai.us/posts/12380453
 - Lebuck: pomodorosa, https://www.pixiv.net/artworks/33912370, https://safebooru.donmai.us/posts/1313556
@@ -477,6 +502,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Lod: xichenqi104, https://xichenqi104.lofter.com/post/1e3ce714_2b52b9c3d, https://safebooru.donmai.us/posts/5750979
 - Logan: dusint, https://www.deviantart.com/dusint/art/Red-Baron-792128174, https://safebooru.donmai.us/posts/6367723
 - Loran: awii, https://www.pixiv.net/artworks/65421334, https://safebooru.donmai.us/posts/11535069
+- Loretta and Amos: connie kang, https://static.boredpanda.com/blog/wp-content/uploads/2024/12/429786878_18423232507049714_7083867376008310909_n-674f6d5e15d14__700.jpg, https://safebooru.donmai.us/posts/10809926
 - Lorex: rakugaki choo, https://www.pixiv.net/artworks/125008495, https://safebooru.donmai.us/posts/8906449
 - Lotte Farrow: mossacannibalis, https://twitter.com/mossacannibalis/status/1494803392979677184, https://safebooru.donmai.us/posts/5756396
 - Lubaan: sane kyle, https://www.deviantart.com/sanekyle/art/The-Ambassador-848468724, https://safebooru.donmai.us/posts/8406728
@@ -493,9 +519,9 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Maksevun: aoin, https://aoin-riku.fanbox.cc/posts/9625677, https://safebooru.donmai.us/posts/11108536
 - Malachi Voss: bogdanartist, https://bogdanartist.artstation.com/projects/lRA165, https://safebooru.donmai.us/posts/5939068
 - Mama Odile: ina, https://www.pixiv.net/artworks/65682567, https://safebooru.donmai.us/posts/2910351
-- Mama Rin: nekobaka, http://seiga.nicovideo.jp/seiga/im7733508, https://safebooru.donmai.us/posts/3079644
 - Mama Tide: canking, https://www.pixiv.net/artworks/126024984, https://safebooru.donmai.us/posts/8693071
 - Mando: nurikabe, https://www.pixiv.net/artworks/88483736, https://safebooru.donmai.us/posts/4416248
+- Mangdaengi: titsay, https://titsay.tumblr.com/post/818866406934396928, https://safebooru.donmai.us/posts/12027268
 - Marbas: redsakaone, https://twitter.com/redsakaone/status/1561720637583814656, https://safebooru.donmai.us/posts/5677717
 - Marchosias: ryan bittner, https://www.instagram.com/p/CCHEPUADSZW/, https://safebooru.donmai.us/posts/7813554
 - Margaret: orihara, https://twitter.com/ewkkyorhr/status/1797193291571818938, https://safebooru.donmai.us/posts/7667809
@@ -504,7 +530,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Marty: aji6488, https://drive.google.com/file/d/1WQVleMZLT8AXjoSL138we7jMjkl24GBj/view?usp=sharing, https://safebooru.donmai.us/posts/8806144
 - Maru: uzuki uzu, https://twitter.com/uzmaki_tamago/status/1763624541329469457, https://safebooru.donmai.us/posts/7477659
 - Master Gwak: syo5, https://noonsyo5.com/about/, https://safebooru.donmai.us/posts/9075526
-- Master Kuma: isaroishin, https://www.pixiv.net/artworks/69174206, https://safebooru.donmai.us/posts/3155699
+- Master Jang: ross, https://twitter.com/doodlrenzo/status/1631776378596065282, https://safebooru.donmai.us/posts/6302438
 - Matdashi: shiohara shinogi, https://www.pixiv.net/artworks/97644719, https://safebooru.donmai.us/posts/12236698
 - Matron Pell: pandramodo, https://twitter.com/pandramodo/status/1957215867747319989, https://safebooru.donmai.us/posts/9817885
 - Mayor Tolle: namiki itsuki, https://twitter.com/Namiki_Itsuki/status/1911015870467358851, https://safebooru.donmai.us/posts/9141830
@@ -518,14 +544,15 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Mesta: adept pelinal, https://x.com/Adept_Pelinal/status/2062770973053768080, https://safebooru.donmai.us/posts/11526936
 - Metatron: au, https://www.pixiv.net/artworks/121927047, https://safebooru.donmai.us/posts/9485128
 - Miared: akai ringo, https://x.com/sosakuneta/status/2098030054622339147, https://safebooru.donmai.us/posts/12182853
+- Micah: pako, https://www.rednote.com/discovery/item/6a8837f20000000037031297?xsec_token=ABwWwWlF3mdUcIgj9jn6xdD4nQlsPNzQrXhSKfhT48rc0=, https://safebooru.donmai.us/posts/12797021
 - Michael: ugonba, https://www.pixiv.net/artworks/140328638, https://safebooru.donmai.us/posts/11361424
-- Midori Sato: zinbei, https://www.pixiv.net/artworks/111118479, https://safebooru.donmai.us/posts/6667649
 - Milepeu: jun, https://x.com/navigavi/status/1133309718699626496, https://safebooru.donmai.us/posts/11997342
 - Milo Underhill: mossacannibalis, https://twitter.com/mossacannibalis/status/1492844653392977920, https://safebooru.donmai.us/posts/5647822
 - Mim: hangaku banana, https://www.pixiv.net/artworks/135018512, https://safebooru.donmai.us/posts/12248029
 - Min the maid: nanase aoi, http://www.aoinanase.gr.jp/img081.jpg, https://safebooru.donmai.us/posts/12412829
 - Miong: dongsen xuntu, https://www.weibo.com/6184991369/Re9wECNRO, https://safebooru.donmai.us/posts/12029223
 - Mir: shimizu en, https://www.pixiv.net/artworks/134670513, https://safebooru.donmai.us/posts/9922597
+- Miss Earlene: meziosaur, https://mezio.tumblr.com/post/173434360832, https://safebooru.donmai.us/posts/3111832
 - Miss Finch: es-ther, https://www.pixiv.net/artworks/91354654, https://safebooru.donmai.us/posts/4648916
 - Miss Pettifer Ooze: lauren walsh, https://x.com/LaurenWalshArt/status/2049946562244051291, https://safebooru.donmai.us/posts/11408020
 - Mook: ku xiang, https://www.bilibili.com/opus/1253052843152113668, https://safebooru.donmai.us/posts/12669368
@@ -533,18 +560,24 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Mother Cistern: miwano rag, https://www.pixiv.net/artworks/148182925, https://safebooru.donmai.us/posts/12008643
 - Mother Pim: soujirou, https://www.pixiv.net/artworks/1077305, https://safebooru.donmai.us/posts/290064
 - Mother Snag: lumin artz, https://twitter.com/lumin_artz/status/1372102338047971328, https://safebooru.donmai.us/posts/6010915
+- Mother and Father Hao: 17 asobo, https://twitter.com/4__virgin/status/1729845023242375530, https://safebooru.donmai.us/posts/7764985
 - Mountain King of Grenier: keselum, https://www.pixiv.net/artworks/130100984, https://safebooru.donmai.us/posts/9466253
+- Mr. Baird: p2 phantom, https://www.pixiv.net/artworks/62912530, https://safebooru.donmai.us/posts/9994195
 - Mr. Evening: jinkei, https://www.pixiv.net/artworks/116685826, https://safebooru.donmai.us/posts/7300019
 - Mr. Fo: kazari tayu, https://www.pixiv.net/artworks/100407206, https://safebooru.donmai.us/posts/5993449
-- Mr. Tani: ezaki bisuko, https://harajuku-pop.com/37026/, https://safebooru.donmai.us/posts/8393722
+- Mr. Tak: sa1k0p, https://twitter.com/OJI_157/status/1956373562828136673, https://safebooru.donmai.us/posts/10504767
+- Mr. Whitlock: ootsuka shin'ichirou, https://twitter.com/ike_edi/status/1733803721019240900, https://safebooru.donmai.us/posts/10317710
+- Mrs. Fujita: toyama., https://snackbasue.com/#top_chara, https://safebooru.donmai.us/posts/9844518
+- Mrs. Namgung: fukuda tomonori, https://spike-chunsoft.com/ROBOTICSNOTES/dash/common/img/char_rne_17.jpg, https://safebooru.donmai.us/posts/10503877
+- Mrs. Oh: artist unknown, https://gochiusa.com/core_sys/images/main/cont/chara/chiyasgm_face.png, https://safebooru.donmai.us/posts/11484165
 - Mrs. Tooth: simkaye, https://simkaye.tumblr.com/post/739250490861371392, https://safebooru.donmai.us/posts/7878441
 - Muller: 23i2ko, https://twitter.com/23i2Ko/status/1942033458282299782, https://safebooru.donmai.us/posts/9649874
+- Na Eunsol: nanase miri, https://twitter.com/Plul_Qdqdvh/status/1889019006348345544, https://safebooru.donmai.us/posts/10560098
 - Nabalt: micho, https://www.pixiv.net/artworks/77845576, https://safebooru.donmai.us/posts/3745258
 - Naeun: pathologicaldiagnosis, https://www.weibo.com/7743872966/Pg3uFaPG8, https://safebooru.donmai.us/posts/9435839
 - Nakil: suzushiro, https://www.pixiv.net/artworks/83419764, https://safebooru.donmai.us/posts/4032383
 - Namgung Hae: ruda, https://www.pixiv.net/artworks/87347809, https://safebooru.donmai.us/posts/4327253
 - Nana Oculi: ol oiiii, https://www.pixiv.net/artworks/29558615, https://safebooru.donmai.us/posts/1238758
-- Nao Kisaragi: nanase miri, https://twitter.com/Plul_Qdqdvh/status/1889019006348345544, https://safebooru.donmai.us/posts/10560098
 - Natasha: mayamadesu, https://twitter.com/mayamadesu/status/1791770323375022333, https://safebooru.donmai.us/posts/8552437
 - Navaldrea: nyte tyde, https://bsky.app/profile/did:plc:s6pj45zdchzyfh74lxpwe5bp/post/3msaew5bevs2f, https://safebooru.donmai.us/posts/12022516
 - Nebiros: mossacannibalis, https://twitter.com/mossacannibalis/status/1358878164542312448, https://safebooru.donmai.us/posts/5373576
@@ -557,12 +590,15 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Nicole: wani, https://www.pixiv.net/artworks/97868301, https://safebooru.donmai.us/posts/5688324
 - Nixon: inika, https://www.pixiv.net/artworks/70587815, https://safebooru.donmai.us/posts/3310258
 - Nobuldam: kanai, https://www.pixiv.net/artworks/114731399, https://safebooru.donmai.us/posts/7043173
+- Noh Jaeha: guu, https://www.pixiv.net/artworks/83183411, https://safebooru.donmai.us/posts/4688859
 - Noll: taiya, https://www.pixiv.net/artworks/139442924, https://safebooru.donmai.us/posts/11209230
 - Nope: black se sa mi, https://twitter.com/Black_Se_Sa_Mi/status/1812407236523950187, https://safebooru.donmai.us/posts/8116074
 - Novice Dal: chen feng, https://twitter.com/SLBDOFCL, https://safebooru.donmai.us/posts/8637023
-- Nurse Fujita: lee, https://twitter.com/dragongarowLEE/status/1713569918955012385, https://safebooru.donmai.us/posts/10639416
+- Nuri: rnna, https://twitter.com/rnna_7/status/1794230254703415662, https://safebooru.donmai.us/posts/9365319
+- Nurse Pyo: iro, https://x.com/shikikaito/status/2070812029255131179, https://safebooru.donmai.us/posts/11705725
 - Oasis: mizorewaku, https://x.com/wakuwebq/status/1480106655585300483, https://safebooru.donmai.us/posts/11571749
 - Octavia Prynne: ushiyama ame, https://twitter.com/ushi_mt/status/1190599046768906245, https://safebooru.donmai.us/posts/5030029
+- Oh Misuk: zinbei, https://www.pixiv.net/artworks/111118479, https://safebooru.donmai.us/posts/6667649
 - Ohna Ul: ito noizi, https://twitter.com/itoww/status/1884209931601187181, https://safebooru.donmai.us/posts/8884429
 - Ohong: jenevan, https://www.pixiv.net/artworks/80056027, https://safebooru.donmai.us/posts/3817250
 - Old Isbet: deviidog0, https://twitter.com/Deviidog0/status/1876430636006695379, https://safebooru.donmai.us/posts/9757783
@@ -579,6 +615,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Osric Dane: meisai, https://www.pixiv.net/artworks/64170839, https://safebooru.donmai.us/posts/5625659
 - Ottilie of the Hidden Clouds: dongyang kissoml, https://www.pixiv.net/artworks/145164035, https://safebooru.donmai.us/posts/11504070
 - Overgeared Corn: fleebites, https://fleebites.tumblr.com/post/687248342636429312, https://safebooru.donmai.us/posts/8229183
+- Oyuna: jiangk728, https://www.xiaohongshu.com/explore/6a70d52700000000280007d6?xsec_token=ABhsn2ZLo_wLjEFOcsLFREFTzOrMPBlc9slr7qERuIuW4=, https://safebooru.donmai.us/posts/12175975
 - PD Andersen: ctkcave, https://ctkcave.tumblr.com/post/83575429428, https://safebooru.donmai.us/posts/10182831
 - Paante: welkin, http://img24.pixiv.net/img/winter1172/16786400.jpg, https://safebooru.donmai.us/posts/859068
 - Panda Dagger: satoinu111, https://x.com/satoinu111/status/1624043179573137408, https://safebooru.donmai.us/posts/11402616
@@ -634,8 +671,8 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Rekflex: ka, https://www.pixiv.net/artworks/134784615, https://safebooru.donmai.us/posts/9922983
 - Remi: jun, https://x.com/navigavi/status/835178750765510656, https://safebooru.donmai.us/posts/11928781
 - Ren (NPC): da-un, https://da-un.artstation.com/projects/d0vDXX, https://safebooru.donmai.us/posts/6167630
-- Ren Takeda: guu, https://www.pixiv.net/artworks/83183411, https://safebooru.donmai.us/posts/4688859
 - Resh: jun, https://bbs.ruliweb.com/mobile/board/320001/read/376580, https://safebooru.donmai.us/posts/11984100
+- Resi: pego, http://drawr.net/show.php?id=1898975, https://safebooru.donmai.us/posts/7418023
 - Revalo: coreytaiyo, https://www.pixiv.net/artworks/86559132, https://safebooru.donmai.us/posts/4269887
 - Revola: nagabe, https://www.pixiv.net/artworks/35541953, https://safebooru.donmai.us/posts/10185902
 - Rhonda: kilart, https://kilart.tumblr.com/post/96523461479, https://safebooru.donmai.us/posts/3340009
@@ -651,6 +688,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Ronove: haru4aki, https://www.pixiv.net/artworks/98237878, https://safebooru.donmai.us/posts/5461323
 - Rook: emo37337640, https://www.pixiv.net/artworks/114992111, https://safebooru.donmai.us/posts/7353704
 - Rosalind Achterberg: ame929, https://x.com/Ame_929/status/2053849425697702211, https://safebooru.donmai.us/posts/11358948
+- Rosario: throtem, https://www.pixiv.net/artworks/59960176, https://safebooru.donmai.us/posts/2543052
 - Rose: frooooty, https://x.com/frooooty/status/1839674546665787867, https://safebooru.donmai.us/posts/12452910
 - Rove: herayoshi, https://x.com/herahemO/status/1711390883239916028, https://safebooru.donmai.us/posts/11621060
 - Roy: sirokomamaru, https://x.com/sirokomamaru/status/2051258995156132283, https://safebooru.donmai.us/posts/11302552
@@ -658,7 +696,6 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Rusk Adder: nyeigneous, https://nyeigneous.lofter.com/post/4b40104c_2b75976b5, https://safebooru.donmai.us/posts/6172022
 - Ruson: faith666, https://www.pixiv.net/artworks/135709674, https://safebooru.donmai.us/posts/10929948
 - Ryan: pa., https://x.com/tatuya28001/status/1191713068704661504, https://safebooru.donmai.us/posts/11000808
-- Ryoko Hanamura: kawanakajima, https://x.com/KWKM27c/status/1008648273685409792, https://safebooru.donmai.us/posts/12387686
 - Ryu Jin: chino, https://twitter.com/Sky_tanosi_/status/1928292995163410439, https://safebooru.donmai.us/posts/9640824
 - Sabaek: yizhan fachu gugusheng dedeng, https://www.xiaohongshu.com/explore/66d3100d000000001d019086?xsec_token=CBCxlCeAfDgD7ORUZMD0k90f0gDXgiIvusMKPUz_1Oa8s=, https://safebooru.donmai.us/posts/8270655
 - Sabeth Corvane: km yama, https://www.pixiv.net/artworks/77833006, https://safebooru.donmai.us/posts/3687654
@@ -671,13 +708,17 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Samuel: rinotuna, https://rinotuna.artstation.com/projects/nEmDKe, https://safebooru.donmai.us/posts/5849212
 - Saoirse Quinn: venn, https://www.pixiv.net/artworks/148080749, https://safebooru.donmai.us/posts/11934957
 - Sariel: minami, https://www.pixiv.net/artworks/93630199, https://safebooru.donmai.us/posts/4871263
+- Sarnai: obi3, https://www.pixiv.net/artworks/149486132, https://safebooru.donmai.us/posts/12168837
 - Satsuki: micetius, https://x.com/Micetius/status/2112228835999560127, https://safebooru.donmai.us/posts/12414195
 - Saul: baozha mianhua ye, https://www.xiaohongshu.com/explore/65c6cae700000000110046ba?xsec_token=CB03bhGniRDeUMSGT9X86VgaBZ3XCUdQgirf9e3Emn2RU=, https://safebooru.donmai.us/posts/7715728
+- Savitri: tarolotta, https://twitter.com/lottalottat/status/1725513538754785471, https://safebooru.donmai.us/posts/9034824
 - Scott: mischeviouslittleelf, https://twitter.com/EvenMAmundsen/status/1701642160762700190, https://safebooru.donmai.us/posts/8174290
 - Scott of Ares: jfoliveras, https://www.deviantart.com/jfoliveras/art/Scandinavian-elite-warrior-905669508, https://safebooru.donmai.us/posts/7912233
+- Secretary Jang: r.l, https://www.weibo.com/2089184064/NwZrbaEJ0, https://safebooru.donmai.us/posts/7228889
 - Sefa: gamypsc, https://twitter.com/GamyPSC/status/1797617333785317887, https://safebooru.donmai.us/posts/8144488
 - Seichi: huzurina suruba, https://twitter.com/huzurina_suruba/status/1632597574514524160, https://safebooru.donmai.us/posts/8963400
 - Senna Loe: guweiz, https://www.instagram.com/p/96OeJjQlxf/, https://safebooru.donmai.us/posts/2375038
+- Seo Inhye: naru 0, https://www.pixiv.net/artworks/147322809, https://safebooru.donmai.us/posts/11810903
 - Seomye: linbeiyx, https://www.weibo.com/2875842393/5134449832365361, https://safebooru.donmai.us/posts/9709473
 - Sergeant Gu: haban, https://twitter.com/haban35/status/1819724978767724709, https://safebooru.donmai.us/posts/7946156
 - Sergeant Holt: redsakaone, https://twitter.com/redsakaone/status/1897685063074300382, https://safebooru.donmai.us/posts/10199476
@@ -701,12 +742,15 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Sim Kiwan: inkerton-kun, https://x.com/RKzero10/status/1143285146965204998, https://safebooru.donmai.us/posts/10892235
 - Sima Qian: sam yang, https://twitter.com/samdoesarts/status/1754914584748494904, https://safebooru.donmai.us/posts/9611311
 - Singuled: dongho kang, https://reactor.cc/post/3754270, https://safebooru.donmai.us/posts/12332525
+- Sister Agata: artist unknown, https://safebooru.donmai.us/posts/10782340
 - Sister Prudence: moryo, https://mmmoryo.tumblr.com/post/179276106941, https://safebooru.donmai.us/posts/3294945
 - Sitri: aoin, https://x.com/AoinHatsu/status/2010672595461632237, https://safebooru.donmai.us/posts/11101690
 - Skarra Two-Drums: guttertongue, https://guttertongue.tumblr.com/post/688352843529420800, https://safebooru.donmai.us/posts/5467944
 - Skull: astrocatsama, https://twitter.com/astrocatew/status/1982943517099143368, https://safebooru.donmai.us/posts/10193972
 - Smith's girl Neri: mgong520, https://twitter.com/mgong520/status/1523585835177676800, https://safebooru.donmai.us/posts/5495856
 - Sobyeol: bengdai shuimu, https://www.xiaohongshu.com/explore/69e48238000000001b02287c?xsec_token=CBixWnDRVc3FYH7gzp1j4SeJZD40ACupoGuzr2sLA2t5k=, https://safebooru.donmai.us/posts/11391953
+- Solange: nijuuni, https://twitter.com/Nijuukoo/status/1572713036036837376, https://safebooru.donmai.us/posts/10452230
+- Song Juseop: hhxxttxsn, https://www.rednote.com/discovery/item/68d9fd7200000000120145db?xsec_token=AB_2QVHv2RaW04g39tqEqjO01jlMJsIg_T-46L9mHPBhU=, https://safebooru.donmai.us/posts/12806564
 - Specter of the No Offspring Tomb: camelidae, https://camelidae.tumblr.com/post/765703368777875456, https://safebooru.donmai.us/posts/9262028
 - Specter of the tomb: ryugo, https://www.pixiv.net/artworks/149246971, https://safebooru.donmai.us/posts/12258735
 - Spinner: kotatsu, https://twitter.com/ugs_kotatsu/status/1214221219534258176, https://safebooru.donmai.us/posts/4033144
@@ -720,6 +764,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Taejo: dcyann, https://twitter.com/DCyann/status/1952459055756144944, https://safebooru.donmai.us/posts/9822379
 - Tageo: 17 asobo, https://twitter.com/4__virgin/status/1729845023242375530, https://safebooru.donmai.us/posts/7764987
 - Taitta: kingrun, https://www.pixiv.net/artworks/136898483, https://safebooru.donmai.us/posts/11791283
+- Tala: marutin toukiti, https://www.pixiv.net/artworks/151356656, https://safebooru.donmai.us/posts/12490429
 - Tam the Plank: jun, https://x.com/navigavi/status/1023466299513430017, https://safebooru.donmai.us/posts/11958563
 - Tarma: natsukaze shigure, https://www.pixiv.net/artworks/129467576, https://safebooru.donmai.us/posts/11003348
 - Tarot: xiaojiaju, https://twitter.com/XIAOJIAJU/status/1956704297455960332, https://safebooru.donmai.us/posts/10235524
@@ -734,14 +779,13 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - The Third Circle's Nan: avogado6, https://twitter.com/avogado6/status/1851967192671359338, https://safebooru.donmai.us/posts/8731930
 - The last cultivators: dec05electric99, https://www.xiaohongshu.com/explore/65ef9fac0000000014007cba?xsec_token=CB5wSJJg_9aKCbdGh2qtvh6Kx2VVSGEkfrr3YKCyDFCHE=, https://safebooru.donmai.us/posts/7908556
 - The robber of the Red Night: subakeye, https://twitter.com/Subakeye/status/1241441833332416512, https://safebooru.donmai.us/posts/4102882
-- Theo: arowana2111, https://twitter.com/arowana2111/status/1822895628827111540, https://safebooru.donmai.us/posts/8052681
+- Theo: yamasaki haruta, https://www.pixiv.net/artworks/61002158, https://safebooru.donmai.us/posts/2608075
 - Thistle of the Guest Stone: airisubaka, https://www.pixiv.net/artworks/74981880, https://safebooru.donmai.us/posts/3522734
 - Three Masters: danhe, https://twitter.com/1danhe_/status/1566106444369260544, https://safebooru.donmai.us/posts/7441524
 - Tilda Frost: personal ami, https://twitter.com/Not_Your_PA/status/1612188793397993475, https://safebooru.donmai.us/posts/5965821
 - Tobiah Knell: rinotuna, https://rinotuna.artstation.com/projects/nEmDKe, https://safebooru.donmai.us/posts/5849198
 - Tofu Ren: powerlesssong, https://www.weibo.com/1892295620/GtJZFpVWg, https://safebooru.donmai.us/posts/7367084
 - Tom Yum: hiruna, https://instagram.com/p/B0Ll9TpD8EC/, https://safebooru.donmai.us/posts/9095807
-- Tomoe Arai: joe kasumi, https://www.pixiv.net/artworks/148354736, https://safebooru.donmai.us/posts/12559291
 - Tosun: berry jou, https://www.pixiv.net/artworks/102204470, https://safebooru.donmai.us/posts/8436328
 - Trauka: nasuno posi, https://twitter.com/nasuno_Posi/status/1846858714692915219, https://safebooru.donmai.us/posts/8304268
 - Tron: herayoshi, https://x.com/herahemO/status/1711390883239916028, https://safebooru.donmai.us/posts/11621057
@@ -761,6 +805,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Velma: hone shoukan, https://www.pixiv.net/artworks/38080509, https://safebooru.donmai.us/posts/1493725
 - Velvet: markia jenai, https://twitter.com/Mjenai_art/status/1792985682995999042, https://safebooru.donmai.us/posts/7617592
 - Venice: whoisluvme, https://x.com/whoisluvme/status/2090754394405155170, https://safebooru.donmai.us/posts/12042118
+- Vera Pak: yoovora, https://twitter.com/yoovora/status/1277214844081471488, https://safebooru.donmai.us/posts/4330259
 - Vesna Hrast: arasaka inu, https://www.pixiv.net/artworks/117416357, https://safebooru.donmai.us/posts/7398130
 - Vessariel: zombie ke, https://twitter.com/Zombie_KE02/status/1844582768841457849, https://safebooru.donmai.us/posts/8277678
 - Veze: uhaty, https://x.com/uhaty_1/status/2012490326640886052, https://safebooru.donmai.us/posts/12755458
@@ -768,6 +813,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - Vio: geulemaen, https://twitter.com/young_wo_o/status/1477498158863499264, https://safebooru.donmai.us/posts/8860170
 - Viola: litra, https://www.pixiv.net/artworks/87947344, https://safebooru.donmai.us/posts/4624134
 - Viscount Ottokar: mizumi zumi, https://twitter.com/ZumiZumi1254/status/1970782473224425492, https://safebooru.donmai.us/posts/10328520
+- Vivienne: sio2, https://x.com/Whynotkarma/status/2033561712205648156, https://safebooru.donmai.us/posts/10970897
 - Wang Wei: nat the lich, https://www.pixiv.net/artworks/86971578, https://safebooru.donmai.us/posts/7729318
 - Weldon: rejean dubois, https://www.deviantart.com/kasai/art/Commission-Leonard-803673980, https://safebooru.donmai.us/posts/3968610
 - Weston: olivetart, https://twitter.com/olivetart_/status/1961130961157988599, https://safebooru.donmai.us/posts/9884265
@@ -778,12 +824,15 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - World Tree: ayaru, https://www.pixiv.net/artworks/109449039, https://safebooru.donmai.us/posts/6541532
 - Wren Tallow: towkaz, https://x.com/towkaz/status/2093209101946020011, https://safebooru.donmai.us/posts/12110087
 - Xenon: wallalywala, https://www.pixiv.net/artworks/152693387, https://safebooru.donmai.us/posts/12672390
+- Ximena Delgado: io, https://yurucamp.tumblr.com/post/679922935968989185, https://safebooru.donmai.us/posts/5474153
 - Yame: nakano kaworu, https://twitter.com/KaworuNakano/status/1492730724126183424, https://safebooru.donmai.us/posts/5371696
 - Yatan: christian young, https://twitter.com/ChristianYoungA/status/1899818927485485195, https://safebooru.donmai.us/posts/9743974
 - Yeo Yulan: limestone, https://x.com/Limestone_block/status/1997090382061150328, https://safebooru.donmai.us/posts/10763769
+- Yerim's Mother: yuyuy 00, https://twitter.com/yuyuy_00/status/1910743766945980721, https://safebooru.donmai.us/posts/9141949
 - Yetima: touka mogura, https://www.pixiv.net/artworks/93380796, https://safebooru.donmai.us/posts/6002372
 - Yeum: chenyue sak, https://bcy.net/item/detail/7067667488812571678, https://safebooru.donmai.us/posts/7806241
 - Yngvar Holt: hong soon-jae, https://www.pixiv.net/artworks/71249435, https://safebooru.donmai.us/posts/3472898
+- Yorgos: sa1k0p, https://twitter.com/SA1K0P/status/1775496144812130425, https://safebooru.donmai.us/posts/7426625
 - Ysolde of Fold: wryyyyy, https://www.pixiv.net/artworks/142772237, https://safebooru.donmai.us/posts/11364448
 - Yutan: maruneko, https://www.pixiv.net/artworks/92874961, https://safebooru.donmai.us/posts/7708342
 - Zelgah: redsakaone, https://twitter.com/redsakaone/status/1762508169157472470, https://safebooru.donmai.us/posts/10211596
@@ -801,7 +850,6 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 
 ## Places
 - abyss: myungseop lee, https://vanmorrigan.artstation.com/projects/OzexK, https://safebooru.donmai.us/posts/4333768
-- akihabara: akabane 1999, https://www.pixiv.net/artworks/110403405, https://safebooru.donmai.us/posts/9216094
 - asgard: kazuki seto, https://www.pixiv.net/artworks/74885550, https://safebooru.donmai.us/posts/3516844
 - beach: lorenzo lanfranconi, https://www.artstation.com/artwork/dbQ2X, https://safebooru.donmai.us/posts/10537067
 - behen: satoru wada, https://www.pixiv.net/artworks/68693942, https://safebooru.donmai.us/posts/4306816
@@ -812,20 +860,141 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - empire: anesaki dynamic, https://www.pixiv.net/artworks/2545879, https://safebooru.donmai.us/posts/565006
 - eternity: k-takano, https://www.pixiv.net/artworks/81948013, https://safebooru.donmai.us/posts/3930823
 - evileyes: yingzhiping, http://img40.pixiv.net/img/yzp629/15092152.jpg, https://safebooru.donmai.us/posts/880290
-- fuji: niko p, https://www.pixiv.net/artworks/63318700, https://safebooru.donmai.us/posts/2752426
 - fullmoon: puyoakira, https://www.pixiv.net/artworks/23222616, https://safebooru.donmai.us/posts/1304546
 - gerad: izumi sai, http://i4.pixiv.net/img-original/img/2016/01/30/17/11/00/54986259_p0.jpg, https://safebooru.donmai.us/posts/2264699
 - globe: totsu, https://twitter.com/totu_p/status/1655516452521410561, https://safebooru.donmai.us/posts/8749568
 - haken: lorenzo lanfranconi, https://lorenzolanfranconi.artstation.com/projects/Bm246z, https://safebooru.donmai.us/posts/4946282
 - hell: ikasamahideo, https://www.pixiv.net/artworks/96031568, https://safebooru.donmai.us/posts/11654997
 - hellwaste: philipp urlich, https://www.artstation.com/artwork/g2A83m, https://safebooru.donmai.us/posts/11207593
-- hokkaido: willta, https://www.pixiv.net/artworks/139853805, https://safebooru.donmai.us/posts/10654469
 - hospital: a15251993785, https://www.pixiv.net/artworks/99568951, https://safebooru.donmai.us/posts/5512706
 - hwan: katou oswaldo, https://www.pixiv.net/artworks/116557718, https://safebooru.donmai.us/posts/10804775
+- k-apartments: mae 1031, https://yoscamaeda.tumblr.com/post/806099279470100480, https://safebooru.donmai.us/posts/11528235
+- k-block: null0 404, https://twitter.com/null0_404/status/1777185037655613523, https://safebooru.donmai.us/posts/10333128
+- k-books: yoshida seiji, https://yoshidaseiji.jp/artwork/raytrektab/, https://safebooru.donmai.us/posts/8722808
+- k-busan: sin jonghun, https://huniartist.artstation.com/projects/PoxKQ4, https://safebooru.donmai.us/posts/5604344
+- k-buyeo-and-gongju: toichi, https://www.pixiv.net/artworks/84990405, https://safebooru.donmai.us/posts/8065943
+- k-chuncheon-and-nami-island: tomoruka mr, https://twitter.com/tomorukamr/status/1727810509389578337, https://safebooru.donmai.us/posts/7899513
+- k-coex: hankachi, https://twitter.com/koutyakizoku/status/1775469213148446789, https://safebooru.donmai.us/posts/7985198
+- k-crane: makoron117117, https://www.pixiv.net/artworks/91352546, https://safebooru.donmai.us/posts/9886802
+- k-daegu: slow d, https://twitter.com/slow_haru/status/1231920793912635392, https://safebooru.donmai.us/posts/7953642
+- k-daegwallyeong: shiki makoto, https://www.pixiv.net/artworks/68860890, https://safebooru.donmai.us/posts/3296819
+- k-daejeon: planetariangaolin, https://www.pixiv.net/artworks/93861207, https://safebooru.donmai.us/posts/5568101
+- k-dongdaemun: advarcher, https://twitter.com/Anonamos_701/status/1539685070851649537, https://safebooru.donmai.us/posts/5456756
+- k-dongdaemun-plaza: bab du 666, https://twitter.com/Bab_du_666/status/1749998081675087876, https://safebooru.donmai.us/posts/9958213
+- k-eastsea: akebonobashi, https://www.pixiv.net/artworks/128174838, https://safebooru.donmai.us/posts/9422877
+- k-fish: aeuna, https://www.pixiv.net/artworks/142296639, https://safebooru.donmai.us/posts/10956116
+- k-gangnam: melonpan, https://www.pixiv.net/artworks/140681229, https://safebooru.donmai.us/posts/10717595
+- k-gwangju-and-damyang: kkdraw, https://www.pixiv.net/artworks/98792991, https://safebooru.donmai.us/posts/6593200
+- k-gyeongju: owenxc, https://www.pixiv.net/artworks/127227017, https://safebooru.donmai.us/posts/10498299
+- k-han-river-parks: arsenixc, https://www.pixiv.net/artworks/67840920, https://safebooru.donmai.us/posts/3243602
+- k-hongdae: john lee keebs, https://artbykeebs.artstation.com/projects/2qPlYx, https://safebooru.donmai.us/posts/8977578
+- k-hospital: dokwoo, https://www.pixiv.net/artworks/58110836, https://safebooru.donmai.us/posts/2832955
+- k-incheon: umbrella mica, https://www.pixiv.net/artworks/120503757, https://safebooru.donmai.us/posts/7873728
+- k-jeju: chinnkun, https://www.deviantart.com/chinnkun/art/Quy-Nhon-Viet-Nam-876245390, https://safebooru.donmai.us/posts/9560898
+- k-jeonju: taegong92, https://www.pixiv.net/artworks/82363921, https://safebooru.donmai.us/posts/12344027
+- k-jjimjilbang: tao, https://www.pixiv.net/artworks/73340758, https://safebooru.donmai.us/posts/3522556
+- k-jongno: anupatten, https://www.artstation.com/artwork/mDGeNY, https://safebooru.donmai.us/posts/9541714
+- k-jongno-above: fujitarian, https://www.pixiv.net/artworks/93782353, https://safebooru.donmai.us/posts/5018380
+- k-library: omorphia, https://x.com/Omorphia1/status/1823706146513018905, https://safebooru.donmai.us/posts/10921715
+- k-mullae: slow d, https://twitter.com/slow_haru/status/1257263391468486656, https://safebooru.donmai.us/posts/9066884
+- k-mullae-yard: owenxc, https://www.pixiv.net/artworks/52942122, https://safebooru.donmai.us/posts/10507464
+- k-namsan-and-itaewon: aenamiart, https://www.artstation.com/artwork/J91ZxD, https://safebooru.donmai.us/posts/10951753
+- k-palace-quarter-and-bukchon: waisshu, https://x.com/yyish/status/1314928997428387840, https://safebooru.donmai.us/posts/12235095
+- k-seoraksan: marian oekaki, https://www.pixiv.net/artworks/152003233, https://safebooru.donmai.us/posts/12536285
+- k-seoul: taegong92, https://www.pixiv.net/artworks/82154322, https://safebooru.donmai.us/posts/8151071
+- k-sinchon: bf., https://www.pixiv.net/artworks/67824722, https://safebooru.donmai.us/posts/3057307
+- k-site: airfish, https://www.pixiv.net/artworks/132061433, https://safebooru.donmai.us/posts/9548513
+- k-store: parkgee, https://twitter.com/ch960116/status/1550539354900049921, https://safebooru.donmai.us/posts/9347873
+- k-suwon: y-k, https://www.pixiv.net/artworks/40161860, https://safebooru.donmai.us/posts/1566172
+- k-the-dmz-and-paju: mmair, https://www.pixiv.net/artworks/133941109, https://safebooru.donmai.us/posts/9803283
+- k-tongyeong-and-geoje: artist unknown, https://vignette.wikia.nocookie.net/atelierseries/images/0/0f/A21_Concept_2.jpg/revision/latest?cb=20190628173516, https://safebooru.donmai.us/posts/3653849
+- k-ulleungdo-and-dokdo: aurumek, https://twitter.com/Aurumek_/status/1724756857166668274, https://safebooru.donmai.us/posts/7706544
+- k-ulsan-and-pohang: tokyogenso, https://twitter.com/TOKYO_GENSO/status/1962344335342768131, https://safebooru.donmai.us/posts/9892442
+- k-yeosu-and-suncheon: yume32ki, https://www.pixiv.net/artworks/64632047, https://safebooru.donmai.us/posts/2897200
+- k-yongsan: z4, https://www.pixiv.net/artworks/82468681, https://safebooru.donmai.us/posts/4401601
 - kaya: hkwryyy pepe, https://twitter.com/hkwryyy_pepe/status/1609154138746810368, https://safebooru.donmai.us/posts/6724335
-- konbini: sayybils, https://twitter.com/sayybils/status/1901904260536631311, https://safebooru.donmai.us/posts/9038354
-- kyoto: miramiramax, https://www.pixiv.net/artworks/97751860, https://safebooru.donmai.us/posts/12303945
 - lich: yoshiki, https://www.pixiv.net/artworks/79708572, https://safebooru.donmai.us/posts/5590978
+- n-akaru-fortress: andreas rocha, https://andreasrocha.artstation.com/projects/mY2oy, https://safebooru.donmai.us/posts/7761800
+- n-akero-dungeon: refiend, https://www.deviantart.com/refiend/art/Entrance-to-the-dungeon-926153269, https://safebooru.donmai.us/posts/9718934
+- n-altes-mountains: philipp urlich, https://www.artstation.com/artwork/xY9m1m, https://safebooru.donmai.us/posts/11245815
+- n-alzar-mountain: ono tomohiro, https://twitter.com/bgstudioceleste/status/1527603116937388032, https://safebooru.donmai.us/posts/6628750
+- n-amsland: xingzhi lv, https://www.pixiv.net/artworks/93776406, https://safebooru.donmai.us/posts/4883963
+- n-anterava-forest: kojomi, https://www.pixiv.net/artworks/71217835, https://safebooru.donmai.us/posts/3289595
+- n-bellitori: pei, https://www.pixiv.net/artworks/34949035, https://safebooru.donmai.us/posts/12079614
+- n-brinichi-coast: sumassha t t, https://www.pixiv.net/artworks/122028583, https://safebooru.donmai.us/posts/8084105
+- n-bruton-island: rado javor, http://radojavor.deviantart.com/art/HMS-Royal-George-73953647, https://safebooru.donmai.us/posts/634992
+- n-bukdu-mountain: nurikabe, https://twitter.com/nurikabenuri/status/1477073532387430402, https://safebooru.donmai.us/posts/5021077
+- n-collapsed-temple: sumassha t t, https://www.pixiv.net/artworks/140075506, https://safebooru.donmai.us/posts/10633368
+- n-cork-island-dungeon: zudarts lee, https://www.pixiv.net/artworks/43766982, https://safebooru.donmai.us/posts/1717782
+- n-crumbling-tower: lorenzo lanfranconi, https://www.artstation.com/artwork/553qg, https://safebooru.donmai.us/posts/10537018
+- n-crystal-castle: bab du 666, https://twitter.com/Bab_du_666/status/1749998081675087876, https://safebooru.donmai.us/posts/9958201
+- n-dravian-mountains: philipp urlich, https://www.artstation.com/artwork/L4Ryk0, https://safebooru.donmai.us/posts/9466663
+- n-echiran-and-the-gultan-sea: aquamary, https://www.pixiv.net/artworks/11385727, https://safebooru.donmai.us/posts/930820
+- n-elgads-forest: artist unknown, https://pi.rika.ren/magica/resource/image_native/bg/story/bg_adv_13083.jpg, https://safebooru.donmai.us/posts/9399705
+- n-emperors-treasure-house: suishougensou, https://www.pixiv.net/artworks/70777997, https://safebooru.donmai.us/posts/3259076
+- n-fog-island: waltjan, https://www.deviantart.com/waltjan/art/Unknown-Ship-892169767, https://safebooru.donmai.us/posts/6452545
+- n-forts-of-the-arc-kingdom: xingzhi lv, https://www.pixiv.net/artworks/92712464, https://safebooru.donmai.us/posts/4884673
+- n-gamigins-soul-vault: shite kudasai, http://i3.pixiv.net/img-original/img/2015/11/12/19/54/08/53517202_p0.jpg, https://safebooru.donmai.us/posts/2177928
+- n-gerad-dungeons: kemi neko, https://www.pixiv.net/artworks/53652951, https://safebooru.donmai.us/posts/2754400
+- n-golems-labyrinth: k-takano, https://www.pixiv.net/artworks/45570209, https://safebooru.donmai.us/posts/1775729
+- n-haalrune-swamp: fo~do, https://www.pixiv.net/artworks/24648275, https://safebooru.donmai.us/posts/1084716
+- n-helitera-forest: idrawbagman, https://idrawbagman.artstation.com/projects/kow0y, https://safebooru.donmai.us/posts/6221682
+- n-hexetias-home: atelier pocket, https://twitter.com/AtelierPocket3E/status/1666598174700740609, https://safebooru.donmai.us/posts/8290316
+- n-kelenian-underwater-cave: chikaze, https://www.pixiv.net/artworks/83224505, https://safebooru.donmai.us/posts/4148285
+- n-kent-village: crimsonsword03, https://www.artstation.com/artwork/lRbAKV, https://safebooru.donmai.us/posts/11027056
+- n-kinban-fortress: yoshiki, https://www.pixiv.net/artworks/70993592, https://safebooru.donmai.us/posts/11342710
+- n-la-dero: noasa, https://x.com/shikisimayu/status/1982302050223526247, https://safebooru.donmai.us/posts/11051425
+- n-lamia-forest: nagi itsuki, https://twitter.com/fuyu_mikan/status/1314915024012337152, https://safebooru.donmai.us/posts/4162077
+- n-lava-prison: c.z., https://www.pixiv.net/artworks/26547085, https://safebooru.donmai.us/posts/1141982
+- n-lepio-village: philipp urlich, https://www.artstation.com/artwork/gw83Ve, https://safebooru.donmai.us/posts/12184579
+- n-liberon-forest: reason, https://www.pixiv.net/artworks/142783726, https://safebooru.donmai.us/posts/11035158
+- n-libra-oasis: pat, https://www.deviantart.com/patvit/art/Egypt-Environment-780458178, https://safebooru.donmai.us/posts/7912216
+- n-loran-falls: meron 2770, https://twitter.com/meron_2770/status/1686121304427225089, https://safebooru.donmai.us/posts/6674497
+- n-ludhadan-cave: ame sagari, https://twitter.com/sasaza_d/status/846338145880752128, https://safebooru.donmai.us/posts/7539078
+- n-magpie-bridge: juliengeorgel, https://juliengeorgel.artstation.com/projects/gJ0lEE, https://safebooru.donmai.us/posts/9395747
+- n-main-temple-of-yatan: h1r6, https://www.pixiv.net/artworks/96197408, https://safebooru.donmai.us/posts/5124628
+- n-mirror-lake: narihayao, https://x.com/narihayao/status/1995430457157292186, https://safebooru.donmai.us/posts/10899515
+- n-mirror-mountains: shi yu, https://www.pixiv.net/artworks/72007006, https://safebooru.donmai.us/posts/3346657
+- n-mubaid-ruins: felixriano, https://www.artstation.com/artwork/obWwkz, https://safebooru.donmai.us/posts/10626359
+- n-norae-hills: philipp urlich, https://www.artstation.com/artwork/vbvXaE, https://safebooru.donmai.us/posts/11509683
+- n-overgeared-academy: sakais3211, https://www.pixiv.net/artworks/68104990, https://safebooru.donmai.us/posts/3079348
+- n-overgeared-god-temple: waisshu, https://x.com/yyish/status/1122675212275765249, https://safebooru.donmai.us/posts/12241906
+- n-overgeared-palace: hui-won park, https://twitter.com/iamagco/status/1508006373166129156, https://safebooru.donmai.us/posts/5226784
+- n-pangea-castle: tomo ro, https://www.pixiv.net/artworks/136382062, https://safebooru.donmai.us/posts/11270856
+- n-pangeas-four-smithies: refiend, https://www.deviantart.com/refiend/art/Fire-altar-862961810, https://safebooru.donmai.us/posts/9717987
+- n-paris-hotel-and-stadium: hachio81, https://www.pixiv.net/artworks/94214503, https://safebooru.donmai.us/posts/4923002
+- n-partu: garutaisa, https://www.pixiv.net/artworks/74768971, https://safebooru.donmai.us/posts/11968354
+- n-popo-forest: waisshu, https://x.com/yyish/status/969231712273154048, https://safebooru.donmai.us/posts/12271344
+- n-prison-of-eternity: banishment, https://www.pixiv.net/artworks/85034970, https://safebooru.donmai.us/posts/4152814
+- n-rab-the-whirlpool: jamie loughran, http://jamiedraws.tumblr.com/post/170286000318/my-full-submission-to-the-poketravelzine, https://safebooru.donmai.us/posts/3002711
+- n-rania-coast: kate avery, https://x.com/tagsalegirl/status/1711604769263886635, https://safebooru.donmai.us/posts/12448400
+- n-reinhardts-four-towers: ryan christian, https://x.com/RyanRodero/status/2093024273753637029, https://safebooru.donmai.us/posts/12081051
+- n-rock-forest: zhongjusun, https://www.artstation.com/artwork/XnKgBY, https://safebooru.donmai.us/posts/11088628
+- n-rolf-mountain: andreas rocha, https://www.artstation.com/artwork/4NVlYq, https://safebooru.donmai.us/posts/11021310
+- n-rollings-golden-temple: missile228, https://www.pixiv.net/artworks/84227943, https://safebooru.donmai.us/posts/4091267
+- n-ruger-dungeon: shiki makoto, https://www.pixiv.net/artworks/68360080, https://safebooru.donmai.us/posts/3098370
+- n-serev: home nobi, https://twitter.com/homenobi_bg/status/1654803248669401088, https://safebooru.donmai.us/posts/7871769
+- n-shangri-la: armandeo64, https://www.deviantart.com/armandeo64/art/flying-castle-253959373, https://safebooru.donmai.us/posts/8787558
+- n-snake-dungeon: ventralhound, https://www.deviantart.com/ventralhound/art/Ventral-s-metro-497144891, https://safebooru.donmai.us/posts/5127808
+- n-taleren-canyon: sin jonghun, https://huniartist.artstation.com/projects/KrNZ4W, https://safebooru.donmai.us/posts/5602822
+- n-taturans-plains: velinov, https://velinov.artstation.com/projects/VRZ5b, https://safebooru.donmai.us/posts/7738419
+- n-tellius-plains: lou xiaotiao, https://twitter.com/aterain2/status/1807414289658937737, https://safebooru.donmai.us/posts/7968160
+- n-temple-of-shadows: artist unknown, https://cdn.kimaris.gg/alchemystars-global/cg/backgrounds/21.webp, https://safebooru.donmai.us/posts/7974990
+- n-the-other-kingdoms: arsenixc, https://www.pixiv.net/artworks/81060971, https://safebooru.donmai.us/posts/3879644
+- n-the-small-principalities: coz, https://www.pixiv.net/artworks/23386621, https://safebooru.donmai.us/posts/1046302
+- n-third-temple-of-yatan: salada, https://www.pixiv.net/artworks/886492, https://safebooru.donmai.us/posts/421432
+- n-thorny-vine-forest: volvox819, https://www.pixiv.net/artworks/66002388, https://safebooru.donmai.us/posts/2934028
+- n-three-eyed-valley: taran fiddler, https://tfiddlerart.artstation.com/projects/lxz8Gz, https://safebooru.donmai.us/posts/7799793
+- n-tira-island: sylvain sarrailh, https://www.artstation.com/artwork/ZaqBnX, https://safebooru.donmai.us/posts/10931763
+- n-tomb-of-the-gods: jjcanvas, https://www.deviantart.com/jjcanvas/art/Civilization-127234207, https://safebooru.donmai.us/posts/9822844
+- n-tower-of-the-sun: uchio kazumasa, http://i1.pixiv.net/img-original/img/2016/02/28/00/31/47/55520576_p0.jpg, https://safebooru.donmai.us/posts/2422020
+- n-treasure-island: ono tomohiro, https://twitter.com/bgstudioceleste/status/1395499574819651585, https://safebooru.donmai.us/posts/6626098
+- n-vascos-labyrinth: ederora, https://ederora.lofter.com/post/1efe93bf_2b57fa026, https://safebooru.donmai.us/posts/5574869
+- n-volcanic-zone-of-talima: z.dk, https://www.pixiv.net/artworks/62600657, https://safebooru.donmai.us/posts/3146454
+- n-wind-lantern-inn: artist unknown, https://x.com/TGCF_Official/status/2101612331402735638, https://safebooru.donmai.us/posts/12229088
+- n-winston-castle: ruipadinha, https://ruipadinha.artstation.com/projects/XvNVw, https://safebooru.donmai.us/posts/7469962
+- n-yakumos-labyrinth: anato finnstark, https://anto-finnstark.artstation.com/projects/XnLOJy, https://safebooru.donmai.us/posts/4533546
+- n-yatan-temple: crimsonsword03, https://www.artstation.com/artwork/R3gZNW, https://safebooru.donmai.us/posts/11040082
 - nest: k-takano, https://www.pixiv.net/artworks/6711333, https://safebooru.donmai.us/posts/568664
 - office: denchou, https://twitter.com/ikke_i_trafikk/status/1645561786253598720, https://safebooru.donmai.us/posts/8271513
 - ogworld: kevin gnutzmans, https://x.com/kevin_gnutzmans/status/1633111143689383944, https://safebooru.donmai.us/posts/7725114
@@ -837,8 +1006,6 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - pines: piotrdura, https://www.deviantart.com/piotrdura/art/Swamp-relics-570987738, https://safebooru.donmai.us/posts/9746410
 - plaza: rua keep love, https://www.pixiv.net/artworks/138609411, https://safebooru.donmai.us/posts/10521833
 - port: atelier bono, https://www.pixiv.net/artworks/119802754, https://safebooru.donmai.us/posts/9095946
-- q-a-capsule-sauna: shinasty, https://www.pixiv.net/artworks/104975751, https://safebooru.donmai.us/posts/11994187
-- q-a-danchi-in-the-west: sitai xiii, https://www.pixiv.net/artworks/116907895, https://safebooru.donmai.us/posts/7352156
 - q-asgard-hall-of-doors: matsura ichirou, http://i2.pixiv.net/img-original/img/2015/05/24/17/27/00/50538521_p0.jpg, https://safebooru.donmai.us/posts/2020792
 - q-asgard-the-golden-stairs: merlimambrosuis, https://x.com/MerlinAmbrosuis/status/2130996616341635337, https://safebooru.donmai.us/posts/12735672
 - q-bamboo-ledger: zhongjusun, https://www.artstation.com/artwork/4Xvnd2, https://safebooru.donmai.us/posts/11068203
@@ -861,7 +1028,6 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - q-five-forbidden-zones: philipp urlich, https://twitter.com/somartist/status/1237315806205218816, https://safebooru.donmai.us/posts/3999991
 - q-fold-kingdom: mituura, http://i4.pixiv.net/img-original/img/2016/11/06/12/37/22/59824055_p0.jpg, https://safebooru.donmai.us/posts/2552750
 - q-frostlight-orc-village: nashidrop, https://x.com/nashidrop/status/2008932935022583844, https://safebooru.donmai.us/posts/11034343
-- q-fukuoka-and-the-south: prachinabana, https://www.pixiv.net/artworks/97895650, https://safebooru.donmai.us/posts/5525560
 - q-full-moon-lower-town: nagi itsuki, https://twitter.com/fuyu_mikan/status/1975322902343131218, https://safebooru.donmai.us/posts/10082770
 - q-galest: garutaisa, https://www.pixiv.net/artworks/74658642, https://safebooru.donmai.us/posts/7472110
 - q-garrison-of-straw: watanabe masato, https://twitter.com/water18color/status/1762030730056724874, https://safebooru.donmai.us/posts/8023776
@@ -874,10 +1040,7 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - q-hospital-capsule-ward: moonslanstudio, https://www.pixiv.net/artworks/87029570, https://safebooru.donmai.us/posts/4896395
 - q-hwan-border-steps: ling xiang, https://photo7n.gracg.com/uploadfile/photo/2017/11/pic_kkv98edhdfx49blrw4y67mkv4unlmn0j.jpg, https://safebooru.donmai.us/posts/2969816
 - q-hwang-gildongs-hideout: meron 2770, https://twitter.com/meron_2770/status/1683093439888637953, https://safebooru.donmai.us/posts/6679078
-- q-ikebukuro: hai to hickory, https://twitter.com/HaiHiko/status/1019961700903104513, https://safebooru.donmai.us/posts/3627618
 - q-imperial-airfield-of-rigal: doora, https://www.pixiv.net/artworks/51351209, https://safebooru.donmai.us/posts/2902572
-- q-kabukicho: fujitarian, https://www.pixiv.net/artworks/93782353, https://safebooru.donmai.us/posts/5018380
-- q-kanda-used-book-street: gahakuna kuroneko, https://www.pixiv.net/artworks/14306787, https://safebooru.donmai.us/posts/781750
 - q-kaohsiung-node: dkaism, https://twitter.com/dkaism/status/1466617836739170304, https://safebooru.donmai.us/posts/9610226
 - q-kaya-kingdom: koyama satsuki, https://twitter.com/KoyamaSatsuki/status/1842544539619504470, https://safebooru.donmai.us/posts/8251101
 - q-lantern-fen: wopgnop, https://www.deviantart.com/wopgnop/art/Dark-forest-commission-1179006801, https://safebooru.donmai.us/posts/9483677
@@ -888,11 +1051,8 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - q-media-kingdom: ame sagari, https://www.pixiv.net/artworks/67999764, https://safebooru.donmai.us/posts/3293023
 - q-moonless-port: you shimizu, http://i4.pixiv.net/img-original/img/2016/09/15/00/00/25/58984559_p0.png, https://safebooru.donmai.us/posts/2485242
 - q-murray-kingdom: andreas rocha, https://www.artstation.com/artwork/8lm0Kx, https://safebooru.donmai.us/posts/10993966
-- q-nagoya-workshops: owenxc, https://www.pixiv.net/artworks/52942122, https://safebooru.donmai.us/posts/10507464
 - q-national-museum-of-satisfy: jing, https://www.pixiv.net/artworks/68553117, https://safebooru.donmai.us/posts/3297106
-- q-odaiba: hankachi, https://twitter.com/koutyakizoku/status/1775469213148446789, https://safebooru.donmai.us/posts/7985198
 - q-old-crown-mine: fjsmu, https://www.pixiv.net/artworks/80150397, https://safebooru.donmai.us/posts/5683764
-- q-osaka: yamakou, https://www.pixiv.net/artworks/55501145, https://safebooru.donmai.us/posts/9508321
 - q-pa-kingdom: yu xian, https://yuxian93.lofter.com/post/2d1a31_1c70718b3, https://safebooru.donmai.us/posts/11058941
 - q-pandemonium-vault: kurasuta, https://twitter.com/R_E_C_flctiond/status/1508451501512949761, https://safebooru.donmai.us/posts/5230504
 - q-paper-moon-pass: magewappa z, https://www.pixiv.net/artworks/128956905, https://safebooru.donmai.us/posts/9133944
@@ -913,7 +1073,6 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - q-rotemon-kingdom: andreas rocha, https://www.artstation.com/artwork/n0EZaK, https://safebooru.donmai.us/posts/11017850
 - q-saint-odes-orchard: philipp urlich, https://www.artstation.com/artwork/D5OKnA, https://safebooru.donmai.us/posts/11180029
 - q-salt-orchard: yamakou, https://www.pixiv.net/artworks/64600603, https://safebooru.donmai.us/posts/9508139
-- q-sendai-coast: donghai xian yuwang, https://www.pixiv.net/artworks/109109609, https://safebooru.donmai.us/posts/10201450
 - q-seventh-city: merlimambrosuis, https://twitter.com/MerlinAmbrosuis/status/1381172248451502081, https://safebooru.donmai.us/posts/9742825
 - q-skaner-row: chipie 0114, https://www.pixiv.net/artworks/128166646, https://safebooru.donmai.us/posts/10535146
 - q-stitch: nagi itsuki, https://www.pixiv.net/artworks/60303001, https://safebooru.donmai.us/posts/2564762
@@ -923,24 +1082,17 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - q-titan-palace-of-red-energy: momokurianzu, https://www.pixiv.net/artworks/65797058, https://safebooru.donmai.us/posts/4324191
 - q-titan-rose-ward: noasa, https://www.pixiv.net/artworks/131672517, https://safebooru.donmai.us/posts/9486827
 - q-titan-the-undercity: poppo sutchy, https://www.pixiv.net/artworks/38777338, https://safebooru.donmai.us/posts/1514466
-- q-tsukiji-and-toyosu: shanchi, https://x.com/ShanChi__/status/2085371320171393422, https://safebooru.donmai.us/posts/11937501
 - q-twelve-zodiac-gates: hazamakonozama, https://www.pixiv.net/artworks/101586903, https://safebooru.donmai.us/posts/10518949
-- q-ueno-and-ameyoko: huiioper, https://twitter.com/huiioper/status/1769165718082482463, https://safebooru.donmai.us/posts/9061533
 - q-verrins-rest: sumassha t t, https://www.pixiv.net/artworks/150984619, https://safebooru.donmai.us/posts/12523809
 - q-war-gods-steps: void 0, https://www.pixiv.net/artworks/71598345, https://safebooru.donmai.us/posts/4406611
 - q-well-without-rope: mitsuki, https://www.pixiv.net/artworks/88522703, https://safebooru.donmai.us/posts/8997706
-- q-yokohama: sadajiro, https://picdig.net/sadajiro/projects/49f26fae-8ac8-4367-a1bc-59aac0ce6178, https://safebooru.donmai.us/posts/7699454
 - q-yurt-pass: akiyama uta, https://www.pixiv.net/artworks/69164932, https://safebooru.donmai.us/posts/3284087
 - q-zebras-earldom: philipp urlich, https://twitter.com/somartist/status/1646626727014039553, https://safebooru.donmai.us/posts/6228398
 - redsea: bisbiswas, https://www.deviantart.com/bisbiswas/art/Undisturbed-922167318, https://safebooru.donmai.us/posts/12580078
 - reidancity: hankachi, https://www.pixiv.net/artworks/67506652, https://safebooru.donmai.us/posts/4894649
 - saharan: marceau nakayama, https://maugerbaptiste3.artstation.com/projects/vDV5WA, https://safebooru.donmai.us/posts/7266048
 - school: itinana, https://www.pixiv.net/artworks/49107616, https://safebooru.donmai.us/posts/10999657
-- seoul: hoshiumisora, https://www.pixiv.net/artworks/74631555, https://safebooru.donmai.us/posts/5283143
-- shibuya: sadajiro, https://picdig.net/sadajiro/projects/8bb21f09-366d-480d-bb91-b83494ca3c97, https://safebooru.donmai.us/posts/7699334
-- shinjuku: melonpan, https://www.pixiv.net/artworks/140681229, https://safebooru.donmai.us/posts/10717595
 - siren: dattosan, https://x.com/ddaatt33/status/1778908073404551335, https://safebooru.donmai.us/posts/8338012
-- site: makoron117117, https://www.pixiv.net/artworks/91352546, https://safebooru.donmai.us/posts/9886802
 - skyline: garutaisa, https://www.pixiv.net/artworks/78165290, https://safebooru.donmai.us/posts/7592985
 - smallk: wengcang hefeng, https://www.pixiv.net/artworks/124938784, https://safebooru.donmai.us/posts/9713169
 - snow: ikasamahideo, https://www.pixiv.net/artworks/94710345, https://safebooru.donmai.us/posts/11649735
@@ -954,6 +1106,105 @@ All 146 pieces were written for this extension; none is taken from the anime, a 
 - trempet: porforever, https://twitter.com/Porforever/status/1593186853578223616, https://safebooru.donmai.us/posts/5830808
 - valhalla: satoru wada, https://www.pixiv.net/artworks/75073409, https://safebooru.donmai.us/posts/4312057
 - village: mac naut, https://www.pixiv.net/artworks/60967601, https://safebooru.donmai.us/posts/4019266
+- w-accra: pei, https://www.pixiv.net/artworks/82455901, https://safebooru.donmai.us/posts/3964235
+- w-agnus-s-castle: raphael-lacoste, https://www.artstation.com/artwork/xORGY, https://safebooru.donmai.us/posts/10680031
+- w-alexander-s-family-flat: luchsyy, https://luchsyy.tumblr.com/post/813985282137391104, https://safebooru.donmai.us/posts/11558521
+- w-asuka-s-estate: dao dao, https://www.pixiv.net/artworks/74244655, https://safebooru.donmai.us/posts/3801518
+- w-athens: ibsukionsen, https://www.pixiv.net/artworks/95415260, https://safebooru.donmai.us/posts/7884897
+- w-barcelona: sumassha t t, https://www.pixiv.net/artworks/140910647, https://safebooru.donmai.us/posts/10744702
+- w-beijing: ling xiang, https://anubis1982918.artstation.com/projects/3qPW4m, https://safebooru.donmai.us/posts/5449134
+- w-berlin: hisachan55cute, https://twitter.com/hisachan55cute/status/1959173475509432748, https://safebooru.donmai.us/posts/10039340
+- w-black-teddy-s-family-home: bai huashu, https://www.pixiv.net/artworks/130867396, https://safebooru.donmai.us/posts/10490751
+- w-blue-tile-ribs: artist unknown, https://safebooru.donmai.us/posts/11593478
+- w-bondre-s-flat: ashima, https://endorfin.info/, https://safebooru.donmai.us/posts/10431529
+- w-boston: mowang kuroya, https://www.pixiv.net/artworks/103201770, https://safebooru.donmai.us/posts/11085961
+- w-bubat-s-flat: xingzhi lv, https://www.pixiv.net/artworks/101579981, https://safebooru.donmai.us/posts/5711027
+- w-casablanca: flaviobolla, https://www.deviantart.com/flaviobolla/art/The-Blue-Palace-894553126, https://safebooru.donmai.us/posts/9732153
+- w-chicago: artist unknown, https://t.bilibili.com/841822197158772790, https://safebooru.donmai.us/posts/8478374
+- w-chris-s-family-house: adolf hitler, https://commons.wikimedia.org/wiki/File:Adolf_Hitler_Der_Alte_Hof.jpg, https://safebooru.donmai.us/posts/8522125
+- w-coke-s-flat: foxeleos, https://www.pixiv.net/artworks/77401079, https://safebooru.donmai.us/posts/5464955
+- w-daejin-group: arsenixc, https://www.pixiv.net/artworks/72169242, https://safebooru.donmai.us/posts/3353196
+- w-damian-s-house: dizim, https://twitter.com/googoogaga733/status/1834969905860424053, https://safebooru.donmai.us/posts/8196040
+- w-eat-spicy-jokbal-s-shop: shonan211, https://www.pixiv.net/artworks/93033767, https://safebooru.donmai.us/posts/4899417
+- w-edinburgh: nele-diel, https://www.deviantart.com/nele-diel/art/Castle-in-Morning-Light-788581657, https://safebooru.donmai.us/posts/6344686
+- w-euphemina-s-flat: xingzhi lv, https://www.pixiv.net/artworks/100326560, https://safebooru.donmai.us/posts/5589879
+- w-faker-s-flat: reason, https://www.pixiv.net/artworks/109068489, https://safebooru.donmai.us/posts/6405616
+- w-goshar-s-house: decomposedmaw, https://decomposedmaw.tumblr.com/post/793642748040413184, https://safebooru.donmai.us/posts/9934024
+- w-grandfather-shin-s-house: gingham vest, https://www.pixiv.net/artworks/87535868, https://safebooru.donmai.us/posts/4354584
+- w-grid-s-building: arsenixc, https://www.pixiv.net/artworks/69071764, https://safebooru.donmai.us/posts/3149993
+- w-grid-s-penthouse: denki, https://www.pixiv.net/artworks/76691924, https://safebooru.donmai.us/posts/3622282
+- w-grid-s-village: yosanann, https://www.pixiv.net/artworks/110377381, https://safebooru.donmai.us/posts/6544126
+- w-halifax: huhv., https://www.pixiv.net/artworks/105040218, https://safebooru.donmai.us/posts/9481114
+- w-hao-s-family-house: zimuyu zim, https://www.weibo.com/1825014043/4732911594771870, https://safebooru.donmai.us/posts/8684858
+- w-haster-s-mansion: artist unknown, https://www.weibo.com/7521490767/MEdVCeSyi, https://safebooru.donmai.us/posts/8684916
+- w-hospital-on-moscow-s-edge: artist unknown, https://twitter.com/BunAl_PR/status/1300720314331156480, https://safebooru.donmai.us/posts/6779388
+- w-hurent-s-ranch: xingyue ling, https://www.pixiv.net/artworks/109806931, https://safebooru.donmai.us/posts/6497442
+- w-huroi-s-family-camp: sakaue111, https://twitter.com/sakaue111/status/1690653090712850432, https://safebooru.donmai.us/posts/6862676
+- w-huroi-s-floor: xingzhi lv, https://www.pixiv.net/artworks/115238967, https://safebooru.donmai.us/posts/7108526
+- w-ibellin-s-family-house: surafin, https://www.pixiv.net/artworks/73461678, https://safebooru.donmai.us/posts/6327112
+- w-idan-s-kitchen: arsenixc, https://www.pixiv.net/artworks/94484427, https://safebooru.donmai.us/posts/4998008
+- w-incheon-airport: artist unknown, https://safebooru.donmai.us/posts/9483201
+- w-innsbruck: naohiro, https://twitter.com/naohiro0887/status/1988538788847472927, https://safebooru.donmai.us/posts/10265904
+- w-istanbul: atelier bono, https://www.pixiv.net/artworks/100196286, https://safebooru.donmai.us/posts/9141554
+- w-jishuka-s-house-in-rio: maju, https://www.pixiv.net/artworks/110887765, https://safebooru.donmai.us/posts/6673658
+- w-jishuka-s-penthouse: novish, https://www.pixiv.net/artworks/141245465, https://safebooru.donmai.us/posts/12131629
+- w-katz-s-flat: yoh4038, https://x.com/yoh4038/status/1864590260409434201, https://safebooru.donmai.us/posts/11342530
+- w-kraugel-s-house-in-america: yamakou, https://www.pixiv.net/artworks/55799638, https://safebooru.donmai.us/posts/9508316
+- w-kraugel-s-house-in-moscow: popauuu, https://twitter.com/popauuu/status/1930633749152075912, https://safebooru.donmai.us/posts/9780163
+- w-kraugel-s-villa: promasic, https://www.pixiv.net/artworks/117482104, https://safebooru.donmai.us/posts/11832659
+- w-laella-s-house: honda kouhei, https://twitter.com/kouhei_honda_/status/1943223222931010042, https://safebooru.donmai.us/posts/9755409
+- w-las-vegas-and-the-desert: monorisu, https://www.pixiv.net/artworks/14204555, https://safebooru.donmai.us/posts/5284868
+- w-lauel-s-house: rua keep love, https://x.com/RUA_keep_love/status/2073742383133724868, https://safebooru.donmai.us/posts/11732624
+- w-lauel-s-mansion: michspich, https://x.com/MichSpich/status/2116543717456646274, https://safebooru.donmai.us/posts/12488660
+- w-lee-jinmyung-s-residence: yk funa, https://www.pixiv.net/artworks/60880623, https://safebooru.donmai.us/posts/2678771
+- w-lee-junho-s-flat: mr.koala, https://www.pixiv.net/artworks/116522077, https://safebooru.donmai.us/posts/10507427
+- w-lim-cheolho-s-house: artist unknown, https://safebooru.donmai.us/posts/11224455
+- w-london: guchico, https://www.pixiv.net/artworks/29983915, https://safebooru.donmai.us/posts/1252201
+- w-lyon: suzu, https://www.pixiv.net/artworks/90015290, https://safebooru.donmai.us/posts/4772219
+- w-manila: seo tatsuya, https://www.pixiv.net/artworks/7870104, https://safebooru.donmai.us/posts/636199
+- w-moscow: yorktown cv-5, https://www.pixiv.net/artworks/92310689, https://safebooru.donmai.us/posts/4917641
+- w-mumbai: mugon, https://www.pixiv.net/artworks/11160942, https://safebooru.donmai.us/posts/711183
+- w-new-york: seo tatsuya, http://seiga.nicovideo.jp/seiga/im1786800, https://safebooru.donmai.us/posts/1626282
+- w-ogc-tower: akabane 1999, https://www.pixiv.net/artworks/110403405, https://safebooru.donmai.us/posts/9216094
+- w-oh-misuk-s-flat: luchsyy, https://luchsyy.tumblr.com/post/813985282137391104, https://safebooru.donmai.us/posts/11558531
+- w-osaka: niko p, http://nik0964jyp.wixsite.com/nik0964/-personal-?lightbox=i3nao, https://safebooru.donmai.us/posts/3149675
+- w-palermo: paruperu, https://www.pixiv.net/artworks/149765753, https://safebooru.donmai.us/posts/12210265
+- w-paris: kei52415743, https://twitter.com/kei52415743/status/1658651166962778112, https://safebooru.donmai.us/posts/8385518
+- w-peak-sword-s-flat: sanxian, https://www.pixiv.net/artworks/106090916, https://safebooru.donmai.us/posts/6133012
+- w-pon-s-flat-in-barcelona: taizo, https://www.pixiv.net/artworks/133362624, https://safebooru.donmai.us/posts/9726100
+- w-pon-s-loft: sanegesan, https://twitter.com/sanegesan/status/1659911895959363587, https://safebooru.donmai.us/posts/7835361
+- w-prague: sawitou mizuki, https://x.com/Mizkichi_BG/status/2048339299553419696, https://safebooru.donmai.us/posts/11315987
+- w-regas-s-hall: sitai xiii, https://www.pixiv.net/artworks/101684587, https://safebooru.donmai.us/posts/9479652
+- w-regas-s-home-in-london: sicuvn, https://www.artstation.com/artwork/Ezd1wA, https://safebooru.donmai.us/posts/11145259
+- w-resh-s-room: tk, https://www.pixiv.net/artworks/118067674, https://safebooru.donmai.us/posts/10507254
+- w-rio-de-janeiro: miyoshi ryo, https://www.pixiv.net/artworks/58909416, https://safebooru.donmai.us/posts/2838303
+- w-sao-paulo: fangpeii, https://www.pixiv.net/artworks/87158767, https://safebooru.donmai.us/posts/11939587
+- w-seattle: dao dao, https://www.pixiv.net/artworks/68648132, https://safebooru.donmai.us/posts/3117614
+- w-skunk-s-mother-s-house: naohiro, https://www.pixiv.net/artworks/102875395, https://safebooru.donmai.us/posts/5830618
+- w-song-s-workshop: artist unknown, https://static.wikia.nocookie.net/shining-live/images/8/89/Bg_Workshop.png/revision/latest?cb=20211122184735, https://safebooru.donmai.us/posts/6138664
+- w-sydney: sylvain sarrailh, https://www.artstation.com/artwork/9go1R, https://safebooru.donmai.us/posts/10910619
+- w-taipei: ame, https://www.pixiv.net/artworks/78883137, https://safebooru.donmai.us/posts/3764184
+- w-texas-hill-country: ogata tank, https://www.pixiv.net/artworks/71711491, https://safebooru.donmai.us/posts/5277864
+- w-the-old-capsule-room: aimeedrawsstuff, https://twitter.com/aimeedrawsstuff/status/1758932471826333750, https://safebooru.donmai.us/posts/9111522
+- w-the-poisonous-wave: nabari, https://www.pixiv.net/artworks/88680955, https://safebooru.donmai.us/posts/8646252
+- w-the-shins-shop-and-field: niko p, http://i4.pixiv.net/img-original/img/2015/11/09/01/45/54/53459623_p0.jpg, https://safebooru.donmai.us/posts/2173918
+- w-the-shins-sixth-floor: xingzhi lv, https://www.pixiv.net/artworks/101655736, https://safebooru.donmai.us/posts/5721160
+- w-the-yoons-flat: cola, https://twitter.com/c_o_l_a/status/1176813843894304768, https://safebooru.donmai.us/posts/9173153
+- w-toban-s-house: marktal, https://twitter.com/MasashiKageyama/status/1550674594604130304, https://safebooru.donmai.us/posts/9082222
+- w-tokyo: leetius, https://www.pixiv.net/artworks/113962725, https://safebooru.donmai.us/posts/9976922
+- w-toon-s-fruit-shop: yi wenbiao, https://www.pixiv.net/artworks/92918137, https://safebooru.donmai.us/posts/4898723
+- w-toon-s-old-quarter: dao dao, https://www.pixiv.net/artworks/55476482, https://safebooru.donmai.us/posts/2838230
+- w-toronto: huashijw, https://www.pixiv.net/artworks/92585229, https://safebooru.donmai.us/posts/4761281
+- w-tromso-and-the-north: hati 98, https://www.pixiv.net/artworks/147045837, https://safebooru.donmai.us/posts/11795292
+- w-ulaanbaatar-and-the-steppe: ying yi, https://x.com/qing0ying0/status/2087390399656866162, https://safebooru.donmai.us/posts/11980329
+- w-vantner-s-bar: xingzhi lv, https://www.pixiv.net/artworks/89207075, https://safebooru.donmai.us/posts/4886829
+- w-vantner-s-house-in-halifax: slow d, https://twitter.com/slow_haru/status/1100702860868603905, https://safebooru.donmai.us/posts/9270603
+- w-warsaw: grzegorz wrobel, https://www.deviantart.com/greegw/art/Old-Town-in-Warsaw-925907579, https://safebooru.donmai.us/posts/5832064
+- w-yerim-s-home: gom jabbar, https://www.pixiv.net/en/artworks/55954604, https://safebooru.donmai.us/posts/7633303
+- w-yongsungkak: xingzhi lv, https://www.pixiv.net/artworks/89083953, https://safebooru.donmai.us/posts/4888204
+- w-yura-s-mansion: arsenixc, https://www.deviantart.com/arsenixc/art/Ellie-Mansion-711240037, https://safebooru.donmai.us/posts/3288509
+- w-yura-s-tower: hariken, https://twitter.com/kynemuro/status/1668254115850334219, https://safebooru.donmai.us/posts/6404399
+- w-zibal-s-hangar: foxeleos, https://www.pixiv.net/artworks/78381243, https://safebooru.donmai.us/posts/5578667
 - winstontown: shamogin, https://www.pixiv.net/artworks/126245028, https://safebooru.donmai.us/posts/10500750
 - xing: noba, https://www.pixiv.net/artworks/71817974, https://safebooru.donmai.us/posts/3327295
 - zodiac: pei, https://x.com/kuroneko_no_pei/status/1179658670428192768, https://safebooru.donmai.us/posts/12438932

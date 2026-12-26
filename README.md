@@ -1,20 +1,57 @@
-# Overgeared Companion 5.5
+# Overgeared Companion 5.10
 
-The game panel for the **Overgeared Living World** card in SillyTavern. It reads the WORLD STATE and COMBAT panels the card writes, shows your hero and the world around them, and quietly tells the story what day it is, who's in the room, what the sky's doing and who has a reason to write to you. It never calls a model, needs no key and works offline. All pictures and maps are in this folder.
+The game panel for the **Overgeared Living World** card, in SillyTavern and in Lumiverse. It reads the WORLD STATE and COMBAT panels the card writes, shows your hero and the world around them, and quietly tells the story what day it is, who's in the room, what the sky's doing and who has a reason to write to you. It never calls a model, needs no key and works offline. All pictures and maps are in this folder.
 
 You don't have to do anything. Install it once, press one button, play.
 
-## New in 5.6.0: SillyTavern and Lumiverse, and a real window
+The companion counts its own versions. It only gets a new number when something in it changes, so it needn't match the number of the card. This one belongs with card 6.3 and still reads chats from older cards.
 
-- **One folder for both apps.** The same GitHub repository installs in SillyTavern and in Lumiverse.
-- **It behaves like a window.** Drag it by its top, pull any edge or corner to resize it. Double-click the top to put it back. It remembers its place and size. Maps and picture windows do the same on a wide screen.
+## New in 5.10.0
+- **Satisfy goes on without you, and your phone tells you.** While your character is logged out, whatever the whole world saw comes as a notification on the day it happens. The Life tab keeps the list. The arcs move with the clock on the wall outside: if the story forgets to move Satisfy's date, the companion reminds it. Write "I don't log in for a month" and the story gets the new date, the new arc and the headlines in the same turn. Nothing secret is ever sent.
+- **Back after a while.** When you log in again the story hears how long you were gone and what you missed.
+- **Your name**, in the World tab: followers, contracts, infamy, the price on your head (a third more every two weeks), cells and the days left in them, rivals who are getting ready. Hunters and rivals come when their time is up. It fills itself from the story.
+- **Health and studies** stand in the Life tab. Somebody born in Satisfy has the next quarter day in the World tab instead.
+- News on the phone is no longer listed among your letters.
 
-**Lumiverse:** Extensions → Install from Source → paste the link of your repository. It asks for these permissions, please allow them all: interceptor, generation.
-**SillyTavern:** Extensions → Install extension → paste the same link.
+## Repaired in 5.9.1
+- In real life the big clock on the panel is the one on the wall outside, and no feast of Satisfy is announced there.
+- One mistyped day number can no longer freeze the page or run out all your timed quests.
+- Very long chats are read about five times faster.
+- After four weeks without rent the Life tab says there's a new lock.
 
-The files must lie at the top of the repository: `spindle.json` and `manifest.json` have to be visible on its first page, not inside a folder. If Lumiverse says "No spindle.json found", that is the reason.
+## New in 5.9.0
+
+- **A Life tab** for the world outside the game. It fills itself from the story: what's in your account, when the rent is due and whether you have it, what your gold is worth in won (100 gold is ₩120,000, the site keeps 5%), your room, your job and next shift, dates, and what you promised to whom.
+- **The hours in the capsule.** A bar shows how long you've been in since you last slept. From ten hours on the story is told how your body feels, and at twenty the capsule throws you out.
+- **It reminds the story, and you.** Rent day, payday, a shift you're about to miss, somebody waiting at a restaurant: the story hears of it on the right day, and you get one line in the corner.
+- Characters who were born in Satisfy have no such tab, because they have no such life.
+
+## New in 5.8.0
+
+- **A globe.** The map has a fourth tab: the whole Earth. Drag it to turn, scroll or pinch to come closer, touch a city to read it and travel there. Fog lies over every place you haven't been to or heard of.
+- **Homes.** Everybody's house has a page, a picture and a pin, but you only see it once you have the address: somebody gives it to you, or you find the door. Your address book stands under the map.
+- **People move.** Homes belong to arcs. An old address stays in your book, marked as old.
+- **Where they live now** stands on each person's page, or how one gets the address.
+- **99 new places and 50 new people** with pictures, and music for every place. 370 places in all.
+
+## New in 5.7.0
+
+- **Your level follows the story.** It reads the level however the story writes it: in the header, in a system window, or in a sentence like "you're level 14 now". The same went for experience, HP, gold, stats, class and skills, which had the same fault.
+- **A quest tab that keeps itself.** Every quest you get lands there on its own. Tap one to read what it's about, what's left to do, what it pays and how long you have. Finished, failed and run-out quests leave the list by themselves. Quests without a date stay until you've done them.
+- **Seoul and Korea.** The world outside the game now has the right country: maps of Seoul and South Korea, new pictures for its places, new music for them.
+- **81 new places** with pictures, map pins and music of their own, from the Yatan temple where Grid and Doran die to Bellitori under the sea. 14 more in South Korea, from the DMZ to Ulleungdo. 272 in all.
+- **What they carry.** A person's page says which weapon they have in the current arc and how they fight with it: Yura has a staff and black magic until she leaves the church, and a magic gun after that.
+- **Quieter mistakes.** Swipe, edit or delete a reply and the level and the quests go back with it.
 
 ## Install
+
+There are two ways into SillyTavern and one into Lumiverse. The folder is the same.
+
+**Lumiverse:** Extensions → Install from Source → paste the link of your repository. Allow both permissions it asks for (interceptor, generation): without them the story doesn't hear what day it is. Use the card whose name ends in **(Lumiverse)**. The files must lie at the top of the repository, so that `spindle.json` shows on its first page, not inside a folder.
+
+**SillyTavern, by link:** Extensions → Install extension → paste the same link.
+
+**SillyTavern, by hand:**
 
 Updating from an older version: delete the old folder first, then do the same. Your builds are saved in the chats and stay.
 
@@ -41,12 +78,12 @@ On a phone the panel waits behind that round button, top right, so the story has
 
 ## The music
 
-146 pieces, written for this world, nearly all without words. They start by themselves with your first tap and change with the scene.
+149 pieces, written for this world, nearly all without words. They start by themselves with your first tap and change with the scene.
 
-- **Every place** of the 177 has its own choice, usually two or three pieces, often different ones at night. A royal castle dances. A Yatan castle has an organ, a harpsichord and nobody in the mirror. Vampires, demons, ice, soldiers and ruins each have a castle music of their own.
+- **Every place** of the 370 has its own choice, usually two or three pieces, often different ones at night. A royal castle dances. A Yatan castle has an organ, a harpsichord and nobody in the mirror. Vampires, demons, ice, soldiers and ruins each have a castle music of their own.
 - **At the forge** the hammer sets the beat as soon as you start forging. When something legendary is finished, it gets its own piece.
 - **Every one of the 37 raid bosses** has its own theme. It speeds up a little as the boss weakens. Yatan's cult fights to a cathedral organ, his servants to something worse, and Yatan himself brings an opera choir.
-- **The 🔊 button** at the top opens the player: pause, a slider to jump back or ahead, back, next, and **Radio**, which shuffles through everything wherever you are. Tap Radio again and the scene chooses. "All 146 pieces" plays any one you like.
+- **The 🔊 button** at the top opens the player: pause, a slider to jump back or ahead, back, next, and **Radio**, which shuffles through everything wherever you are. Tap Radio again and the scene chooses. "All 149 pieces" plays any one you like.
 - **Three switches**, each with its own volume: music, sound effects, ambience.
 
 ## Points
@@ -74,9 +111,10 @@ Gear menu, "This world": NPCs, letters, news, quests, story, danger, levels, rom
 - **World.** Date, how far the arc has gone, news, what towns think of you, the job board, your world rank, things of yours that are out there and who has them.
 - **Bonds.** Everybody you've dealt with. ◆ is friendship, -100 to 100. ♥ is romance, 0 to 100, and appears only once a grown person's heart has moved. A marriage with an NPC has its own box with ring, mood and month.
 - **Skills.** You only ever see the trees you own: 86 classes with 1,088 skills, skills of your blood, skills you made up. One point a level, an ultimate costs three. If you write in the story that a skill works, it wakes up here too.
-- **Stats, Quests, Bag, Guild.** Quest windows have Accept and Decline. The guild has its own tree with 25 skills.
+- **Quests.** A list of everything you've taken on: main, side, hidden, class and guild quests, with a clock on those that run out. Tap one for the whole page: who gave it, what to do, how far you are, the reward, the penalty, the time left by the story's own calendar. An offer waits at the top with Accept and Decline. Done, failed or out of time, it leaves the list and rests under "Finished".
+- **Stats, Bag, Guild.** The guild has its own tree with 25 skills.
 - **Yours.** Home, shop, land with its five needles, mounts, pets. Each gets a page the moment you own one.
-- **Maps** of Satisfy, Japan and Tokyo. Satisfy starts nearly empty and fills as you travel or hear of places. 177 places with pictures.
+- **Maps** of Satisfy, Korea and Seoul, and a globe of the whole Earth. They start nearly empty and fill as you travel or hear of places. 370 places with pictures.
 - **Books.** Monsters, raid bosses, peoples, arenas, spells, trades, shops, dungeons, gear sets, achievements, and a collection of everything you've found or made.
 - **People.** 914 of them with a picture, an outfit and a body for every stretch of the story, and what they wear outside the game. Later looks stay covered until you ask.
 - **Leaderboard.** The ranking of your arc with you on it, by name or as Anonymous.

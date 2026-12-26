@@ -38,7 +38,7 @@ function fight(o) {
   if (big) return { k: 'boss', L: ['boss_one', 'boss_two'], hot: hp == null ? 0 : (100 - hp) / 100, boss: true };
   if (o.arena || (o.foes.length === 1 && o.person)) return { k: 'duel', L: o.region === 'east' ? ['battle_east', 'battle_duel'] : ['battle_duel'], hot: 0 };
   if (o.region === 'east') return { k: 'east', L: ['battle_east'], hot: 0 };
-  const g = { sea: ['battle_sea'], deep: ['battle_deep'], hell: ['battle_demon'], sky: ['battle_god', 'battle_field'], town: ['battle_town'], tokyo: ['battle_duel'] }[o.ground];
+  const g = { sea: ['battle_sea'], deep: ['battle_deep'], hell: ['battle_demon'], sky: ['battle_god', 'battle_field'], town: ['battle_town'], seoul: ['battle_duel'] }[o.ground];
   if (g) return { k: `g:${o.ground}`, L: g, hot: 0 };
   return night(o.hour) ? { k: 'nightfight', L: ['battle_night', 'battle_field'], hot: 0 } : { k: 'field', L: ['battle_field', 'battle_night'], hot: 0 };
 }
@@ -53,7 +53,7 @@ const SPOTS = [
   [/\bcathedral|\bchurch|\bvatican|\bchapel|\bmonastery|\babbey|\bbasilica/i, ['vatican', 'temple']], [/\btemple|\bshrine|\bsanctuary/i, ['temple', 'vatican']],
   [/\bgraveyard|\bcemetery|\bcrypt|\bcatacomb|\bossuary|\bbarrow\b/i, ['graveyard']], [/\btombs?\b|\bmausoleum|\bsepulch/i, ['tomb']],
   [/\bdragon'?s? (?:nest|lair|den)|\bnest\b|\blair\b|\bdragon bone/i, ['dragon_lair']], [/\bprison|\bcells?\b|\bjail|\bgaol|\boubliette/i, ['prison', 'dungeon']], [/\bmines?\b|\bmine ?shaft|\bquarry/i, ['mine', 'cave']], [/\bvolcan|\blava\b|\bcrater|\bmagma/i, ['volcano']], [/\bairship|\bflying ship|\bskyship|\baerie|\bairfield/i, ['airship']], [/\bglacier|\bice (?:cave|field)/i, ['glacier', 'snow']], [/\bdungeon|\blabyrinth|\bmaze|\bsewer|\bundercity|\bfloor \d+|\bvault\b/i, ['dungeon', 'cave']], [/\bcaves?\b|\bcavern|\bgrotto|\btunnel|\bunderground/i, ['cave', 'dungeon']],
-  [/\bruins?\b|\bold battlefield|\bremains\b/i, ['ruins']], [/\barena|\bcolosseum|\bstadium|\bcoliseum|\btournament|\btokyo dome|\bcompetition/i, ['arena']],
+  [/\bruins?\b|\bold battlefield|\bremains\b/i, ['ruins']], [/\barena|\bcolosseum|\bstadium|\bcoliseum|\btournament|\b(?:tokyo dome|jamsil)|\bcompetition/i, ['arena']],
   [/\bharbou?r|\bdocks?\b|\bpier\b|\bquays?\b|\bport\b|\bfish market/i, ['harbour', 'sea'], ['harbour', 'town_night']], [/\b(?:war|siege|army|military) ?camp|\bbarracks|\bfortress|\bgarrison|\bbattlements|\bramparts|\bfront ?line/i, ['war_camp', 'battle_war'], ['war_camp']],
   [/\bcampfire|\bcamp\b|\btents?\b/i, ['night', 'road_wild'], ['night']], [/\bfarm|\bbarn\b|\bterraces?\b|\bpaddock|\borchard/i, ['farm', 'village'], ['night']], [/\bcanal|\bgondola/i, ['canal']], [/\bswamp|\bfen\b|\bmarsh|\bbog\b/i, ['swamp']],
 ];
@@ -96,26 +96,124 @@ Hwan Kingdom: east_court zodiac
 Full Moon Fortress: moon_fortress castle_war
 Starting villages: village town_day / town_night village
 Dungeons of the West: dungeon cave
-Two worlds: home tokyo_day / tokyo_night
-Nagamine house: home
-Hello work and building sites: office tokyo_day
-Shinjuku: tokyo_day cafe / kabukicho tokyo_night
-Akihabara: akiba tokyo_day / akiba tokyo_night
-Shibuya and Harajuku: tokyo_day akiba / tokyo_night kabukicho
+Two worlds: home seoul_day / seoul_night
+Shin house: home
+Labour office and building sites: office seoul_day
+Gangnam: seoul_day cafe / jongno seoul_night
+Yongsan Electronics Market: yongsan seoul_day / yongsan seoul_night
+Hongdae and Myeongdong: hongdae seoul_day / hongdae jongno
 Sehee's school: school
 S.A. Group tower: office
-Tokyo Dome and stadiums: arena tokyo_day
-Yura's penthouse: cafe home / tokyo_night home
-Kyoto and Nara: kyoto
-Hokkaido and the north: snow home
-Okinawa: okinawa
-Mount Fuji and Hakone: kyoto mountains
+Olympic Stadium and arenas: arena seoul_day
+Yura's mansion: cafe home / seoul_night home
+Grid's building: cafe home / seoul_night home
+The Shins' sixth floor: home
+Grid's penthouse: home seoul_day / seoul_night home
+Grid's Village: seoul_day cafe / seoul_night jongno
+Yura's tower: office gilded / seoul_night gilded
+Jishuka's penthouse: hongdae cafe / seoul_night hongdae
+Regas's hall: arena school / home
+Pon's loft: cafe gilded / seoul_night cafe
+Vantner's bar: tavern cafe / tavern jongno
+Huroi's floor: steppe home / steppe
+Lauel's house: mage_tower library / castle_night library
+Peak Sword's flat: hongdae yongsan / home yongsan
+Eat Spicy Jokbal's shop: market_seoul tavern / jongno tavern
+Yerim's home: hongdae home / home
+The Shins' shop and field: farm market_seoul / home
+Grandfather Shin's house: farm gyeongju / home night
+Blue Tile Ribs: market_seoul gilded / jongno
+Yongsungkak: market_seoul east / jongno
+Song's Workshop: forge_east forge_work / forge_east
+OGC tower: hongdae office / seoul_night
+The old capsule room: yongsan / yongsan home
+Daejin Group: office
+Lee Jinmyung's residence: gyeongju gilded / gyeongju
+Lim Cheolho's house: home cafe / home
+The Yoons' flat: home cafe / home
+Lee Junho's flat: yongsan office / yongsan home
+The Poisonous Wave: undercity / undercity jongno
+Kraugel's villa: mountains home / home night
+Toon's fruit shop: market_seoul cafe / home
+Resh's room: home
+Oh Misuk's flat: home harbour_kr / home harbour_kr
+Incheon Airport: airship seoul_day / airship
+Kraugel's house in Moscow: snow sorrow / sorrow snow
+Hospital on Moscow's edge: hospital sorrow / hospital
+Kraugel's house in America: home farm / home night
+Jishuka's house in Rio: islands town_fair / islands home
+Lauel's mansion: castle_court mage_tower / castle_night
+Chris's family house: castle_court library / castle_night
+Faker's flat: home jongno / night home
+Toban's house: home temple / home
+Zibal's hangar: airship desert / airship night
+Hurent's ranch: farm school / farm night
+Haster's mansion: desert gilded / desert night
+Asuka's estate: gilded castle_court / castle_night
+Black Teddy's family home: home / home sorrow
+Regas's home in London: home town_day / home
+Laella's house: hongdae cafe / cafe
+Pon's flat in Barcelona: cafe town_fair / tavern cafe
+Vantner's house in Halifax: harbour home / harbour home
+Huroi's family camp: steppe / steppe night
+Damian's house: vatican home / home vatican
+Katz's flat: office / seoul_night
+Hao's family house: east market_seoul / east home
+Agnus's castle: castle_night castle_ruin / castle_night sorrow
+Bubat's flat: home town_fair / home
+Bondre's flat: glacier castle_ball / glacier
+Euphemina's flat: library / library mage_tower
+Toon's old quarter: harbour town_day / harbour undercity
+Alexander's family flat: castle_war office / castle_night
+Goshar's house: town_fair islands / home
+Coke's flat: hongdae / hongdae home
+Skunk's mother's house: home / home night
+Idan's kitchen: tavern cafe / tavern
+Ibellin's family house: islands home / home
+Moscow: snow castle_court / snow castle_night
+London: town_day cafe / town_night cafe
+Paris: cafe castle_ball / cafe town_night
+Toronto: seoul_day snow / seoul_night
+New York: seoul_day hongdae / seoul_night hongdae
+Seattle: cafe harbour / cafe seoul_night
+Chicago: seoul_day jongno / jongno seoul_night
+Las Vegas and the desert: desert gilded / gilded undercity
+Texas hill country: farm road / night farm
+Boston: library town_day / town_night
+Halifax: harbour sea / harbour
+Rio de Janeiro: islands town_fair / hongdae islands
+São Paulo: hongdae seoul_day / hongdae seoul_night
+Barcelona: town_fair cafe / tavern cafe
+Edinburgh: castle_ruin library / castle_night
+Lyon: canal cafe / town_night canal
+Innsbruck: mountains village / snow town_night
+Istanbul: empire harbour / town_night harbour
+Palermo: harbour town_day / undercity harbour
+Athens: islands ruins / tavern islands
+Prague: canal castle_ball / town_night castle_night
+Tokyo: seoul_day yongsan / seoul_night yongsan
+Osaka: hongdae market_seoul / hongdae seoul_night
+Beijing: east east_court / east seoul_night
+Ulaanbaatar and the steppe: steppe / steppe night
+Mumbai: town_fair market_seoul / seoul_night
+Manila: islands market_seoul / islands seoul_night
+Sydney: islands harbour / harbour seoul_night
+Taipei: market_seoul tea_road / market_seoul jongno
+Berlin: machine_works hongdae / hongdae undercity
+Warsaw: town_day castle_court / town_night
+Accra: market_seoul islands / hongdae islands
+Casablanca: desert market_seoul / town_night desert
+Tromsø and the north: glacier sea / glacier
+Gyeongju and Andong: gyeongju
+Pyeongchang and Daegwallyeong: snow home
+Jeju: jeju
+Seoraksan and Sokcho: mountains gyeongju
 Hospital: hospital
-Internet: akiba tokyo_day / tokyo_night akiba
+Internet: yongsan seoul_day / seoul_night yongsan
 The rich and the hidden: office gilded
-Seoul: tokyo_day akiba cafe / kabukicho tokyo_night
-The world outside Japan: cafe tokyo_day / tokyo_night
-Small places of a day: cafe home / tokyo_night cafe
+Seoul: seoul_day market_seoul hongdae / jongno seoul_night
+The world outside Korea: cafe seoul_day / seoul_night
+Small places of a day: cafe home / seoul_night cafe
 Pedro: temple village / temple town_night
 Grey Forest: forest_deep forest
 Mysterious Forest: fairy forest / forest_deep fairy
@@ -218,24 +316,119 @@ War God's Steps: war_god mountains
 Sunken Bell Islands: islands siren
 Lion's Castle: castle_ruin sea
 Hidden Clouds: moon_fortress heaven
-Kanda used-book street: cafe library / cafe
-Ueno and Ameyoko: tokyo_day cafe / tokyo_night
-Ikebukuro: tokyo_day akiba / kabukicho tokyo_night
-Tsukiji and Toyosu: tokyo_day cafe / tokyo_night
-Odaiba: tokyo_day cafe / tokyo_night
-Kabukicho: tokyo_day kabukicho / kabukicho
-A capsule sauna: cafe tokyo_night / tokyo_night
-A danchi in the west: home tokyo_day / home tokyo_night
-Yokohama: cafe tokyo_day / tokyo_night
-Osaka: tokyo_day akiba / kabukicho
-Nagoya workshops: machine_works tokyo_day
-Fukuoka and the south: tokyo_day okinawa / tokyo_night
-Sendai coast: kyoto home
-Kaohsiung node: office tokyo_night
+Cheonggyecheon used-book street: cafe library / cafe
+Gwangjang and Dongdaemun: market_seoul seoul_day / market_seoul seoul_night
+Sinchon: hongdae seoul_day / hongdae seoul_night
+Noryangjin fish market: market_seoul harbour_kr / harbour_kr seoul_night
+COEX and Samseong: seoul_day cafe / seoul_night
+Jongno back alleys: seoul_day jongno / jongno
+A jjimjilbang: cafe seoul_night / seoul_night
+An apartment complex in the west: home seoul_day / home seoul_night
+Incheon: harbour_kr seoul_day / harbour_kr seoul_night
+Busan: harbour_kr market_seoul / harbour_kr jongno
+Palace quarter and Bukchon: gyeongju jongno / jongno
+Namsan and Itaewon: seoul_day cafe / seoul_night
+Han River parks: seoul_day hongdae / seoul_night
+Suwon: gyeongju market_seoul / gyeongju seoul_night
+The DMZ and Paju: home snow / snow
+Chuncheon and Nami Island: cafe gyeongju / home
+Daejeon: cafe library / cafe
+Buyeo and Gongju: gyeongju
+Daegu: market_seoul seoul_day / market_seoul jongno
+Ulsan and Pohang: machine_works harbour_kr / machine_works seoul_night
+Gwangju and Damyang: gyeongju cafe / gyeongju home
+Yeosu and Suncheon: harbour_kr cafe / harbour_kr jongno
+Tongyeong and Geoje: harbour_kr jeju / harbour_kr
+Ulleungdo and Dokdo: jeju harbour_kr / harbour_kr
+Mullae ironworks: machine_works seoul_day
+Jeonju and Jirisan: gyeongju market_seoul / gyeongju seoul_night
+East Sea coast: jeju gyeongju
+Kaohsiung node: office seoul_night
 National Museum of Satisfy: library office
 Players' union hall: office arena
 Hospital capsule ward: hospital
-Reedham: castle_ruin village farm / night castle_ruin`.trim().split('\n').map((l) => { const [n, r] = l.split(/: /), [a, b] = r.split(' / ').map((x) => x.split(' ')); return [n, [n, a, b || a]]; }));
+Reedham: castle_ruin village farm / night castle_ruin
+Yatan Temple: yatan_temple yatan_castle
+Rolling's golden temple: vatican gilded / vatican temple
+Winston Castle: castle_court town_day / castle_night
+Kinban Fortress: castle_ball castle_war / castle_night
+Popo Forest: forest road_wild / forest_deep
+Golem's Labyrinth: dungeon machine_works
+Ruger Dungeon: dungeon cave
+Third Temple of Yatan: yatan_castle yatan_temple
+Tira Island: arena islands
+Ludhadan Cave: cave
+Altes Mountains: mountains road_wild / night
+Fog Island: islands siren
+Treasure Island: islands town_fair / sea
+Anterava Forest: forest_deep forest
+Akaru Fortress: castle_war war_camp
+Dravian Mountains: mountains dragon_lair
+Overgeared Palace: overgeared_hall castle_court / castle_night overgeared_hall
+Overgeared Academy: school town_day / library
+Reinhardt's four towers: mage_tower tower library
+Overgeared God Temple: temple overgeared_hall
+Liberon Forest: forest fairy / forest_deep
+Rock Forest: forest_deep ruins
+Haalrune Swamp: swamp
+Mirror Lake: fairy forest / fairy night
+Bruton Island: islands harbour / harbour town_night
+Lepio Village: village farm / town_night
+Taleren Canyon: mountains desert
+Tellius Plains: steppe road
+Forts of the Arc Kingdom: war_camp castle_war
+Mirror Mountains: mountains glacier
+Tomb of the Gods: tomb war_god
+Collapsed Temple: ruins temple
+Akero Dungeon: dungeon undercity
+Mubaid Ruins: ruins desert
+Vasco's Labyrinth: dungeon ruins
+Yakumo's Labyrinth: zodiac forge_east
+Libra Oasis: desert town_fair / desert night
+Snake Dungeon: cave swamp
+Rania Coast: sea arena
+Pangea Castle: east_court east
+Pangea's four smithies: forge_east smithy
+Lava Prison: prison volcano
+Bukdu Mountain: mountains tea_road
+Wind Lantern Inn: gilded east / tavern
+Magpie Bridge: zodiac fairy
+Norae Hills: tea_road farm
+Kelenian Underwater Cave: cave siren
+Helitera Forest: elves forest
+Crystal Castle: castle_ball glacier / castle_night
+Prison of Eternity: prison heaven
+Paris, hotel and stadium: cafe arena / cafe seoul_night
+Loran Falls: temple mountains
+Rolf Mountain: mountains yatan_temple
+Main Temple of Yatan: yatan_castle yatan_temple
+Alzar Mountain: mine desert
+Elgad's Forest: fairy forest_deep
+Thorny Vine Forest: forest_deep night
+Three-Eyed Valley: mountains war_god
+Lamia Forest: swamp forest_deep
+Taturans Plains: war_camp sorrow
+Amsland: town_fair farm / town_night
+Partu: village war_camp / town_night
+Kent Village: village temple / yatan_temple night
+Brinichi coast: harbour siren
+Rab, the whirlpool: sea siren
+Bellitori: siren ruins sorrow
+Echiran and the Gultan Sea: harbour sea / harbour town_night
+La Dero: gilded castle_ball
+Tower of the Sun: mage_tower empire
+Emperor's Treasure House: empire dungeon
+Gerad Dungeons: dungeon machine_works
+Temple of Shadows: ruins war_god
+Cork Island Dungeon: dungeon volcano
+Hexetia's Home: smithy heaven
+Gamigin's Soul Vault: hell library
+Shangri-La: zodiac tea_road
+Crumbling Tower: tower ruins
+Volcanic Zone of Talima: volcano dragon_lair
+The small principalities: town_fair castle_court / town_night
+The other kingdoms: castle_court town_day / castle_night
+Serev: town_day undercity / town_night undercity`.trim().split('\n').map((l) => { const [n, r] = l.split(/: /), [a, b] = r.split(' / ').map((x) => x.split(' ')); return [n, [n, a, b || a]]; }));
 export const homes = () => HOME;
 /** A castle sounds like its owner: royal ones dance, the others do not. */
 function castle(o, dark) {
@@ -275,9 +468,9 @@ export function pick(o) {
   const spot = o.spot || '', land = `${o.place || ''}`, S = SPOTS.find((r) => r[0].test(spot)), Z = HOME[land];
   if (o.real) {
     if (/hospital|clinic|ward\b/i.test(spot)) return { k: 'hospital', L: ['hospital'], hot: 0 }; if (/caf[eé]|coffee|restaurant|kissaten|izakaya|bar\b/i.test(spot)) return { k: 'cafe', L: ['cafe'], hot: 0 };
-    if (/shrine|temple|onsen|garden/i.test(spot)) return { k: 'kyoto', L: ['kyoto'], hot: 0 }; if (/office|headquarters|meeting room|boardroom/i.test(spot)) return { k: 'office', L: ['office'], hot: 0 };
+    if (/shrine|temple|palace|hanok|pagoda|tomb|garden/i.test(spot)) return { k: 'gyeongju', L: ['gyeongju'], hot: 0 }; if (/office|headquarters|meeting room|boardroom/i.test(spot)) return { k: 'office', L: ['office'], hot: 0 };
     if (/house|home|kitchen|bedroom|apartment|living room|\broom\b/i.test(spot)) return { k: 'home', L: ['home'], hot: 0 }; if (S && S[1][0] === 'arena') return { k: 'arena', L: S[1], hot: 0 };
-    return Z ? { k: `l:${Z[1][0]}${dark ? '*' : ''}`, L: by(Z), hot: 0 } : { k: dark ? 'tokyo*' : 'tokyo', L: dark ? ['tokyo_night'] : ['tokyo_day', 'cafe'], hot: 0 };
+    return Z ? { k: `l:${Z[1][0]}${dark ? '*' : ''}`, L: by(Z), hot: 0 } : { k: dark ? 'seoul*' : 'seoul', L: dark ? ['seoul_night'] : ['seoul_day', 'cafe'], hot: 0 };
   }
   if (!S && /\byatan\b/i.test(spot)) return { k: 's:yatan', L: ['yatan_temple', 'yatan_castle'], hot: 0 };
   if (S) {                                                                                                     

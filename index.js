@@ -1,12 +1,17 @@
 // Overgeared Companion for SillyTavern.
 // Reads the WORLD STATE header of the Overgeared Living World card, draws a game HUD from it and keeps your skill trees and stats.
 // It never calls a model by itself. It adds short notes to the prompt (your build, the calendar, who's here, who writes) that you can switch off.
-import { CLASSES, CAST, PLACES, ARCS, GUILDS, GTREE, GLEVELS } from './data.js';
+import { CLASSES, CAST, PLACES, ARCS, GUILDS, GTREE, GLEVELS, LIVES } from './data.js';
+import { mountGlobe, fogField } from './globe.js';
 import { crestSvg } from './crest.js';
 import * as K from './core.js';
 import * as W from './world.js';
 import * as Stage from './stage.js';
 import { makeFrame, makeWindow } from './win.js';
+import * as Q from './quests.js';
+import * as Life from './life.js';
+import * as Phone from './phone.js';
+import * as Name from './name.js';
 import * as Sound from './sound.js';
 import * as Music from './music.js';
 import { TRACKS } from './music-data.js';
@@ -18,11 +23,11 @@ const pic = (kind, f) => `${HERE}images/${kind}/${f}.webp`;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 const ctx = () => globalThis.SillyTavern?.getContext?.();
-const MAPNAME = { satisfy: 'Satisfy', japan: 'Japan', tokyo: 'Tokyo' };
+const MAPNAME = { satisfy: 'Satisfy', korea: 'Korea', seoul: 'Seoul', world: 'The world' };
 const RC = { normal: '#b9c0cc', rare: '#5aa9e6', epic: '#b98cff', unique: '#ffd166', legendary: '#ff9d3c', myth: '#ff6b8b' };
 
 // ------------------------------------------------------------------ settings (this browser) and build (this chat)
-const KEY = 'og_companion', DEF = { open: true, small: null, fold: false, tab: 'scene', hud: true, fate: true, strip: true, size: 1, spoil: false, clock: true, book: 'monsters', bg: true, sky: true, cards: true, sound: true, mus: true, fx: true, amb: true, vmus: 0.5, vfx: 0.35, vamb: 0.3, geo: {}, fog: true, brief: true, auto: true };
+const KEY = 'og_companion', DEF = { open: true, small: null, fold: false, tab: 'scene', hud: true, fate: true, strip: true, size: 1, spoil: false, clock: true, book: 'monsters', bg: true, sky: true, cards: true, sound: true, mus: true, fx: true, amb: true, vmus: 0.5, vfx: 0.35, vamb: 0.3, geo: {}, fog: true, brief: true, auto: true, qfold: true };
 let S = { ...DEF }; try { S = { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* first run */ }
 if ('vol' in S) { S.vfx = S.vamb = S.vol; delete S.vol; } if (S.pos && !S.geo?.wide) S.geo = { ...S.geo, wide: { x: S.pos[0], y: S.pos[1] } }; delete S.pos;                       // from version 5.0
 const base = () => (S.meet && S.meet !== 'normal' ? { people: { off: 'off', rare: 'low', lively: 'high' }[S.meet] || 'medium' } : {});   // a choice made in version 4 still counts
@@ -44,21 +49,45 @@ let deciding = false;
 function refresh() {
   const c = ctx(); if (!c) return;
   st = K.readChat(c.chat || []);
-  wd = W.readWorld(c.chat || []);
+  wd = W.readWorld(c.chat || []); ql = Q.questLog(c.chat || []); lf = Life.readLife(c.chat || []); nm = Name.readName(c.chat || [], lf);
   if (st.head) { for (const n of K.sync(B, st)) { news.push(n); toast(n); } K.noteRanks(B, wd.skill); if (K.ownWord(B, st.head)) toast(['own', [B.auto.on ? 'Your points are placed for you again' : 'You place your points yourself now', 'The switch is under Stats.']]); const put = ours() && S.hud && !/companion off/i.test(st.head.modes) && K.spendAll(B, st.head); if (put) toast(['placed', K.placedText(B, put)]); }
   const w = W.world(B), seed = `${chatId()}|${wd.turns}`, last = (c.chat || []).filter((m) => !m.is_system).pop();
   if (ours() && last?.is_user) { const ask = K.readAsk(last.mes), k = `${wd.turns}|${JSON.stringify(ask)}`; if (Object.keys(ask).length && w.asked !== k) { w.asked = k; for (const [q, v] of Object.entries(ask)) W.choose(st.head, w, q, v); if (!st.head) saveBuild(); } }   // typed settings count at once, whatever the model does with them
-  if (st.head && ours() && (deciding || last?.is_user)) W.decide(seed, st, wd, w, { base: base(), chat: chatId(), text: (c.chat || []).filter((m) => m.is_user).pop()?.mes || '', clock: S.clock });
-  if (st.head) saveBuild();
+  if (st.head && ours() && (deciding || last?.is_user)) W.decide(seed, st, wd, w, { base: base(), chat: chatId(), text: (c.chat || []).filter((m) => m.is_user).pop()?.mes || '', clock: S.clock, drift: lf?.drift || 0, more: () => { const text = (c.chat || []).filter((m) => m.is_user).pop()?.mes || '', p = lf && S.clock ? Phone.phoneTurn(st, wd, w, { text, drift: lf.drift, bills: Life.billsOf(lf) }) : null, n = Name.nameTurn(nm, wd, w, { drift: lf?.drift || 0, quiet: !!p }); return { scan: [p?.scan, n.scan].filter(Boolean).join('\n'), note: [p?.note, n.note].filter(Boolean).join('\n'), busy: !!p || n.busy, day: p?.d }; } });
+  if (st.head) { questNews(); lifeNews(); saveBuild(); }
   F = K.fate(`${chatId()}|${(c.chat || []).filter((m) => m.is_user).length}`, B);
   known = null; tell(); around(); draw(); news5(c);
+}
+/** What has changed in the quest list since the last look: a line in the corner, and nothing at all when an old chat is opened. */
+let lf = null, nm = null, pastOpen = false, ql = { open: [], offered: [], past: [], clock: null }, qOpen = '';
+function questNews() {
+  const all = [...ql.open, ...ql.offered, ...ql.past.slice(0, 12)], now = {}; for (const q of all) now[Q.keyOf(q)] ??= q.state; const was = B.q; B.q = now; if (!was || !ours()) return;
+  const say = { open: ['📜 Quest accepted', 'It stands in your quest tab.'], done: ['✔ Quest done', 'It has left your list.'], failed: ['✖ Quest failed', 'It has left your list.'], expired: ['⌛ Time is up', 'This quest has run out.'] };
+  for (const q of all) { const k = Q.keyOf(q); if (now[k] !== q.state || was[k] === q.state || (!was[k] && q.end != null)) continue; if (say[q.state]) toast(['own', [q.title, `${say[q.state][0]}. ${say[q.state][1]}`]]); if (q.state === 'open') (B.qnew ??= {})[k] = 1; }
+  const soon = ql.open.find((q) => q.whole && q.left != null && q.left <= Math.min(1440, q.whole / 4) && !B.qsoon?.includes(Q.keyOf(q))); if (soon) { (B.qsoon ??= []).push(Q.keyOf(soon)); if (B.qsoon.length > 20) B.qsoon.shift(); toast(['own', [soon.title, `⏳ Only ${Q.span(soon.left)} left.`]]); }
+}
+/** Rent day, a shift, a date, the hours in the capsule: one line in the corner each, once. */
+function lifeNews() {
+  const L = [...Life.lifeNews(lf), ...Name.nameNews(nm), ...phoneNews()], was = B.ln; B.ln = [...(was || []), ...L.map((x) => x[0]).filter((k) => !was?.includes(k))].slice(-90); if (!was || !ours()) return;
+  for (const [k, a, b] of L) if (a && !was.includes(k)) toast(['own', [a, b]]);
+}
+/** What Satisfy has done without the player, as the phone tells it: everything the whole world saw, up to today. */
+const worldDay = () => { const d = W.today(st.head); return d == null ? null : d + (st.head.real ? Math.floor(lf?.drift || 0) : 0); };
+const awayFor = () => { const d = worldDay(); return wd?.lastIn == null || d == null ? 0 : d - wd.lastIn; };
+const phoneFeed = () => (lf && st.head && S.clock ? Phone.feed(wd?.firstDay ?? worldDay() ?? 1, worldDay(), { me: st.head.me, gone: wd?.gone }) : []);
+/** It buzzes only while they're outside. After a long time away the newest two, and how many more. */
+function phoneNews() {
+  if (!lf?.out) return []; const L = phoneFeed().slice(0, 40).filter((p) => p.d >= (wd?.lastIn ?? 0) && !B.ln?.includes(`p${p.i}`)); if (!L.length) return []; const rest = L.length - 2;
+  return L.map((p, i) => (i < 2 ? [`p${p.i}`, `📱 ${p.s}`, `${p.t}${i === 1 && rest > 0 ? ` And ${rest} more, under Life.` : ''}`] : [`p${p.i}`, '', '']));
 }
 function tell() {
   const c = ctx(); if (!c?.setExtensionPrompt) return;
   const on = ours() && S.hud && st.head && !/companion off/i.test(st.head.modes);
   const now = B.w?.now, live = ours() && st.head && !/companion off/i.test(st.head.modes) && now?.t === wd?.turns;
-  c.setExtensionPrompt(`${KEY}_world`, live && S.clock ? now.note : '', 1, 1, false, 0);
+  c.setExtensionPrompt(`${KEY}_world`, live ? [S.clock ? now.note : '', now.aside].filter(Boolean).join('\n') : '', 1, 1, false, 0);
   c.setExtensionPrompt(`${KEY}_meet`, ours() && st.head ? (live ? now.scan : [W.setPrompt(st.head, W.world(B), base()), W.meetPrompt(null)].filter(Boolean).join('\n')) : '', 1, 1, true, 0);   // scanned by the lorebook: the name brings that person's whole record
+  c.setExtensionPrompt(`${KEY}_quests`, on ? Q.questPrompt(ql, (c.chat || []).filter((m) => !m.is_system)) : '', 1, 1, false, 0);   // terms and time of the running quests
+  c.setExtensionPrompt(`${KEY}_life`, on ? Life.lifePrompt(lf) : '', 1, 1, true, 0);   // rent, shift, dates, the body; scanned, so that the rules for them come along
   c.setExtensionPrompt(`${KEY}_head`, ours() ? K.headPrompt(st) : '', 1, 1, true, 0);   // a reply without its header: the old one steps in, scanned like the header itself
   c.setExtensionPrompt(KEY, on ? K.hudPrompt(B, st.head, S.fate ? F : null, st, W.bloodLine(st.head) + W.raidLine(st.head, `${chatId()}|${wd?.turns}`)) : '', 1, 1, false, 0);   // in chat, one message up, as system
 }
@@ -91,7 +120,7 @@ function news5(c) {
   if (s.i <= turnSeen.i || !s.m || s.m.is_user || s.m.is_system) { if (s.i < turnSeen.i) turnSeen = s; return; }
   if (c.streamingProcessor && !c.streamingProcessor.isFinished && c.isGenerating?.()) return;                                                              // still being written
   turnSeen = s; const w = W.world(B), h = K.readHeader(s.m.mes), text = String(s.m.mes), win = K.readWindows(text), has = (re) => re.test(text);
-  const cues = [has(/\[You have died\b/i) && 'death', has(/\[Level up\b/i) && 'level', has(/###\s*(?:SECRET|HIDDEN)\s+QUEST/i) && 'secret', has(/###\s*(?:\w+\s+)?QUEST\s*###/i) && 'quest', (win.found.length || has(/\[(?:Skill (?:created|awakened)|Title|Advancement)\b/i)) && 'skill', win.places.length && 'found', has(/\[World message\b/i) && 'world', win.post.length && (win.post[0].k === 'whisper' ? 'whisper' : 'letter'), has(/\[(?:Loot|Sold|Won|Crafted)\b/i) && 'coin'].filter(Boolean);
+  const cues = [has(/\[You have died\b/i) && 'death', has(/\[Level up\b/i) && 'level', has(/###\s*(?:SECRET|HIDDEN)\s+QUEST/i) && 'secret', has(/###\s*(?:\w+\s+)?QUEST\s*###/i) && 'quest', (win.found.length || has(/\[(?:Skill (?:created|awakened)|Title|Advancement)\b/i)) && 'skill', (win.places.length || win.homes.length) && 'found', has(/\[World message\b/i) && 'world', (win.post.length || win.buzz) && (win.post[0]?.k === 'whisper' ? 'whisper' : 'letter'), has(/\[(?:Loot|Sold|Won|Crafted)\b/i) && 'coin'].filter(Boolean);
   cues.slice(0, 2).forEach((k, i) => setTimeout(() => Sound.cue(k), i * 700)); if (!S.cards || !h) return;
   const was = st.prev, due = w.now?.due, a = K.arcByNo(h.arc), art = (m) => (SCENEART[m] != null ? { img: pic('scenes', m), by: SCENEART[m] ? `Picture by ${esc(SCENEART[m])}` : '' } : {});
   const faces = (L) => L.map((n) => K.whoIs(n)).filter(Boolean).slice(0, 5).map((p) => face(p, p.n, 'mid')).join('');
@@ -99,6 +128,7 @@ function news5(c) {
   else if (due && !due.end && EVENTS[due.i][6] !== 'S' && W.settingsOf(h, w, base()).story !== 'far') { const e = EVENTS[due.i], sc = SCENES[due.i]; Stage.title({ over: W.spots(h).has(sc[0]) ? 'Here and now' : `Somewhere in Satisfy: ${esc(sc[0])}`, name: esc(e[0]), faces: faces(sc[1]), ...art(sc[2]) }); }
   else if (feastCard(h, was)) { const f = W.feastAt(W.today(h), h.arc); Stage.title({ over: 'A feast today', name: esc(f[2].split(',')[0]), sub: esc(`On the table: ${f[6]}`), ...art(FEASTART[FEASTS.indexOf(f)]) }); Sound.cue('found'); }
   else if (win.places.length) { const p = win.places[0]; Stage.title({ small: true, over: 'Discovered', name: esc(p.n), sub: esc(p.what), ...(h.place.i?.[0] ? { img: pic('places', h.place.i[0]) } : {}) }); }
+  else if (win.homes.length) { const p = win.homes[0], q = PLACES.find((x) => x.n === p.n); Stage.title({ small: true, over: 'Address learned', name: esc(p.n), sub: esc(p.where), ...(q?.i?.[0] ? { img: pic('places', q.i[0]) } : {}) }); }
   else if (h.known && was && was.place !== h.place && !visitedBefore(c, h.place.n, s.i)) Stage.title({ small: true, over: esc(h.where.slice(0, -1).slice(-2).join(' › ')), name: esc(h.place.n), ...(h.place.i?.[0] ? { img: pic('places', h.place.i[0]) } : {}) });
 }
 /** One motif a feast, in the almanac's order. */
@@ -122,8 +152,8 @@ function selfPlug() {
   if (p.world_import_dialog === false && L.some((x) => x.id === 'book')) plugIn(false); else draw();
 }
 function toast([kind, name]) {
-  const t = { own: name, class: ['🌳 Class discovered', `${name}. Open your skill tree.`], skill: ['✨ Skill unlocked', name], made: ['✨ A skill of your own', name], placed: ['⬆ Points placed for you', `${name}${S.autoTold ? '' : '. You can take them back under Stats.'}`] }[kind]; if (kind === 'placed' && !S.autoTold) { S.autoTold = true; keep(); }
-  try { globalThis.toastr?.success(esc(t[1]), t[0]); } catch { /* no toast here */ }
+  const t = { own: name, class: ['🌳 Class discovered', `${name}. Open your skill tree.`], skill: ['✨ Skill unlocked', name], made: ['✨ A skill of your own', name], reset: ['⏪ A new start', `Level ${name}. The sheet has been set back with you.`], placed: ['⬆ Points placed for you', `${name}${S.autoTold ? '' : '. You can take them back under Stats.'}`] }[kind]; if (kind === 'placed' && !S.autoTold) { S.autoTold = true; keep(); }
+  try { globalThis.toastr?.[String(t[0]).startsWith('📱') ? 'info' : 'success'](esc(t[1]), t[0]); } catch { /* no toast here */ }
 }
 function type(text) {
   if (ctx()?.ogType) { ctx().ogType(text); return; }                                                                             // the edition for Tavo
@@ -172,15 +202,15 @@ function vowBox(v) {
 
 // ------------------------------------------------------------------ the card
 function miniMap(h) {
-  const p = h.place, z = p.m === 'tokyo' ? 1.5 : 2.3, w = 118, H = w * .75;
-  const L = Math.min(0, Math.max(w - w * z * 1, w / 2 - p.x / 100 * w * z)), T = Math.min(0, Math.max(H - H * z, H / 2 - p.y / 100 * H * z));
-  return `<button class="og-mini" data-a="map" title="Open the map" aria-label="Open the map"><span style="width:${w * z}px;height:${H * z}px;left:${L}px;top:${T}px"><img src="${pic('maps', `${p.m}_s`)}" alt="" draggable="false"><i class="og-dot" style="left:${p.x}%;top:${p.y}%"></i></span><em>${MAPNAME[p.m]}</em></button>`;
+  const p = h.place, z = p.m === 'seoul' ? 1.5 : p.m === 'world' ? 3.4 : 2.3, w = 118, H = w * .75, I = w * z * (p.m === 'world' ? .5 : .75);
+  const L = Math.min(0, Math.max(w - w * z * 1, w / 2 - p.x / 100 * w * z)), T = Math.min(0, Math.max(H - I, H / 2 - p.y / 100 * I));
+  return `<button class="og-mini" data-a="map" title="Open the map" aria-label="Open the map"><span style="width:${w * z}px;height:${I}px;left:${L}px;top:${T}px"><img src="${pic('maps', `${p.m}_s`)}" alt="" draggable="false"><i class="og-dot" style="left:${p.x}%;top:${p.y}%"></i></span><em>${MAPNAME[p.m]}</em></button>`;
 }
 function hero(h) {
   const L = h.place.i || [], n = L.length ? (picAt + L.length * 99) % L.length : 0, f = L[n];
-  const parts = h.where, last = parts[parts.length - 1] || h.place.n, up = parts.slice(0, -1).slice(-3).join(' › '), a = K.arcByNo(h.arc), fe = W.feastAt(W.today(h), h.arc);
+  const parts = h.where, last = parts[parts.length - 1] || h.place.n, up = parts.slice(0, -1).slice(-3).join(' › '), a = K.arcByNo(h.arc), fe = !h.real && W.feastAt(W.today(h), h.arc), out = h.real && String(h.outside || '').match(/^\s*([A-Za-z]*)[^\d]*(\d{1,2}[:.]\d\d)/);      // out here the big clock is the one on the wall
   return `<div class="og-hero" ${f ? `style="background-image:url('${pic('places', f)}')"` : ''}><div class="og-shade"></div>
-    <div class="og-clock" title="${esc(h.when)}"><b>${esc(h.time || h.day)}</b><span>${esc([h.day, h.date].filter(Boolean).join(' · '))}</span>${h.outside ? `<span>⌂ outside ${esc(h.outside)}</span>` : ''}${sky ? `<span>${sky.k === 'clear' && sky.night ? '🌙' : SKYICON[sky.k] || ''} ${esc(sky.t.replace(/^an? /, ''))}</span>` : ''}${fe ? `<span class="og-feast">🏮 ${esc(fe[2])}</span>` : ''}</div>
+    <div class="og-clock" title="${esc(h.when)}"><b>${esc(out ? out[2] : h.time || h.day)}</b><span>${esc(out ? out[1] || 'out here' : [h.day, h.date].filter(Boolean).join(' · '))}</span>${out ? `<span>⚔ in Satisfy ${esc([h.day, h.time].filter(Boolean).join(', '))}</span>` : h.outside ? `<span>⌂ outside ${esc(h.outside)}</span>` : ''}${sky ? `<span>${sky.k === 'clear' && sky.night ? '🌙' : SKYICON[sky.k] || ''} ${esc(sky.t.replace(/^an? /, ''))}</span>` : ''}${fe ? `<span class="og-feast">🏮 ${esc(fe[2])}</span>` : ''}</div>
     ${L.length > 1 ? '<button class="og-turn" data-a="pic" title="Another picture" aria-label="Another picture">⟳</button>' : ''}
     <div class="og-where"><small>${esc(up)}</small><h3 title="${esc(cap(last))}">${esc(cap(last))}</h3>${a ? `<span class="og-arc">Arc ${a[0]} · ${esc(a[1])}</span>` : ''}</div>${miniMap(h)}</div>`;
 }
@@ -200,7 +230,8 @@ function me(h) {
     ${h.cond ? `<p class="og-cond">${esc(cap(h.cond))}</p>` : ''}
     ${pts && B.classes.length || free ? `<div class="og-give">${B.classes.length && pts ? `<button data-a="tree">🌳 ${pts} skill point${pts === 1 ? '' : 's'}</button>` : ''}${free ? `<button data-a="tab" data-t="stats">⬆ ${free} stat point${free === 1 ? '' : 's'}</button>` : ''}</div>` : ''}</section>`;
 }
-const TABS = [['scene', 'Scene'], ['world', 'World'], ['bonds', 'Bonds'], ['skills', 'Skills'], ['stats', 'Stats'], ['quests', 'Quests'], ['bag', 'Bag'], ['guild', 'Guild']];
+const TABS = [['scene', 'Scene'], ['world', 'World'], ['bonds', 'Bonds'], ['skills', 'Skills'], ['stats', 'Stats'], ['quests', 'Quests'], ['bag', 'Bag'], ['guild', 'Guild']], LIFETAB = ['life', 'Life'];
+const tabs = () => (lf ? [...TABS.slice(0, 6), LIFETAB, ...TABS.slice(6)] : TABS);
 const guildNews = () => (st.guild.length ? `<details class="og-fold"><summary>Guild news in this chat (${st.guild.length})</summary><ul>${st.guild.slice(-15).reverse().map(([k, x]) => `<li><b>${esc(k)}</b> ${esc(x)}</li>`).join('')}</ul></details>` : '');
 function moodBar(g) { const i = K.MOODS.indexOf(String(g.mood).toLowerCase()); return g.mood ? `<div class="og-mood" title="Mood of the house"><small>Mood</small><span>${K.MOODS.map((m, j) => `<i class="${j <= i ? 'on' : ''}" style="--m:${['#e0564a', '#e08a3a', '#d9c04a', '#7bd389', '#ffd166'][Math.max(0, i)]}"></i>`).join('')}</span><b>${esc(cap(g.mood))}</b></div>` : ''; }
 const TAB = {
@@ -251,20 +282,68 @@ const TAB = {
       <div class="og-give"><button data-a="pen">${pen ? 'Done' : '✎ Correct the numbers'}</button></div>
       <p class="og-odds">Best piece of loot is Epic or better about <b>${sum(L)}%</b> of the time (luck). A finished craft is Epic or better about <b>${sum(D)}%</b> of the time (dexterity${K.isCrafter(B) ? ' and your trade' : ''}).</p>`;
   },
-  quests(h) {
-    const rank = (q) => (q.match(/^\[([^\]]+)\]\s*(.*)$/) || [null, '', q]);
-    const now = h.quests.map((q) => { const [, r, t] = rank(q); const secret = /secret|hidden|\?{2,}/i.test(r); return `<button class="og-quest ${secret ? 'secret' : ''}" data-a="say" data-x="${esc(`About the quest "${t.replace(/\s*\([^)]*\)\s*$/, '')}": `)}"><em>${esc(r || '·')}</em><span>${esc(t)}</span></button>`; }).join('');
-    const seen = [...new Set(st.windows.map((w) => `${/secret/i.test(w[0]) ? '🗝 ' : ''}${w[1]}`))].slice(-12).reverse();
-    return `${now || none('No open quest. Ask around, read a board, or be kind to somebody strange.')}<div class="og-give"><button data-a="say" data-x="I look for work and ask who needs help.">📜 Look for a quest</button></div>${seen.length ? `<details class="og-fold"><summary>Quests seen in this chat</summary><ul>${seen.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}`;
+  quests() {
+    const past = ql.past.filter((q) => q.state !== 'declined' && q.state !== 'faded'), END = { done: '✔ done', failed: '✖ failed', expired: '⌛ out of time', left: 'given up', off: 'settled' }; B.qnew = {};
+    const lines = (t) => t.split('\n').filter(Boolean), face1 = (n) => { const w = K.whoIs(n); return w ? `<button class="og-qby" data-a="who" data-n="${esc(w.n)}">${face(w, n)}<b>${esc(n)}</b></button>` : `<b>${esc(n)}</b>`; };
+    const time = (q) => (q.left != null ? `<div class="og-qtime ${q.whole && q.left < q.whole / 4 ? 'late' : ''}"><span>⏳ ${esc(Q.span(q.left))} left</span><i><u style="width:${q.whole ? Math.max(2, Math.min(100, q.left / q.whole * 100)) : 100}%"></u></i></div>` : '');
+    const card1 = (q) => {
+      const k = Q.keyOf(q), on = qOpen === k, secret = /secret|hidden/i.test(q.kind) || /secret|hidden|\?{2,}/i.test(q.rank), sh = Q.share(q.progress), end = q.end != null;
+      const body = !on ? '' : `<div class="og-qbody">${q.text ? `<p>${esc(q.text).replace(/\n/g, '<br>')}</p>` : ''}${q.by ? `<div class="og-qrow"><small>Given by</small>${face1(q.by)}</div>` : ''}
+        ${q.aim ? `<div class="og-qrow"><small>What to do</small><ul>${lines(q.aim).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${q.progress ? `<div class="og-qrow"><small>So far</small><b>${esc(q.progress)}</b></div>` : ''}
+        ${q.reward ? `<div class="og-qrow good"><small>Reward</small><span>${esc(q.reward).replace(/\n/g, '<br>')}</span></div>` : ''}${q.fail ? `<div class="og-qrow bad"><small>If it fails</small><span>${esc(q.fail).replace(/\n/g, '<br>')}</span></div>` : ''}
+        <div class="og-qrow"><small>Time</small><span>${esc(q.left != null ? `${Q.span(q.left)} left${q.limit ? `, out of: ${q.limit}` : ''}` : q.limit && !/^(?:none|no\b|-|–|—)/i.test(q.limit) ? q.limit : 'No limit. It stays until you beat it.')}</span></div>
+        ${q.day != null ? `<div class="og-qrow"><small>${q.state === 'offered' ? 'Offered' : 'Taken on'}</small><span>${esc(`Day ${q.day}${q.place ? `, ${q.place}` : ''}`)}</span></div>` : ''}${q.note ? `<div class="og-qrow"><small>In the end</small><span>${esc(q.note)}</span></div>` : ''}
+        ${!q.aim && !q.text && !end ? '<p class="og-none">The story has not opened a window for this one yet. Ask about it and it will.</p>' : ''}
+        ${end ? '' : `<div class="og-give">${q.state === 'offered' ? `<button class="og-main" data-a="say" data-x="${esc(`I accept the quest "${q.title}". `)}">Accept</button><button data-a="say" data-x="${esc(`I decline the quest "${q.title}". `)}">Decline</button>` : `<button data-a="say" data-x="${esc(q.aim || q.text ? `I think about the quest "${q.title}": what do I know so far, and where would I go next? ` : `I open the quest window of "${q.title}" and read all of it. `)}">${q.aim || q.text ? 'What next?' : 'Read the window'}</button><button data-a="say" data-x="${esc(`I give up the quest "${q.title}". `)}">Give up</button>`}</div>`}</div>`;
+      return `<div class="og-qcard ${secret ? 'secret' : ''} ${on ? 'on' : ''} ${end ? 'end' : ''}"><button class="og-quest ${secret ? 'secret' : ''}" data-a="quest" data-n="${esc(k)}" aria-expanded="${on}"><em>${esc(q.rank || '·')}</em><span><b>${esc(q.title)}</b>${end ? `<small>${END[q.state] || ''}</small>` : q.progress && !on ? `<small>${esc(q.progress)}</small>` : ''}</span><i>${on ? '▴' : '▾'}</i></button>${end ? '' : `${sh != null ? `<div class="og-qprog"><u style="width:${Math.round(sh * 100)}%"></u></div>` : ''}${q.state === 'open' ? time(q) : ''}`}${body}</div>`;
+    };
+    return `${ql.offered.length ? `<h5>Waiting for your answer</h5>${ql.offered.map(card1).join('')}` : ''}${ql.open.length ? `${ql.offered.length ? '<h5>Running</h5>' : ''}${ql.open.map(card1).join('')}` : ql.offered.length ? '' : none('No open quest. Ask around, read a board, or be kind to somebody strange.')}<div class="og-give"><button data-a="say" data-x="I look for work and ask who needs help.">📜 Look for a quest</button></div>${past.length ? `<details class="og-fold" data-k="past" ${pastOpen ? 'open' : ''}><summary>Behind you (${past.length})</summary>${past.slice(0, 30).map(card1).join('')}</details>` : ''}`;
   },
   bag(h) {
     return `<div class="og-purse"><span>🪙 ${esc(h.purse || '–')}</span><span>⌂ ${esc(h.money || '–')}</span></div><h5>Worn</h5>${h.gear.map(itemChip).join('') || none('Nothing worth naming.')}<h5>Bag</h5>${h.bag.map(itemChip).join('') || none('Air and hope.')}<h5>Yours<button data-a="yours">${h.holdings?.length ? 'Open' : 'What you could own'}</button></h5>${h.holdings?.length ? `<div class="og-own">${h.holdings.map((x) => `<button data-a="yours" data-v="${x.k}"><i>${OWN[x.k][0]}</i><span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></span></button>`).join('')}</div>` : none('No roof, no shop, no horse. Yet.')}${h.titles.length ? `<h5>Titles</h5>${h.titles.map((t) => `<span class="og-item" style="--r:#ffd166">${esc(t)}</span>`).join('')}` : ''}${st.loot.length ? `<details class="og-fold"><summary>Found and made in this chat (${st.loot.length})</summary><ul>${st.loot.slice(-25).reverse().map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   },
 };
+// ------------------------------------------------------------------ the life outside: body, wallet, room, job, plans
+const lifeMark = () => lf && ((lf.out && phoneFeed().some((p) => p.d > (wd?.lastIn ?? 1e9) && !(B.pr >= p.d))) || lf.money.rent?.late || (lf.rentIn != null && lf.rentIn <= 1 && lf.short > 0) || (!lf.out && lf.in >= 14));
+TAB.life = () => {
+  if (lf?.out) B.pr = worldDay() ?? B.pr;                                   // seen
+  const o = lf, M = o.money, r = M.rent, b = Life.bodyOf(o.in), say = (x, t, main = '') => `<button ${main ? 'class="og-main" ' : ''}data-a="say" data-x="${esc(x)}">${t}</button>`, wd = (n) => (n >= 0 ? Life.WD[n] : ''), when = (q) => (q.due == null ? esc(q.when || '') : q.due > o.at ? `${esc(q.when)} · ${esc(Q.span(q.due - o.at))} left` : `${esc(q.when)} · time is up`);
+  const sale = o.gold * Life.RATE * (1 - Life.FEE), need = (r?.sum || 0) + Life.LIVING, col = o.in >= 17 ? '#e0564a' : o.in >= 14 ? '#e08a3a' : o.in >= 10 ? '#d9c04a' : '#7bd389', pc = Math.min(100, o.in / Life.LIMIT * 100);
+  const line = (a, x, y = '', cls = '') => `<div class="og-lrow ${cls}"><small>${a}</small><span><b>${x}</b>${y ? `<em>${y}</em>` : ''}</span></div>`;
+  const F = phoneFeed(), day = worldDay(), back = awayFor(), H = nm?.health || [], U = nm?.studies, ago = (d) => (day - d < 1 ? 'now' : day - d < 60 ? `${day - d} d` : `${Math.round((day - d) / 30)} mo`);
+  const row = (p) => `<li><b>${esc(p.s)}</b> ${esc(p.t)} <small>${ago(p.d)}</small></li>`, phone = !F.length ? '' : `<h5>📱 Phone${o.out ? say('I look at my phone. What has happened in Satisfy? ', 'Look at it') : ''}</h5>${o.out && back >= 2 ? `<p class="og-none">In Satisfy it’s ${esc(W.dateText(day))}. ${back} days have gone by in there without you.</p>` : ''}<ul class="og-news og-phone">${F.slice(0, 5).map(row).join('')}</ul>${F.length > 5 ? `<details class="og-fold" data-k="phone"><summary>Older (${F.length - 5})</summary><ul class="og-news og-phone">${F.slice(5, 45).map(row).join('')}</ul></details>` : ''}`;
+  const log = o.out ? say('I lie down in the capsule and log in. ', 'Log in') : say('I log out. ', 'Log out');
+  return `${o.out ? phone : ''}<h5>Your body${log}</h5><div class="og-lbody"><div class="og-lmeter" role="meter" aria-label="Real hours in the capsule" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${Math.round(o.in)}"><i style="width:${pc}%;background:${col}"></i>${[10, 14, 17].map((x) => `<u style="left:${x * 5}%"></u>`).join('')}</div><p><b style="color:${col}">${Math.round(o.in * 10) / 10} of 20 hours</b> ${o.out ? 'You’re out of the capsule. ' : ''}${esc(cap(b[1]))}. ${esc(b[2])}</p></div>${H.map((y) => line('🩹 Health', esc(cap(y.what)), esc([y.long, y.doc].filter(Boolean).join(' · ')), 'bad')).join('')}
+    <h5>Money<button data-a="say" data-x="I look at what I've got in there and put gold up on the item trading site: ">Sell gold</button></h5>
+    ${line('In the account', M.won == null ? 'not said yet' : esc(Life.won(M.won)), '', M.won != null && r?.sum && M.won < r.sum ? 'bad' : '')}
+    ${r?.sum ? line('Rent', `${esc(Life.won(r.sum))}${r.late ? `, ${r.weeks ? `${Life.weeks(r.weeks)} ` : ''}late` : r.wd >= 0 ? `, ${wd(r.wd)}` : ''}`, r.late ? (r.weeks >= 4 ? 'There\'s a new lock on the door by now.' : 'The landlord, then line and light, then a new lock.') : o.rentIn != null ? `${o.rentIn === 0 ? 'Due today' : o.rentIn === 1 ? 'Due tomorrow' : `In ${o.rentIn} days`}${M.won == null ? '' : o.short ? `. Short by ${esc(Life.won(o.short))}` : '. You have it'}` : '', r.late || o.short ? 'bad' : 'good') : ''}
+    ${line('A week costs', esc(Life.won(need)), 'rent, food, light, line and the game’s fee')}
+    ${line('Gold in the game', `${esc(nf(Math.floor(o.gold * 100) / 100))} gold`, o.gold >= 0.5 ? `worth ${esc(Life.won(sale))} after the site’s 5%. 100 gold is ₩120,000` : '100 gold is ₩120,000. The site keeps 5%')}
+    ${o.home ? `<h5>Home</h5>${line('You live in', esc(o.home.name), o.home.sum ? `${esc(Life.won(o.home.sum))}${o.home.wd >= 0 ? `, ${wd(o.home.wd)}s` : ''}` : '')}` : ''}
+    <h5>Work${o.job ? '' : say('Outside, I look for a job: ', 'Look for work')}</h5>${o.job ? `${line(esc(o.job.place || 'Job'), esc(o.job.name), [o.job.hours, o.job.text, o.money.pay?.wd >= 0 ? `paid on ${wd(o.money.pay.wd)}s` : ''].filter(Boolean).map(esc).join(' · '))}${o.shift != null ? line('Next shift', o.shift > 0 ? `in ${esc(Q.span(o.shift))}` : o.out ? 'on now' : 'on now, without you', '', o.shift <= 0 && !o.out ? 'bad' : '') : ''}` : none('No job. You can live off the game, off a job, or off both.')}
+    ${U ? `<h5>Studies</h5>${line('You study', esc(cap(U.what)), esc([U.exams, U.fee].filter(Boolean).join(' · ')))}` : ''}
+    ${o.dates.length ? `<h5>Plans</h5>${o.dates.map((d) => line(d.place ? esc(d.place) : 'Date', esc(cap(d.title)), when(d))).join('')}` : ''}
+    <h5>To do${say('I look around out here: does anybody need something? ', 'Ask around')}</h5>${o.todo.map((q) => line(q.who ? `for ${esc(q.who)}` : '·', esc(cap(q.title)), [when(q), q.brings ? `brings ${esc(q.brings)}` : ''].filter(Boolean).join(' · '))).join('') || none('Nothing promised to anybody. Neighbours, notice boards and strangers know more.')}
+    ${o.done.length || o.met.length ? `<details class="og-fold" data-k="lifepast"><summary>Behind you (${o.done.length + o.met.length})</summary><ul>${[...o.done.map((q) => [q.ok ? '✔' : '✖', q]), ...o.met.map((q) => ['·', q])].slice(0, 30).map(([a, q]) => `<li>${a} <b>${esc(cap(q.title))}</b>${q.note ? ` ${esc(q.note)}` : ''}</li>`).join('')}</ul></details>` : ''}${o.out ? '' : phone}`;
+};
 // ------------------------------------------------------------------ the moving world: crafts, news, ranking, calendar, books
 const RKC = { Beginner: '#9fb0c4', Intermediate: '#5aa9e6', Advanced: '#7bd389', Craftsman: '#ffd166', Legendary: '#ff9d3c' };
 const crafts = (h) => (h.crafts?.length ? `<h5>Trades</h5>${h.crafts.map((c) => `<button class="og-craft" data-a="book" data-v="trades" data-n="${esc(TRADES.find((t) => K.norm(t[0]).includes(K.norm(c.n)) || K.norm(c.n).includes(K.norm(t[0].split(' ')[0])))?.[0] || '')}"><b>${esc(c.n)}</b><em style="color:${RKC[c.r]}">${c.r}</em><span class="og-track"><i style="width:${c.p}%"></i></span><small>${c.p}%</small></button>`).join('')}` : '');
 const nf = (n) => Number(n).toLocaleString('en-US');
+/** What the player's name is worth and what it costs: followers, contracts, infamy, prices, cells, rivals; and the quarter day of somebody born in there. */
+function nameBox(h) {
+  const o = nm, day = worldDay(); if (!o || day == null) return ''; const f = o.follow, L = [], line = (a, x, y = '', cls = '') => `<div class="og-lrow ${cls}"><small>${a}</small><span><b>${x}</b>${y ? `<em>${y}</em>` : ''}</span></div>`;
+  if (f) { const a = Name.RUNGS.find(([n]) => f.n >= n)[0], up = [...Name.RUNGS].reverse().find(([n]) => n > f.n)?.[0], p = up ? Math.round((f.n - a) / (up - a) * 100) : 100; L.push(`${line('👥 Following', `${nf(f.n)}${f.was != null && f.was !== f.n ? ` <i class="${f.n > f.was ? 'og-up' : 'og-down'}">${f.n > f.was ? '+' : '−'}${nf(Math.abs(f.n - f.was))}</i>` : ''}`, esc([f.name && `“${f.name}”`, f.why || Name.rungOf(f.n)].filter(Boolean).join(' · ')))}<div class="og-qprog" title="${up ? `To the next step: ${nf(up)}` : 'The top'}"><u style="width:${Math.max(2, p)}%"></u></div>`); }
+  for (const y of o.sponsors) L.push(line('🤝 Contract', esc(y.name), esc([y.pay, y.want, y.until].filter(Boolean).join(' · ')), 'good'));
+  if (o.infamy?.n) L.push(line('🩸 Infamy', `${nf(o.infamy.n)}, ${esc(Name.infamyStep(o.infamy.n))}`, esc(K.norm(o.infamy.note) === Name.infamyStep(o.infamy.n) ? '' : o.infamy.note), o.infamy.n >= 20 ? 'bad' : ''));
+  for (const y of o.bounties) L.push(line('📜 Bounty', esc(Name.priceNow(y, day)), esc([y.from && `from ${y.from}`, y.why].filter(Boolean).join(' · ')), 'bad'));
+  if (o.jail) L.push(line('⛓ In a cell', esc(o.jail.place), esc([o.jail.until, o.jail.why, o.jail.due != null && o.jail.due > day ? `${o.jail.due - day} days left` : ''].filter(Boolean).join(' · ')), 'bad'));
+  if (!lf) for (const y of o.health) L.push(line('🩹 Health', esc(cap(y.what)), esc([y.long, y.doc].filter(Boolean).join(' · ')), 'bad'));
+  const q = !o.player && Name.quarterFrom(day); if (q) L.push(line('🐴 Quarter day', q.in ? `in ${q.in} day${q.in === 1 ? '' : 's'}` : 'today', esc(q.t)));
+  const R = o.rivals.map((y) => { const p = K.whoIs(y.name); return `<${p ? `button data-a="who" data-n="${esc(p.n)}"` : 'div'} class="og-bond">${face(p, y.name, '')}<span><b>${esc(y.name)}</b><small>${esc([y.done, S.spoil ? y.doing : 'getting ready somewhere'].filter(Boolean).join(' · '))}</small></span></${p ? 'button' : 'div'}>`; }).join('');
+  const past = o.past.length ? `<details class="og-fold" data-k="namepast"><summary>Behind you (${o.past.length})</summary><ul>${o.past.slice(0, 20).map((y) => `<li>${esc(y.k)}: <b>${esc(y.n)}</b> ${esc(y.note)}</li>`).join('')}</ul></details>` : '';
+  return L.length || R || past ? `${L.length ? `<h5>Your name</h5>${L.join('')}` : ''}${R ? `<h5>They won't forget you</h5>${R}` : ''}${past}` : '';
+}
 TAB.world = (h) => {
   const w = W.world(B), now = W.today(h), arc = now == null ? h.arc : W.arcOf(now), span = W.arcSpan(arc), a = K.arcByNo(arc), next = now == null ? null : EVENTS.find((e) => e[4] > now), live = now == null ? [] : EVENTS.filter((e) => e[4] <= now && e[5] > now && e[4] >= (w.from ?? 0)), R = W.myRank(st, wd, w), at = W.spots(h), town = TOWNS.find((t) => at.has(t[0]));
   const part = span && now != null ? Math.round((now - span[0]) / Math.max(1, span[1] - span[0]) * 100) : 0;
@@ -277,6 +356,7 @@ TAB.world = (h) => {
     ${(() => { const s = W.feastAt(now, h.arc) ? { f: W.feastAt(now, h.arc), in: 0 } : W.feastSoon(now ?? 1, h.arc, 21); return s ? `<p class="og-none">🏮 <b>${esc(s.f[2])}</b> ${s.in ? `in ${s.in} day${s.in === 1 ? '' : 's'}` : 'is today'}</p>` : ''; })()}
     ${st.post.length ? `<h5>Post<button data-a="post">All (${st.post.length})</button></h5>${st.post.slice(-2).reverse().map(postRow).join('')}` : ''}
     ${R != null ? `<div class="og-rankme"><span>World rank</span><b>${nf(R)}</b><small>${w.pub === false ? `shown as Anonymous ${w.anon}` : 'shown under your name'}</small></div>` : ''}
+    ${nameBox(h)}
     ${h.standing?.length ? `<h5>What towns think of you</h5><div class="og-reps">${h.standing.map((s) => `<span class="og-rep ${esc(s.v.replace('honored', 'honoured'))}"><b>${esc(s.t)}</b>${esc(s.v)}</span>`).join('')}</div>` : ''}
     ${town ? `<details class="og-fold"><summary>Board and counters of ${esc(town[0])}</summary><p><b>Bed</b> ${esc(town[1])}</p><p><b>On the counters</b> ${esc(town[2])}</p><p><b>Service</b> ${esc(town[4])}</p>${town[3].split(/;\s*/).map((j) => `<button class="og-quest" data-a="say" data-x="${esc(`At the job board I take the slip: ${j.replace(/[.]$/, '')}. `)}"><em>📌</em><span>${esc(cap(j))}</span></button>`).join('')}</details>` : ''}
     <h5>News of the world</h5>${wd.news.length ? `<ul class="og-news">${wd.news.slice(-8).reverse().map((n) => `<li class="${n.wide ? 'wide' : ''}">${n.wide ? '🌐' : '📯'} ${n.at ? `<b>${esc(n.at)}</b> ` : ''}${esc(n.t)} <small>${ago(n.d)}</small></li>`).join('')}</ul>` : none('Nothing has reached you yet. The world sends a line when something great happens.')}
@@ -376,16 +456,19 @@ function book() {
 }
 /** Accept and Decline in the blue window write your answer; the message box stays yours. */
 function onQuest(e) {
-  const b = (e.composedPath?.()[0] || e.target).closest?.('[data-og-quest]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const at = e.composedPath?.()[0] || e.target, b = at.closest?.('[data-og-quest]');
+  if (!b) { const box = at.closest?.('[data-og="quest"]'); if (box?.classList.contains('og-done') && box.firstElementChild?.contains(at) && box.querySelector('[data-og-state]')) { box.dataset.ogLong = box.dataset.ogLong === '1' ? '' : '1'; questButtons(); } return; } e.preventDefault(); e.stopPropagation();
   const box = b.closest('[data-og="quest"]'), t = box?.querySelector('b')?.textContent.trim() || 'the quest'; if (box?.classList.contains('og-done')) return;
   type(b.dataset.ogQuest === 'accept' ? `I accept the quest "${t}". ` : `I decline the quest "${t}". `);
 }
 function questButtons() {
   const chat = ctx()?.chat || []; if (!ours()) return;
-  const took = new Set(), shut = new Set(); for (const m of chat) for (const q of String(m.mes ?? '').matchAll(/(?:\[(?:(Quest accepted|Quest cleared)|(Quest declined|Quest failed))\s*:\s*(?:\[[^\]]*\]\s*)?|I (?:(accept)|(decline)) the quest ")([^\]|"\n]+)/gi)) (q[1] || q[3] ? took : shut).add(K.norm(q[5]));
-  for (const q of st.head?.quests || []) took.add(K.norm(q.replace(/^\[[^\]]*\]\s*/, '').replace(/\s*\([^)]*\)\s*$/, '')));
+  const all = [...ql.open, ...ql.offered, ...ql.past], WORD = { open: 'Accepted', done: 'Done', failed: 'Failed', expired: 'Out of time', left: 'Given up', off: 'Settled', declined: 'Declined', faded: 'Gone' };
   for (const box of ctx()?.lumi ? ctx().lumi.findAll('[data-og="quest"]') : document.querySelectorAll('#chat [data-og="quest"]')) {
-    const n = K.norm(box.querySelector('b')?.textContent || ''), s = shut.has(n) ? 'Declined' : took.has(n) ? 'Accepted' : ''; box.classList.toggle('og-done', !!s); const f = box.querySelector('[data-og-quest]')?.parentElement; if (f) { if (s) f.dataset.s = s; else delete f.dataset.s; }
+    const t = box.querySelector('b')?.textContent || '', q = all.find((x) => Q.sameQuest(x.title, t)), s = q ? WORD[q.state] || '' : ''; box.classList.toggle('og-done', !!s);
+    const f = box.querySelector('[data-og-quest]')?.parentElement; if (f) { if (s) f.dataset.s = s; else delete f.dataset.s; }
+    const shut = !!s && S.qfold && box.dataset.ogLong !== '1', body = box.querySelector('[data-og="qbody"]'), head = box.firstElementChild; if (body) body.style.display = shut ? 'none' : ''; if (f) f.style.display = shut ? 'none' : f.dataset.d || ''; if (!head) continue;
+    let n = head.querySelector('[data-og-state]'); if (s && S.qfold) { if (!n) { n = document.createElement('span'); n.dataset.ogState = ''; n.style.cssText = 'margin-left:auto;flex:none;font-size:.78em;opacity:.8;text-align:right'; head.append(n); head.style.cursor = 'pointer'; } const x = `${s} ${shut ? '▾' : '▴'}`; if (n.textContent !== x) n.textContent = x; } else n?.remove();
   }
 }
 const DIALS = {
@@ -434,7 +517,7 @@ function settings() {
     ${sw('bg', 'The place behind the chat', 'The background follows where you are.')}
     ${sw('sky', 'Weather', 'Rain, snow, ash and petals over the picture. The story knows about them too.')}
     ${sw('cards', 'Title cards', 'A picture when a new arc, a great event or a new place begins.')}
-    ${ctx()?.lumi ? '' : sw('brief', 'Short headers in the chat', 'Two lines instead of twenty; everything is in this panel. A tap opens one.')}
+    ${sw('qfold', 'Answered quests fold up in the chat', 'One line instead of a window. The details stay in the quest tab; a tap opens the window again.')}${ctx()?.lumi ? '' : sw('brief', 'Short headers in the chat', 'Two lines instead of twenty; everything is in this panel. A tap opens one.')}
     ${sw('strip', 'Small faces on messages', 'Shows who was in a scene under the header.')}
     ${mixer()}
     <label class="og-set"><span><b>Size of the words</b><small>To change the panel itself, pull any of its corners. Double tap its top bar and it goes back to its place.</small></span><input type="range" min="0.8" max="1.25" step="0.05" value="${S.size}" data-r="size" aria-label="Size of the words"></label>
@@ -468,7 +551,7 @@ function panel() {
   let html;
   if (S.tab === 'settings') html = `${top}<div class="og-body">${settings()}</div>`;
   else if (!h) html = `${top}${strip}<div class="og-hero og-wait" style="background-image:url('${HERE}images/keyvisual.webp')"><div class="og-shade"></div><div class="og-where"><h3>Welcome to Satisfy</h3><small>Your HUD appears with the first scene.</small></div></div>`;
-  else html = `${top}${strip}<div class="og-body">${hero(h)}${me(h)}<nav class="og-tabs" role="tablist">${TABS.map(([k, t]) => `<button role="tab" aria-selected="${S.tab === k}" class="${S.tab === k ? 'on' : ''}" data-a="tab" data-t="${k}">${t}${k === 'quests' && h.quests.length ? `<i>${h.quests.length}</i>` : ''}</button>`).join('')}</nav><div class="og-tab">${(TAB[S.tab] || TAB.scene)(h)}</div></div>`;
+  else html = `${top}${strip}<div class="og-body">${hero(h)}${me(h)}<nav class="og-tabs" role="tablist">${tabs().map(([k, t]) => `<button role="tab" aria-selected="${S.tab === k}" class="${S.tab === k ? 'on' : ''}" data-a="tab" data-t="${k}">${t}${k === 'quests' && ql.open.length + ql.offered.length ? `<i class="${ql.offered.length || Object.keys(B.qnew || {}).length ? 'new' : ''}">${ql.open.length + ql.offered.length}</i>` : k === 'life' && lifeMark() ? '<i class="late">!</i>' : ''}</button>`).join('')}</nav><div class="og-tab">${(S.tab === 'life' && !lf ? TAB.scene : TAB[S.tab] || TAB.scene)(h)}</div></div>`;
   const ty = card.querySelector('.og-tunes')?.scrollTop || 0;
   if (html !== drawn) { const open = [...card.querySelectorAll('details[open]>summary')].map((x) => x.textContent); card.innerHTML = drawn = html; for (const s of card.querySelectorAll('details>summary')) if (open.includes(s.textContent)) s.parentElement.open = true; const b = card.querySelector('.og-body'); if (b) b.scrollTop = y; const tl = card.querySelector('.og-tunes'); if (tl) tl.scrollTop = ty; }
   if (toTabs) { toTabs = false; const b = card.querySelector('.og-body'); if (b) b.scrollTop = tabsAt(b); }
@@ -479,7 +562,7 @@ let mode = null;
 /** The big window (skill trees, maps, books) moves and stretches like the panel; on a phone it fills the screen. */
 let overWin = null;
 const openOver = (m) => { backTo = m === 'person' && (mode === 'people' || mode === 'guild' || mode === 'rank' || mode === 'cal' || mode === 'post') ? mode : m === 'person' && mode === 'person' ? backTo : null; mode = m; over.hidden = false; overWin?.place(); drawOver(); over.querySelector('.og-x')?.focus({ preventScroll: true }); };
-const closeOver = () => { if (over) { over.hidden = true; mode = null; } };
+const closeOver = () => { globe?.stop(); globe = null; if (over) { over.hidden = true; mode = null; } };
 function tree() {
   const h = st.head, ids = B.classes; if (!ids.includes(treeId)) treeId = ids[0] || null;
   const tabs = ids.map((id) => `<button aria-pressed="${id === treeId}" class="${id === treeId ? 'on' : ''}" style="--c:${clsColor(id)}" data-a="tree" data-id="${esc(id)}">${esc(clsName(id))}</button>`).join('');
@@ -497,17 +580,60 @@ function tree() {
     <footer class="og-tfoot ${sel ? '' : 'idle'}" style="--c:${c.c}">${sel ? `<div><h3>${esc(sel[0])}</h3><p>${esc(sel[4])}</p><small>${{ A: 'Active', P: 'Passive', U: 'Ultimate' }[sel[2]]}${sel[3] ? ` · ${esc(sel[3])}` : ''} · ${say}${sel[5] ? ' · made for this world, not from the books' : ''}${q === 'open' ? ` · skill level ${K.rankOf(B, sel[0])} of 10` : ''}</small></div><div class="og-give">${q === 'ready' ? `<button class="og-main" data-a="unlock" data-n="${esc(sel[0])}">Unlock</button>` : ''}${q === 'open' ? `${sel[2] === 'P' ? '' : `<button class="og-main" data-a="use" data-n="${esc(sel[0])}">Use it</button>`}${K.rankOf(B, sel[0]) < 10 && pts ? `<button data-a="sharpen" data-n="${esc(sel[0])}">Sharpen to Lv ${K.rankOf(B, sel[0]) + 1} (1 point)</button>` : ''}<button data-a="relearn" data-n="${esc(sel[0])}">Take the point back</button>` : ''}</div>` : '<p>Pick a skill to read it, unlock it or use it.</p>'}</footer>`;
 }
 const zoom = { x: 0, y: 0, k: 1 };
+const LONLAT = (p) => [p.x * 3.6 - 180, 90 - p.y * 1.8], gv = { lon: 127, lat: 30, k: 1 }; let globe = null, homesAll = false;
+const allSeen = () => !S.fog || !!st.head?.me || !st.head;
+const seenPlaces = () => (known ??= W.knownPlaces(PLACES, st, wd || { text: '' }));
+/** Homes belong to arcs: people move. */
+const lived = (p) => { const n = st.head?.arc || 1; return !p.a || !p.h || (n < p.a[0] ? 'later' : n > p.a[1] ? 'past' : true); };
+const mapPins = (id) => { const all = allSeen(), seen = all ? null : seenPlaces(), at = st.head?.place; return PLACES.map((p, i) => [p, i]).filter(([p]) => p.m === id && !(p.w && p.m !== 'korea' && p.m !== 'seoul') && !(p.h && lived(p) === 'later' && !(all && S.spoil) && p !== at) && (all || p.c || seen.has(p.n) || p === at)); };
+function placeInfo(sel, at) {
+  if (!sel) return none(mapId === 'world' ? 'Turn the globe and touch a place. Scroll or pinch to come closer.' : 'Pick a place. Drag to move, scroll or pinch to zoom.');
+  const open = allSeen() || !sel.c || seenPlaces().has(sel.n) || sel === at || st.visited?.has(sel.n), told = (st.homes || []).find((x) => K.norm(x.n) === K.norm(sel.n)), past = lived(sel) === 'past', near = sel.c ? homesNear(sel) : [];
+  return `${sel.i[0] && open ? `<img src="${pic('places', sel.i[0])}" alt="${esc(sel.n)}" loading="lazy">` : ''}<h3>${sel.h ? '🏠 ' : ''}${esc(sel.n)}</h3>${told ? `<p><b>Address</b> ${esc([told.where, told.how].filter(Boolean).join('. '))}</p>` : ''}${past ? `<p class="og-none">An old address: they lived here until arc ${sel.a[1]}. Somebody else has the bell now, or nobody.</p>` : ''}${open ? sel.inf.map(([t, v]) => `<p><b>${esc(t)}</b> ${esc(v)}</p>`).join('') : `<p class="og-none">You've never been here. Everybody knows the name; the rest shows when you land, or hear of it in the story.</p>`}${near.length ? `<p><b>Homes you know here</b></p><div class="og-homes">${near.map(homeBtn).join('')}</div>` : ''}${sel === at ? '' : `<div class="og-give"><button class="og-main" data-a="say" data-x="${esc(sel.m === 'world' ? `I travel to ${sel.n}. ` : `I set out for ${sel.n}.`)}">Travel there</button></div>`}${sel.sec.length && open ? `<details class="og-spoil"><summary>Secrets and later days (spoilers)</summary>${sel.sec.map(([t, v]) => `<p><b>${esc(t)}</b> ${esc(v)}</p>`).join('')}</details>` : ''}`;
+}
+const homeBtn = (p) => `<button data-a="home" data-n="${esc(p.n)}">🏠 ${esc(p.n)}${lived(p) === 'past' ? ' <small>(old address)</small>' : ''}</button>`;
+/** The homes whose address the player has, or all of them without fog. */
+const homesKnown = () => { const all = allSeen(), s = all ? null : seenPlaces(); return PLACES.filter((p) => p.h && lived(p) !== 'later' && (all || s.has(p.n) || p === st.head?.place)); };
+const homesNear = (c) => { const [lo, la] = LONLAT(c); return homesKnown().filter((p) => { if (p.m !== 'world') return false; const [a, b] = LONLAT(p); return Math.hypot((a - lo) * Math.cos(la * Math.PI / 180), b - la) < 2.4; }); };
+function addressBook() {
+  if (mapId === 'satisfy' || !st.head) return ''; const L = homesKnown(), all = allSeen(), show = homesAll ? L : L.slice(0, 8);
+  return `<h5>${all ? 'Homes' : 'Addresses you know'}</h5>${L.length ? `<div class="og-homes">${show.map(homeBtn).join('')}${L.length > show.length ? `<button data-a="homesall">and ${L.length - show.length} more</button>` : ''}</div>` : '<p class="og-none">None yet. An address appears here when somebody gives it to you, or when you find the door yourself. People move, too: the same name can mean another house in another arc.</p>'}`;
+}
+const mapTabs = () => `<div class="og-ttabs">${Object.entries(MAPNAME).map(([k, n]) => `<button class="${k === mapId ? 'on' : ''}" data-a="mapto" data-id="${k}">${n}</button>`).join('')}</div>`;
+const pinHTML = (p, i, at, sel, style) => `<button class="og-pin ${p.mine ? 'mine' : ''} ${p.h ? 'home' : ''} ${p.h && lived(p) === 'past' ? 'past' : ''} ${p.l ? 'tinyp' : ''} ${p === at ? 'here' : ''} ${st.visited?.has(p.n) ? 'seen' : ''} ${p === sel ? 'sel' : ''}" ${style} data-a="pin" data-i="${i}" aria-label="${esc(p.n)}"><i></i><span>${esc(p.n)}</span></button>`;
 function mapView() {
-  const h = st.head; mapId ??= h?.place.m || 'satisfy';
-  const all = !S.fog || !!h?.me || !h, seen = all ? null : (known ??= W.knownPlaces(PLACES, st, wd || { text: '' })), at = h?.place, every = PLACES.map((p, i) => [p, i]).filter(([p]) => p.m === mapId && !(p.w && p.m === 'satisfy')), shown = all ? every : every.filter(([p]) => seen.has(p.n) || p === at);
+  const h = st.head; mapId ??= h?.place.m || 'satisfy'; if (mapId === 'world') return globeView();
+  const all = allSeen(), at = h?.place, shown = mapPins(mapId), every = PLACES.filter((p) => p.m === mapId && !(p.w && p.m === 'satisfy') && !p.h);
   const found = st.places.filter((p, i, A) => A.findIndex((q) => K.norm(q.n) === K.norm(p.n)) === i && !PLACES.some((q) => K.norm(q.n) === K.norm(p.n))).map((p, i) => { const s = SECRETPLACES.find((q) => K.norm(q[0]) === K.norm(p.n)), by = s ? PLACES.find((q) => q.m === (p.map || 'satisfy') && [q.n, ...(q.k || [])].some((k) => k.length > 3 && `${s[1]} ${s[2]}`.includes(k))) || p.at : p.at; return by && by.m === mapId ? { n: p.n, m: mapId, x: Math.min(97, Math.max(3, by.x + [2.6, -2.4, 1.2, -3][i % 4])), y: Math.min(96, Math.max(4, by.y + [2.2, 2.6, -3, -1.6][i % 4])), i: by.i || [], inf: [['What it is', p.what], ['Found', p.how], s && ['There', s[5]], s && ['It gives', s[6]]].filter((x) => x && x[1]), sec: [], mine: true } : null; }).filter(Boolean);
   const pins = [...shown, ...found.map((p, i) => [p, `d${i}`])], sel = mapPin != null ? (String(mapPin)[0] === 'd' ? found[Number(String(mapPin).slice(1))] : PLACES[mapPin]) : at?.m === mapId ? at : null;
   const fog = all ? '' : `<svg class="og-fog" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="og-hole"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="og-mask"><rect width="100" height="75" fill="#fff"/>${pins.map(([p]) => `<circle cx="${p.x}" cy="${p.y * 0.75}" r="${st.visited?.has(p.n) || p === at || p.mine ? 11 : 6.5}" fill="url(#og-hole)"/>`).join('')}</mask></defs><rect width="100" height="75" fill="#120e0b" opacity=".93" mask="url(#og-mask)"/></svg>`;
-  return `<div class="og-ttabs">${Object.entries(MAPNAME).map(([k, n]) => `<button class="${k === mapId ? 'on' : ''}" data-a="mapto" data-id="${k}">${n}</button>`).join('')}</div>
-    <div class="og-mapwrap"><div class="og-map" data-pan><div class="og-mapin"><img src="${pic('maps', mapId)}" alt="Map of ${MAPNAME[mapId]}" draggable="false">${fog}${pins.map(([p, i]) => `<button class="og-pin ${p.mine ? 'mine' : ''} ${p.l ? 'tinyp' : ''} ${p === at ? 'here' : ''} ${st.visited?.has(p.n) ? 'seen' : ''} ${p === sel ? 'sel' : ''}" style="left:${p.x}%;top:${p.y}%" data-a="pin" data-i="${i}" aria-label="${esc(p.n)}"><i></i><span>${esc(p.n)}</span></button>`).join('')}</div><div class="og-zoom"><button data-a="zin" aria-label="Closer">+</button><button data-a="zout" aria-label="Farther">−</button></div></div>
-    <aside class="og-pinfo">${sel ? `${sel.i[0] ? `<img src="${pic('places', sel.i[0])}" alt="${esc(sel.n)}" loading="lazy">` : ''}<h3>${esc(sel.n)}</h3>${sel.inf.map(([t, v]) => `<p><b>${esc(t)}</b> ${esc(v)}</p>`).join('')}${sel === at ? '' : `<div class="og-give"><button class="og-main" data-a="say" data-x="${esc(`I set out for ${sel.n}.`)}">Travel there</button></div>`}${sel.sec.length ? `<details class="og-spoil"><summary>Secrets and later days (spoilers)</summary>${sel.sec.map(([t, v]) => `<p><b>${esc(t)}</b> ${esc(v)}</p>`).join('')}</details>` : ''}` : none('Pick a place. Drag to move, scroll or pinch to zoom.')}</aside></div>
-    ${h?.me || !h ? '' : `<div class="og-give"><button data-a="fog">${S.fog ? 'Show the whole map' : 'Only what I know'}</button>${all ? '' : `<span class="og-none">${pins.length} of ${every.length} places known here. The rest appears when you've been there or heard of it.</span>`}</div>`}
-    <p class="og-none">${mapId === 'satisfy' ? 'Positions are our own drawing: the books name directions and neighbours, but no complete map was ever published.' : 'A simplified drawing of the real place. Story spots without an address stand where they fit best.'}</p>`;
+  return `${mapTabs()}
+    <div class="og-mapwrap"><div class="og-map" data-pan><div class="og-mapin"><img src="${pic('maps', mapId)}" alt="Map of ${MAPNAME[mapId]}" draggable="false">${fog}${pins.map(([p, i]) => pinHTML(p, i, at, sel, `style="left:${p.x}%;top:${p.y}%"`)).join('')}</div><div class="og-zoom"><button data-a="zin" aria-label="Closer">+</button><button data-a="zout" aria-label="Farther">−</button></div></div>
+    <aside class="og-pinfo">${placeInfo(sel, at)}</aside></div>
+    ${h?.me || !h ? '' : `<div class="og-give"><button data-a="fog">${S.fog ? 'Show the whole map' : 'Only what I know'}</button>${all ? '' : `<span class="og-none">${pins.filter(([p]) => !p.h).length} of ${every.length} places known here. The rest appears when you've been there or heard of it.</span>`}</div>`}
+    ${addressBook()}<p class="og-none">${mapId === 'satisfy' ? 'Positions are our own drawing: the books name directions and neighbours, but no complete map was ever published.' : 'A simplified drawing of the real place. Story spots without an address stand where they fit best.'}</p>`;
+}
+/** The world outside the game: a globe that turns. */
+function globeView() {
+  const h = st.head, at = h?.place, all = allSeen(), L = mapPins('world'), sel = mapPin != null ? PLACES[mapPin] : at?.m === 'world' ? at : null, C = PLACES.filter((p) => p.c), open = all ? C.length : C.filter((p) => seenPlaces().has(p.n)).length;
+  const seoul = '<button class="og-pin seen" data-lon="126.98" data-lat="37.56" data-a="mapto" data-id="seoul" aria-label="Seoul, open its map"><i></i><span>Seoul</span></button>';
+  return `${mapTabs()}
+    <div class="og-mapwrap"><div class="og-map og-globe" data-pan><canvas role="img" aria-label="The Earth. Drag to turn it."></canvas>${seoul}${L.map(([p, i]) => { const [lo, la] = LONLAT(p); return pinHTML(p, i, at, sel, `data-lon="${lo.toFixed(2)}" data-lat="${la.toFixed(2)}"`).replace('og-pin ', `og-pin ${p.c && !all && !seenPlaces().has(p.n) && p !== at ? 'dim ' : ''}`); }).join('')}<div class="og-zoom"><button data-a="zin" aria-label="Closer">+</button><button data-a="zout" aria-label="Farther">−</button></div></div>
+    <aside class="og-pinfo">${placeInfo(sel, at)}</aside></div>
+    ${h?.me || !h ? '' : `<div class="og-give"><button data-a="fog">${S.fog ? 'Show the whole world' : 'Only what I know'}</button>${all ? '' : `<span class="og-none">${open} of ${C.length} cities seen. Come closer to see the homes you know.</span>`}</div>`}
+    ${addressBook()}<p class="og-none">The real Earth, drawn like the other maps. Homes the books don't place stand where they fit best.</p>`;
+}
+function startGlobe() {
+  globe?.stop(); globe = null; const box = over.querySelector('.og-globe'); if (!box) return; const at = st.head?.place, all = allSeen(), s = all ? null : seenPlaces();
+  const holes = all ? null : [[127.5, 36.8, 13], ...PLACES.filter((p) => p.m === 'world' && !p.w && (s.has(p.n) || p === at)).map((p) => [...LONLAT(p), st.visited?.has(p.n) || p === at ? 15 : 9])];
+  globe = mountGlobe(box, { src: pic('maps', 'world'), fog: holes && fogField(holes), v: gv });
+}
+const lookTo = (p) => { if (p?.m === 'world') { const [lo, la] = LONLAT(p); gv.lon = lo; gv.lat = Math.max(-70, Math.min(70, la)); gv.k = Math.max(gv.k, p.h ? 3.4 : 1.6); } };
+/** Where somebody lives in this arc, as far as the player knows it. */
+function livesNow(p) {
+  const n = st.head?.arc || 1, r = (LIVES[p.n] || []).find((x) => n >= x[0] && n <= x[1]); if (!r || (st.head?.me && st.head.me === p && !r)) return '';
+  const q = PLACES.find((x) => x.n === r[2]), ok = allSeen() || (q && (seenPlaces().has(q.n) || q === st.head?.place));
+  return ok ? `<h5>Lives now, outside the game</h5>${q ? `<div class="og-homes">${homeBtn(q)}</div>` : `<p>${esc(cap(r[2]))}</p>`}<p>${esc(cap(r[3]))}.</p>` : `<h5>Lives now, outside the game</h5><p class="og-none">You don't have the address. How one gets it: ${esc(r[4])}.</p>`;
 }
 /** Who made the picture, and whether it's from another arc. */
 function credit(l, arc) {
@@ -527,8 +653,9 @@ function person() {
   const bond = h?.me === p ? '' : `${v ? vowBox(v) : ''}${b ? `<h5>What they feel for you</h5><div class="og-two">${meters(b)}</div>` : ''}${kin === 'x' ? `<p class="og-none">◆ Friend meter only.</p>` : kin ? `<p class="og-none">${{ P: 'A game player: both meters, and none of the wedding rules for NPCs.', N: 'An NPC: a proposal is heard from ◆68, and the wedding rules hold.', '?': 'Neither player nor NPC, as far as anybody knows.' }[kin]}</p>` : ''}`;
   const heart = kin === 'x' ? `<details class="og-spoil"><summary>Why the heart stays shut (spoiler)</summary><p>${esc(cap(p.h[1]))}.</p></details>` : kin ? `<details class="og-spoil"><summary>How their heart works (spoiler)</summary>${[['Where it stands', 1], ['Warmed by', 2], ['Cooled by', 3], ['Around 40', 4], ['Around 70', 5], ["The way they'd say it", 6]].map(([t, i]) => `<p><b>${t}</b> ${esc(cap(p.h[i]))}</p>`).join('')}</details>` : '';
   return `<div class="og-person"><div class="og-pic">${cur ? `<img src="${pic('faces', cur[3])}" alt="${esc(p.n)}">` : face(p, p.n, 'huge')}${cur ? credit(cur, arc) : ''}${p.f.length > 1 ? `<div class="og-looks">${p.f.map((l, i) => (later(l) ? `<button data-a="spoil" title="A later look (spoiler)"><span class="og-face og-letter">?</span><small>later</small></button>` : `<button class="${l === cur ? 'on' : ''}" data-a="look" data-i="${i}">${face(p, p.n, '', l)}<small>${when(l)}</small></button>`)).join('')}</div>` : ''}</div>
-    <div class="og-facts">${backTo ? `<button class="og-back" data-a="back">‹ Back</button>` : ''}<h2>${esc(p.n)}</h2><p>${esc(p.who)}</p>${p.g ? `<p><button class="og-link" data-a="guilds" data-v="house" data-n="${esc(p.g)}">🏰 ${esc(p.g)}</button></p>` : p.at ? `<p>📍 ${esc(p.at)}</p>` : ''}${bond}${p.core ? `<p><i>${esc(p.core)}</i></p>` : ''}<h5>${p.t === 'O' || p.t === 'T' ? 'Wears' : 'Look now'}</h5><p>${esc(cap(K.lookText(p, arc)))}</p>${eras}${p.pt ? `<details class="og-fold" ${p.f.length ? '' : 'open'}><summary>Up close</summary>${p.pt.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}</details>` : ''}${p.sk ? `<h5>Can do</h5><p>${esc(p.sk)}</p>` : ''}${p.info ? `<h5>Habits</h5><p>${esc(p.info)}</p>` : ''}${p.lk ? `<h5>Likes and dislikes</h5><p>${esc(cap(p.lk[0]))}. Not: ${esc(p.lk[1])}.</p>` : ''}${p.tell ? `<h5>Tell</h5><p>${esc(p.tell)}</p>` : ''}${p.say?.[0] ? `<h5>Sounds like</h5>${p.say.map((s) => `<blockquote>${esc(s)}</blockquote>`).join('')}` : ''}<details class="og-spoil"><summary>${p.t === 'O' || p.t === 'T' || p.t === 'W' || p.lk ? 'Their secret (spoiler)' : 'What the books do with them (spoilers)'}</summary><p>${esc(p.more)}</p></details>${heart}<div class="og-give"><button class="og-main" data-a="say" data-x="${esc(`I turn to ${p.n}. `)}">Talk to them</button></div></div></div>`;
+    <div class="og-facts">${backTo ? `<button class="og-back" data-a="back">‹ Back</button>` : ''}<h2>${esc(p.n)}</h2><p>${esc(p.who)}</p>${p.g ? `<p><button class="og-link" data-a="guilds" data-v="house" data-n="${esc(p.g)}">🏰 ${esc(p.g)}</button></p>` : p.at ? `<p>📍 ${esc(p.at)}</p>` : ''}${livesNow(p)}${bond}${p.core ? `<p><i>${esc(p.core)}</i></p>` : ''}<h5>${p.t === 'O' || p.t === 'T' ? 'Wears' : 'Look now'}</h5><p>${esc(cap(K.lookText(p, arc)))}</p>${armed(p, arc)}${eras}${p.pt ? `<details class="og-fold" ${p.f.length ? '' : 'open'}><summary>Up close</summary>${p.pt.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}</details>` : ''}${p.sk ? `<h5>Can do</h5><p>${esc(p.sk)}</p>` : ''}${p.info ? `<h5>Habits</h5><p>${esc(p.info)}</p>` : ''}${p.lk ? `<h5>Likes and dislikes</h5><p>${esc(cap(p.lk[0]))}. Not: ${esc(p.lk[1])}.</p>` : ''}${p.tell ? `<h5>Tell</h5><p>${esc(p.tell)}</p>` : ''}${p.say?.[0] ? `<h5>Sounds like</h5>${p.say.map((s) => `<blockquote>${esc(s)}</blockquote>`).join('')}` : ''}<details class="og-spoil"><summary>${p.t === 'O' || p.t === 'T' || p.t === 'W' || p.lk ? 'Their secret (spoiler)' : 'What the books do with them (spoilers)'}</summary><p>${esc(p.more)}</p></details>${heart}<div class="og-give"><button class="og-main" data-a="say" data-x="${esc(`I turn to ${p.n}. `)}">Talk to them</button></div></div></div>`;
 }
+const armed = (p, arc) => { const g = K.gearNow(p, arc); return g ? `<h5>Carries now</h5><p>${esc(cap(g[2]))}.${g[3] ? `<br><small>${esc(cap(g[3]))}.</small>` : ''}</p>` : ''; };
 const meets = (a) => { const n = st.head?.arc || 1; return !a || (n >= a[0] && n <= a[1]); };
 function guildTree() {
   const g = st.head?.guild, own = new Set((g?.skills || []).map(K.norm)), p = g ? K.guildPoints(g) : 0, boss = /master|leader|founder/i.test(g?.rank || '');
@@ -561,10 +688,10 @@ function people() {
 function drawOver() {
   const el = over.querySelector('.og-in'), y = el.scrollTop;
   over.dataset.mode = mode; el.innerHTML = mode === 'tree' ? tree() : mode === 'map' ? mapView() : mode === 'guild' ? guilds() : mode === 'book' ? book() : mode === 'rank' ? ranking() : mode === 'cal' ? calendar() : mode === 'yours' ? yours() : mode === 'post' ? postPage() : mode === 'people' ? people() : person(); el.scrollTop = y;
-  if (mode === 'map') setZoom();
+  if (mode === 'map') { if (mapId === 'world') startGlobe(); else { globe?.stop(); globe = null; setZoom(); } } else if (globe) { globe.stop(); globe = null; }
 }
 function setZoom(focus) {
-  const box = over.querySelector('.og-map'), inn = over.querySelector('.og-mapin'); if (!box || !inn) return;
+  if (globe) { globe.draw(); return; } const box = over.querySelector('.og-map'), inn = over.querySelector('.og-mapin'); if (!box || !inn) return;
   const w = box.clientWidth, H = box.clientHeight, base = Math.max(w, H / .75), W = base * zoom.k, T = W * .75;
   if (focus) { zoom.x = w / 2 - focus.x / 100 * W; zoom.y = H / 2 - focus.y / 100 * T; }
   zoom.x = Math.min(0, Math.max(w - W, zoom.x)); zoom.y = Math.min(0, Math.max(H - T, zoom.y));
@@ -576,7 +703,7 @@ function labels(inn) {
   for (const p of pins) { const W = inn.clientWidth || parseFloat(inn.style.width), x = parseFloat(p.style.left) / 100 * W, y = parseFloat(p.style.top) / 100 * W * .75, s = p.lastElementChild, w = (s.offsetWidth || 80) / 2 + 3; const r = [x - w, y - 7, x + w, y + 28]; const ok = !taken.some((t) => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]); p.classList.toggle('named', ok); if (ok) taken.push(r); }
 }
 function zoomBy(f, cx, cy) {
-  const box = over.querySelector('.og-map'); if (!box) return; const k = Math.min(4, Math.max(1, zoom.k * f)), r = k / zoom.k;
+  if (globe) { globe.zoom(f); return; } const box = over.querySelector('.og-map'); if (!box) return; const k = Math.min(4, Math.max(1, zoom.k * f)), r = k / zoom.k;
   cx ??= box.clientWidth / 2; cy ??= box.clientHeight / 2; zoom.x = cx - (cx - zoom.x) * r; zoom.y = cy - (cy - zoom.y) * r; zoom.k = k; setZoom();
 }
 
@@ -598,7 +725,7 @@ function strips() {
 
 // ------------------------------------------------------------------ actions
 const ACT = {
-  tab: (d) => { S.tab = d.t; keep(); if (card.classList.contains('phone')) toTabs = true; }, fold: () => { S.fold = !S.fold; keep(); }, settings: () => { S.tab = S.tab === 'settings' ? 'scene' : 'settings'; S.fold = false; keep(); },
+  quest: (d) => { qOpen = qOpen === d.n ? '' : d.n; draw(); }, tab: (d) => { S.tab = d.t; keep(); if (card.classList.contains('phone')) toTabs = true; }, fold: () => { S.fold = !S.fold; keep(); }, settings: () => { S.tab = S.tab === 'settings' ? 'scene' : 'settings'; S.fold = false; keep(); },
   close: () => { show(false); }, open: () => { show(true); }, pic: () => { picAt++; around(); },
   tree: (d) => { if (d.id && d.id !== treeId) { treeId = d.id; node = null; } openOver('tree'); }, node: (d) => { node = node === d.n ? null : d.n; },
   unlock: (d) => { if (K.unlock(B, st.head, treeId, d.n)) { saveBuild(); tell(); } }, relearn: (d) => { if (K.relearn(B, st.head, treeId, d.n)) { alone(); saveBuild(); tell(); } },
@@ -606,7 +733,7 @@ const ACT = {
   sub: (d) => { K.subStat(B, d.k); saveBuild(); tell(); }, lean: (d) => { K.setWay(B, d.v); saveBuild(); }, pen: () => { pen = !pen; },
   untake: () => { alone(); K.takeBack(B); saveBuild(); tell(); },
   use: (d) => { type(`I use ${d.n}. `); closeOver(); }, say: (d) => { type(d.x); closeOver(); },
-  map: () => { mapId = st.head?.place.m || 'satisfy'; mapPin = null; zoom.k = 1.8; openOver('map'); setZoom(st.head?.place || { x: 40, y: 30 }); }, mapto: (d) => { mapId = d.id; mapPin = null; zoom.k = 1; zoom.x = zoom.y = 0; }, pin: (d) => { mapPin = /^d/.test(d.i) ? d.i : Number(d.i); }, zin: () => zoomBy(1.4), zout: () => zoomBy(1 / 1.4),
+  map: () => { mapId = st.head?.place.m || 'satisfy'; mapPin = null; zoom.k = 1.8; lookTo(st.head?.place); openOver('map'); setZoom(st.head?.place || { x: 40, y: 30 }); }, home: (d) => { const i = PLACES.findIndex((p) => p.n === d.n); if (i < 0) return; mapId = PLACES[i].m; mapPin = i; zoom.k = 2; lookTo(PLACES[i]); if (mode === 'map') { drawOver(); if (mapId !== 'world') setZoom(PLACES[i]); } else { openOver('map'); setZoom(PLACES[i]); } }, homesall: () => { homesAll = true; }, mapto: (d) => { mapId = d.id; mapPin = null; zoom.k = 1; zoom.x = zoom.y = 0; }, pin: (d) => { mapPin = /^d/.test(d.i) ? d.i : Number(d.i); }, zin: () => zoomBy(1.4), zout: () => zoomBy(1 / 1.4),
   who: (d) => { sheet = d.n; lookAt = null; openOver('person'); over.querySelector('.og-in').scrollTop = 0; }, look: (d) => { lookAt = Number(d.i); }, spoil: () => { S.spoil = true; keep(); }, x: closeOver,
   guilds: (d) => { gview = d.v || 'list'; if (d.n) gsel = d.n; if (gview === 'list') find = ''; const y = over.querySelector('.og-in'); openOver('guild'); y.scrollTop = 0; }, people: (d) => { if (d.v) pshow = d.v; find = ''; openOver('people'); },
   back: () => { const b = backTo; backTo = null; openOver(b || 'people'); }, noop: () => {},
@@ -681,10 +808,10 @@ function panDown(e) {
 function panMove(e) {
   const f = fingers.get(e.pointerId); if (!f) return; const other = [...fingers].find(([i]) => i !== e.pointerId)?.[1];
   const dx = e.clientX - f[0], dy = e.clientY - f[1]; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true;
-  if (other) { const a = Math.hypot(f[0] - other[0], f[1] - other[1]) || 1, b = Math.hypot(e.clientX - other[0], e.clientY - other[1]); const r = over.querySelector('.og-map').getBoundingClientRect(); zoomBy(b / a, (e.clientX + other[0]) / 2 - r.left, (e.clientY + other[1]) / 2 - r.top); } else { zoom.x += dx; zoom.y += dy; setZoom(); }
+  if (other) { const a = Math.hypot(f[0] - other[0], f[1] - other[1]) || 1, b = Math.hypot(e.clientX - other[0], e.clientY - other[1]); const r = over.querySelector('.og-map').getBoundingClientRect(); zoomBy(b / a, (e.clientX + other[0]) / 2 - r.left, (e.clientY + other[1]) / 2 - r.top); } else if (globe) globe.turn(dx, dy); else { zoom.x += dx; zoom.y += dy; setZoom(); }
   fingers.set(e.pointerId, [e.clientX, e.clientY]);
 }
-const panUp = (e) => { if (fingers.delete(e.pointerId)) setTimeout(() => { moved = false; }, 0); };
+const panUp = (e) => { if (fingers.delete(e.pointerId) && globe && moved && !fingers.size) globe.fling(); if (moved || !fingers.size) setTimeout(() => { moved = false; }, 0); };
 
 // ------------------------------------------------------------------ start
 function build() {
@@ -699,7 +826,7 @@ function build() {
   talk?.addEventListener('click', onQuest, true);
   talk?.addEventListener('click', (e) => { if (e.target.closest?.('.og-strip')) onClick(e); }, true);
   talk?.addEventListener('click', (e) => { const w = e.target.closest?.('[data-og="world"]'); if (w && document.body.classList.contains('og-brief') && !String(getSelection?.() || '')) w.closest('.mes')?.classList.toggle('og-long'); });
-  card.addEventListener('pointerdown', dragCard); card.addEventListener('toggle', (e) => { if (e.target.dataset?.k === 'tunes') { S.tunes = e.target.open; keep(); } }, true);
+  card.addEventListener('pointerdown', dragCard); card.addEventListener('toggle', (e) => { if (e.target.dataset?.k === 'past') pastOpen = e.target.open; if (e.target.dataset?.k === 'tunes') { S.tunes = e.target.open; keep(); } }, true);
   card.addEventListener('change', (e) => { if ('mine' in e.target.dataset) { mine(e.target.checked); return; } if (e.target.dataset.fix) { if (K.setSheet(B, st.head, e.target.dataset.fix, e.target.value)) { saveBuild(); tell(); } draw(); return; } if ('seek' in e.target.dataset) { pulling = false; Music.seek(Number(e.target.value)); return; } const k = e.target.dataset.s; if (k) { S[k] = e.target.checked; keep(); if (['mus', 'fx', 'amb'].includes(k)) { if (e.target.checked && !S.sound) { for (const z of ['mus', 'fx', 'amb']) S[z] = z === k; S.sound = true; keep(); } Sound.set(mixed()); Sound.wake(); } tell(); around(); draw(); } });
   card.addEventListener('input', (e) => { const r = e.target.dataset.r; if ('seek' in e.target.dataset) { pulling = true; e.target.parentNode.querySelector('[data-at]').textContent = clock(Number(e.target.value)); return; } if (r) { S[r] = Number(e.target.value); keep(); if (r[0] === 'v') Sound.set(mixed()); else place(); } });
   over.addEventListener('input', (e) => { if (!('f' in e.target.dataset)) return; find = e.target.value; const at = e.target.selectionStart; drawOver(); const n = over.querySelector('.og-find'); n?.focus(); n?.setSelectionRange(at, at); });
