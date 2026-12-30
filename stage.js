@@ -1,24 +1,42 @@
 // What surrounds the chat: the place behind it, the sky over it, and a title card when something great begins.
 // This file only draws. What to draw is decided elsewhere and handed in.
 const calm = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-let back, tint, sky, pen, card, bg = '', kind = '', raf = 0, last = 0, P = [], queue = [], timer = 0, showing = false;
+const escAttr = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let back, tint, sky, pen, card, bg = '', kind = '', raf = 0, last = 0, P = [], queue = [], timer = 0, weatherTimer = 0, showing = false;
 
+function mount() {
+  if (!back || !sky) return;
+  const lumi = !!globalThis.SillyTavern?.getContext?.()?.lumi;
+  if (lumi) {
+    const app = document.querySelector('#root [class*="_app_"]') || document.querySelector('#root > :not(#og-back):not(#og-sky)');
+    if (app) {
+      back.style.zIndex = sky.style.zIndex = '0';
+      if (back.nextSibling !== sky || sky.nextSibling !== app) app.before(back, sky);
+      return;
+    }
+  }
+  const at = document.querySelector('#bg1');
+  if (at) {
+    if (at.nextSibling !== back || back.nextSibling !== sky) at.after(back, sky);
+  } else if (!back.isConnected) {
+    document.body.prepend(back, sky);
+  }
+}
 export function build() {
+  for (const id of ['og-back', 'og-sky', 'og-title']) document.getElementById?.(id)?.remove();
   back = document.createElement('div'); back.id = 'og-back'; back.setAttribute('aria-hidden', 'true'); back.innerHTML = '<i></i><i></i><b></b>'; tint = back.lastElementChild;
   sky = document.createElement('canvas'); sky.id = 'og-sky'; sky.setAttribute('aria-hidden', 'true'); pen = sky.getContext?.('2d') || null;
   card = document.createElement('div'); card.id = 'og-title'; card.hidden = true; card.setAttribute('role', 'status');
-  const at = document.querySelector('#bg1'), app = window.SillyTavern?.getContext?.()?.lumi && document.querySelector('#root [class*="_app_"]');
-  if (app) { back.style.zIndex = sky.style.zIndex = 0; app.before(back, sky); }                                  // Lumiverse: between its own ground and the page
-  else if (at) at.after(back, sky); else document.body.prepend(back, sky);
+  mount();
   document.body.append(card); card.addEventListener('click', next);
   addEventListener('resize', size); document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
 }
 /** The picture behind the chat, darkened by the hour. An empty one gives the user's own background back. */
 export function place(url, hour, on) {
-  if (!back) return; const want = on && url ? url : ''; back.classList.toggle('on', !!want);
+  if (!back) return; mount(); const want = on && url ? url : ''; back.classList.toggle('on', !!want);
   const h = hour ?? 12; tint.className = h < 5 || h >= 21 ? 'night' : h < 7 ? 'dawn' : h >= 18 ? 'dusk' : 'day';
   if (want === bg) return; bg = want; const [a, b] = back.children, old = a.classList.contains('on') ? a : b, neu = old === a ? b : a;
-  if (want) { neu.style.backgroundImage = `url('${want}')`; neu.classList.add('on'); } old.classList.remove('on');
+  if (want) { neu.style.backgroundImage = `url(${JSON.stringify(want)})`; neu.classList.add('on'); } old.classList.remove('on');
 }
 
 // ------------------------------------------------------------------ the sky: a few soft particles, thirty frames a second, none while nobody looks
@@ -33,7 +51,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 function size() { if (!sky) return; sky.width = innerWidth; sky.height = innerHeight; }
 const born = (k, any) => ({ x: rnd(-40, sky.width + 40), y: any ? rnd(0, sky.height) : k.vy >= 0 ? -20 : sky.height + 20, s: rnd(...k.s), v: rnd(0.7, 1.3), t: rnd(0, 6.3) });
 export function weather(name, on) {
-  const want = on && KINDS[name] && !calm() ? name : ''; if (!sky || want === kind) return; kind = want; sky.classList.toggle('on', !!want); if (!want) { setTimeout(() => { if (!kind) { P = []; pen?.clearRect(0, 0, sky.width, sky.height); } }, 900); return; }
+  const want = on && KINDS[name] && !calm() ? name : ''; if (!sky || want === kind) return; clearTimeout(weatherTimer); weatherTimer = 0; if (want) mount(); kind = want; sky.classList.toggle('on', !!want); if (!want) { if (raf) { cancelAnimationFrame?.(raf); raf = 0; } weatherTimer = setTimeout(() => { weatherTimer = 0; if (!kind) { P = []; pen?.clearRect(0, 0, sky.width, sky.height); } }, 900); return; }
   size(); const k = KINDS[want], few = innerWidth < 640 ? 0.5 : 1; P = Array.from({ length: Math.ceil(k.n * few) }, () => born(k, true)); run();
 }
 function run() { if (!raf && kind && !document.hidden && globalThis.requestAnimationFrame) raf = requestAnimationFrame(step); }
@@ -58,8 +76,13 @@ function step(now) {
 export function title(o) { queue.push(o); if (queue.length > 3) queue.splice(0, queue.length - 3); if (!showing) next(); }
 function next() {
   clearTimeout(timer); const o = queue.shift(); if (!o) { showing = false; card?.classList.remove('on'); timer = setTimeout(() => { if (!showing && card) card.hidden = true; }, 500); return; }
-  showing = true; card.hidden = false; card.className = o.small ? 'small' : ''; card.innerHTML = `${o.img ? `<img src="${o.img}" alt="">` : ''}<div><small>${o.over || ''}</small><b>${o.name}</b>${o.sub ? `<span>${o.sub}</span>` : ''}${o.faces ? `<p>${o.faces}</p>` : ''}</div>${o.by ? `<em>${o.by}</em>` : ''}`;
+  showing = true; card.hidden = false; card.className = o.small ? 'small' : ''; card.innerHTML = `${o.img ? `<img src="${escAttr(o.img)}" alt="">` : ''}<div><small>${o.over || ''}</small><b>${o.name}</b>${o.sub ? `<span>${o.sub}</span>` : ''}${o.faces ? `<p>${o.faces}</p>` : ''}</div>${o.by ? `<em>${o.by}</em>` : ''}`;
   void card.offsetWidth; card.classList.add('on'); timer = setTimeout(next, o.small ? 3800 : 6200);
 }
-export function clear() { queue = []; place('', 12, false); weather('', false); if (showing) { showing = false; clearTimeout(timer); card.classList.remove('on'); card.hidden = true; } }
+export function clear() {
+  queue = []; clearTimeout(weatherTimer); weatherTimer = 0; clearTimeout(timer); timer = 0;
+  if (raf) { cancelAnimationFrame?.(raf); raf = 0; }
+  place('', 12, false); weather('', false); P = []; if (sky) pen?.clearRect(0, 0, sky.width, sky.height);
+  if (showing) { showing = false; card?.classList.remove('on'); if (card) card.hidden = true; }
+}
 export const state = () => ({ bg, kind, showing, waiting: queue.length });

@@ -34,7 +34,7 @@ export function feed(from, now, { me = null, gone = null } = {}) {
 const line = (p) => `[Phone, ${p[2]}: ${p[3]}]${p[4] ? ` (${p[4].replace(/\.$/, '')})` : ''}`;
 /** What the phone does in this turn, or null. text: the player's message. drift: so many days of Satisfy the header's date has fallen behind the clock on the wall. */
 export function phoneTurn(st, x, w, { text = '', drift = 0, bills = null } = {}) {
-  const h = st.head, day = today(h), t = x.turns; if (!h || day == null) return null;
+  const h = st.head, day = today(h), t = x.turns; if (!h || day == null || K.eraOf(h.arc) === 'R') return null;
   const s = String(text).replace(/[’‘]/g, "'"), leaving = !h.real && LOGOUT.test(s), into = h.real && LOGIN.test(s) && !/\b(?:don'?t|won'?t|not|never|before i|without) (?:\w+ )?(?:log|get|go|dive)/i.test(s); if (!h.real && !leaving) return null;
   const from = w.from ?? day, behind = Math.floor(drift), here = day + behind, skip = into && !LATER.test(s) ? 0 : skipDays(s), now = skip ? ahead(here, skip) : here, since = x.lastIn ?? from;
   const open = (k) => w.told[k] == null || w.told[k] === t, New = []; let seen = null;

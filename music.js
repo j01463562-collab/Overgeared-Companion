@@ -212,6 +212,26 @@ Hospital: hospital
 Internet: yongsan seoul_day / seoul_night yongsan
 The rich and the hidden: office gilded
 Seoul: seoul_day market_seoul hongdae / jongno seoul_night
+Pearl Island: jeju harbour_kr / jeju night
+Lion's Castle on the gate: school castle_ruin / castle_night
+The dark wood: forest_deep guardian_forest
+The snowfield behind the gate: snow glacier
+The harbour town: harbour_kr market_seoul / harbour_kr seoul_night
+The Kang estate: gyeongju school / gyeongju castle_night
+Association headquarters: office arena / office seoul_night
+Guardian headquarters: office machine_works / office seoul_night
+Gugang International Hotel: gilded cafe / undercity seoul_night
+Seoul, two hundred years on: seoul_day machine_works ruins / seoul_night jongno
+The White Jade Gate: east_court moon_fortress
+Gwanghwamun and the Twilight Kingdom: gyeongju castle_court / castle_night vampire_city
+The Geum estate: gyeongju tea_road / gyeongju zodiac
+The Blue House: office gyeongju / office castle_night
+Reinhardt, the lower town: overgeared_city smithy / town_night
+Icheon Military Prison: prison war_camp
+Grishi: undercity ruins / undercity seoul_night
+World Tree Outskirts: elves forest_deep
+Reinhardt, two hundred years on: overgeared_city farm castle_court / town_night castle_night
+Vienna under the Baus: castle_ball castle_court / castle_night
 The world outside Korea: cafe seoul_day / seoul_night
 Small places of a day: cafe home / seoul_night cafe
 Pedro: temple village / temple town_night
@@ -492,33 +512,93 @@ export function pick(o) {
 
 // ------------------------------------------------------------------ playing
 const ROOM = 0.8;                                                                                                // headroom: the loudest drum still fits at full volume
-let ac = null, out = null, gain = null, on = true, vol = 0.5, now = null, wantK = '', want = null, hold = null, busy = 0, told = () => {}, idx = 0, timer = 0, base = '';
-let bare = LIGHT;                                                                                                 // the light edition: no pieces on the disk, so none is asked for
-let still = null, radio = false, deck = [], past = [];                                                           // still: { id, at } while paused; deck: the shuffled pieces the radio has not played yet
-const BUF = new Map();                                                                    // decoded pieces, the newest last; two at most, a phone has little room
+let ac = null, out = null, gain = null, on = true, vol = 0.5, now = null, wantK = '', want = null, hold = null, skipped = '', busy = 0, told = () => {}, idx = 0, timer = 0, base = '';
+let bare = LIGHT, looking = false;                                                                               // the light edition: no pieces on the disk, so none is asked for
+let still = null, radio = false, deck = [], past = [], pending = null, loading = '', err = '';                   // still: { id, at } while paused; deck: the shuffled pieces the radio has not played yet
+const BUF = new Map(), INFLIGHT = new Map();                                                                     // decoded pieces, the newest last; two at most, a phone has little room
+const urlOf = (rel) => (typeof base === 'function' ? base(rel) : `${base}${rel}`);
+function holdGain(param, t) {
+  if (typeof param.cancelAndHoldAtTime === 'function') { try { param.cancelAndHoldAtTime(t); return; } catch { /* fallback */ } }
+  const cur = param.value; param.cancelScheduledValues(t); param.setValueAtTime(cur, t);
+}
+function decode(raw) {
+  return new Promise((ok, no) => {
+    let settled = false;
+    const done = (v) => { if (!settled) { settled = true; ok(v); } }, fail = (e) => { if (!settled) { settled = true; no(e); } };
+    try { const p = ac.decodeAudioData(raw, done, fail); p?.then?.(done, fail); } catch (e) { fail(e); }
+  });
+}
 async function load(id) {
   if (BUF.has(id)) { const b = BUF.get(id); BUF.delete(id); BUF.set(id, b); return b; }
-  const r = await fetch(`${base}music/${id}.mp3`); if (!r.ok) throw new Error(`${id}: ${r.status}`);
-  const raw = await r.arrayBuffer(), b = await new Promise((ok, no) => { const p = ac.decodeAudioData(raw, ok, no); p?.then?.(ok, no); });
-  BUF.set(id, b); while (BUF.size > 2) BUF.delete(BUF.keys().next().value); return b;
+  if (INFLIGHT.has(id)) return INFLIGHT.get(id);
+  const job = (async () => {
+    const r = await fetch(urlOf(`music/${id}.mp3`), { credentials: 'same-origin' });
+    if (!r.ok) throw new Error(`${id}: ${r.status}`);
+    const ct = r.headers?.get?.('content-type') || '';
+    if (/text\/html|application\/json/i.test(ct)) throw new Error(`${id}: not audio`);
+    const raw = await r.arrayBuffer();
+    if (!ac || ac.state === 'closed') throw new Error('audio closed');
+    const b = await decode(raw);
+    BUF.set(id, b); while (BUF.size > 2) BUF.delete(BUF.keys().next().value);
+    return b;
+  })();
+  INFLIGHT.set(id, job);
+  try { return await job; } finally { if (INFLIGHT.get(id) === job) INFLIGHT.delete(id); }
 }
-function stop(p, len) { if (!p) return; const t = ac.currentTime; try { p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(p.g.gain.value, t); p.g.gain.linearRampToValueAtTime(0, t + len); p.s.stop(t + len + 0.05); } catch { /* already silent */ } p.s.onended = () => { try { p.g.disconnect(); } catch { /* gone */ } }; }
+function stop(p, len) {
+  if (!p) return;
+  p.s.onended = () => { try { p.g.disconnect(); } catch { /* gone */ } };
+  if (!ac || ac.state === 'closed') { try { p.s.stop(); p.g.disconnect(); } catch { /* gone */ } return; }
+  const t = ac.currentTime;
+  try {
+    if (len <= 0) { p.s.stop(t); p.g.disconnect(); }
+    else { holdGain(p.g.gain, t); p.g.gain.linearRampToValueAtTime(0, t + len); p.s.stop(t + len + 0.05); }
+  } catch { /* already silent */ }
+}
 const speed = (hot) => 1 + 0.055 * Math.max(0, Math.min(1, hot || 0));                                            // a boss near its end: a little faster and a little higher
 const span = (id) => TRACKS[id]?.[2] || 0;
 /** Where in the piece we are, in seconds. A looped piece runs from its loop point round again. */
 export function at() {
-  if (still) return still.at; if (!now || !ac) return 0; const [, a, z] = TRACKS[now.id], x = now.from + (ac.currentTime - now.at) * now.rate;
-  return now.once || x < z ? Math.max(0, Math.min(x, z)) : a + ((x - a) % (z - a));
+  if (still) return still.at; if (!now || !ac) return 0;
+  const a = now.loopStart ?? TRACKS[now.id]?.[1] ?? 0, z = now.loopEnd ?? TRACKS[now.id]?.[2] ?? 0;
+  if (z <= 0) return 0;
+  const x = now.from + Math.max(0, ac.currentTime - now.at) * now.rate;
+  return now.once || x < z || z <= a ? Math.max(0, Math.min(x, z)) : a + ((x - a) % (z - a));
 }
-function pace(hot) { if (!now || !ac) return; const r = speed(hot); if (r === now.rate) return; now.from = at(); now.at = ac.currentTime; now.rate = r; now.s.playbackRate.setTargetAtTime(r, ac.currentTime, 0.6); }
-async function start(id, { quick, hot, once, from = 0, tight } = {}) {
-  if (bare || !ac || !on || !TRACKS[id]) return; const me = ++busy; let b;
-  try { b = await load(id); } catch (e) { console.warn('[Overgeared Companion] music', e.message || e); if (radio && me === busy) { clearTimeout(timer); timer = setTimeout(() => spin(), 4000); } return; }
-  if (me !== busy || !on) return; const [, a, z] = TRACKS[id], t = ac.currentTime, s = ac.createBufferSource(), g = ac.createGain(), one = once || radio, fin = tight ? 0.05 : quick ? 0.12 : now ? 2.2 : from ? 0.3 : 1.2, old = now, rate = speed(radio ? 0 : hot); from = Math.max(0, Math.min(from, z - 0.5));
-  s.buffer = b; s.loop = !one; s.loopStart = a; s.loopEnd = Math.min(z, b.duration - 0.005); s.playbackRate.value = rate; s.connect(g); g.connect(gain); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + fin); s.start(t, from);
-  now = { id, s, g, at: t, from, rate, once: one }; still = null; stop(old, tight ? 0.08 : quick ? 0.9 : 2.4); told();
+function pace(hot) { if (!now || !ac || ac.state !== 'running') return; const r = speed(hot); if (r === now.rate) return; now.from = at(); now.at = ac.currentTime; now.rate = r; now.s.playbackRate.setTargetAtTime(r, ac.currentTime, 0.6); }
+function scheduleTimer(one, quick, a, z) {
+  clearTimeout(timer);
+  if (radio) timer = setTimeout(tail, 1000);
+  else if (!one) timer = setTimeout(turn, 1000 * (quick || want?.boss ? 1e6 : Math.max(170, Math.max(0, z - a) * 2))); // after a while the next piece for the same place
+}
+async function start(id, opts = {}) {
+  const { quick, hot, once, from = 0, tight, _tries = 0 } = opts;
+  if (bare || !ac || ac.state === 'closed' || !on || !TRACKS[id]) return;
+  if (ac.state !== 'running') { pending = { id, opts: { quick, hot, once, from, tight } }; told(); return; }
+  pending = null; err = ''; loading = id; const me = ++busy; told(); let b;
+  try { b = await load(id); } catch (e) {
+    console.warn('[Overgeared Companion] music', e.message || e);
+    if (me === busy) {
+      loading = ''; err = String(e?.message || e || 'Could not load');
+      if (radio) { clearTimeout(timer); timer = setTimeout(() => spin(), 4000); }
+      else if (!hold && want && want.L.length > 1 && _tries < want.L.length - 1) {
+        idx = (idx + 1) % want.L.length;
+        start(want.L[idx], { quick, hot, once, _tries: _tries + 1 });
+        return;
+      }
+      told();
+    }
+    return;
+  }
+  if (me !== busy || !on || !ac || ac.state === 'closed') return;
+  if (ac.state !== 'running') { loading = ''; pending = { id, opts: { quick, hot, once, from, tight } }; told(); return; }
+  const [, a, z] = TRACKS[id], dur = b.duration || z, loopEnd = Math.min(z, Math.max(0.5, dur - 0.005)), loopStart = a < loopEnd - 0.5 ? a : 0;
+  const t = ac.currentTime, s = ac.createBufferSource(), g = ac.createGain(), one = !!(once || radio), fin = tight ? 0.05 : quick ? 0.12 : now ? 2.2 : from ? 0.3 : 1.2, old = now, rate = speed(radio ? 0 : hot);
+  const startAt = Math.max(0, Math.min(from, Math.max(0, loopEnd - 0.5)));
+  s.buffer = b; s.loop = !one; s.loopStart = loopStart; s.loopEnd = loopEnd; s.playbackRate.value = rate; s.connect(g); g.connect(gain); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + fin); s.start(t, startAt);
+  now = { id, s, g, at: t, from: startAt, rate, once: one, loopStart, loopEnd }; loading = ''; err = ''; still = null; stop(old, tight ? 0.08 : quick ? 0.9 : 2.4); told();
   if (one) s.onended = () => { if (now?.s === s) { now = null; if (radio) spin(); else next(true); } };
-  clearTimeout(timer); if (radio) timer = setTimeout(tail, 1000); else if (!one) timer = setTimeout(turn, 1000 * (quick || want?.boss ? 1e6 : Math.max(170, (z - a) * 2)));    // after a while the next piece for the same place
+  scheduleTimer(one, quick, loopStart, loopEnd);
 }
 function turn() { if (!hold && !radio && !still && want && want.L.length > 1 && now && on && ac?.state === 'running' && !globalThis.document?.hidden) next(); else { clearTimeout(timer); timer = setTimeout(turn, 60000); } }
 function next(fresh) { if (!want) return; if (want.once) { want = { ...want, L: want.after || ['main'], once: false }; idx = 0; } else idx = fresh ? idx : (idx + 1) % want.L.length; start(want.L[idx]); }
@@ -526,38 +606,138 @@ function next(fresh) { if (!want) return; if (want.once) { want = { ...want, L: 
 // the radio: every piece once, in a new order each time, before any comes again
 function deal() { const L = Object.keys(TRACKS); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } const k = L.indexOf(now?.id ?? still?.id); if (k > 0) L.unshift(...L.splice(k, 1)); return L; }
 function spin() { if (!radio) return; if (!deck.length) deck = deal(); const id = deck.pop(); if (now || still) past.push(now?.id || still.id); if (past.length > 60) past.shift(); start(id, {}); }
-function tail() { if (!radio || still) return; clearTimeout(timer); if (now && ac.state === 'running' && span(now.id) - at() < 2.6) spin(); else timer = setTimeout(tail, 700); }
+function tail() { if (!radio || still) return; clearTimeout(timer); if (now && ac?.state === 'running' && (now.loopEnd ?? span(now.id)) - at() < 2.6) spin(); else timer = setTimeout(tail, 700); }
 /** Everything there is, shuffled, wherever you are. Off again: the scene chooses. */
-export function setRadio(v) { if (radio === !!v) return; radio = !!v; clearTimeout(timer); if (radio) { hold = null; deck = []; past = []; if (ac && on) spin(); } else { still = null; if (now) now.once = false; const id = now?.id; if (now && want?.L.includes(id)) { start(id, { from: at() }); } else go(); } told(); }
+export function setRadio(v) {
+  if (radio === !!v) return; radio = !!v; clearTimeout(timer); pending = null; err = '';
+  if (radio) { hold = null; skipped = ''; still = null; deck = []; past = []; if (ac && on && want !== null) spin(); }
+  else {
+    still = null;
+    if (!want) { busy++; loading = ''; if (now) { stop(now, 1.2); now = null; } }
+    else if (now && want.L.includes(now.id)) {
+      idx = want.L.indexOf(now.id);
+      if (at() >= (now.loopEnd ?? span(now.id)) - 0.15) start(now.id, { from: now.loopStart ?? 0, tight: true, hot: want.hot });
+      else { now.once = false; now.s.loop = true; now.s.onended = null; scheduleTimer(false, want.boss, now.loopStart ?? 0, now.loopEnd ?? span(now.id)); pace(want.hot); }
+    } else go();
+  }
+  told();
+}
 
-export function attach(context, node, url) { ac = context; out = node; base = url; gain = ac.createGain(); gain.gain.value = on ? vol * ROOM : 0; gain.connect(out); if (bare) look(); else if (radio) spin(); else if (want) go(); }
+export function attach(context, node, url) {
+  ac = context; out = node; base = url; gain = ac.createGain(); gain.gain.value = on ? vol * ROOM : 0; gain.connect(out);
+  if (bare) look();
+  else if (ac.state === 'running') resume();
+  else told();
+}
+/** Called when AudioContext transitions to running (after autoplay unlock or visibility resume). */
+export function resume() {
+  if (!ac || ac.state !== 'running') { told(); return; }
+  if (bare) { look(); return; }
+  if (!on || still) { told(); return; }
+  if (pending) { const p = pending; pending = null; start(p.id, p.opts); return; }
+  if (!now && !loading) { if (radio) { if (want !== null) spin(); } else if (hold || want) go(); }
+  told();
+}
+export function notify() { told(); }
 /** Light edition: has somebody put the music folder back? */
-async function look() { try { const r = await fetch(`${base}music/main.mp3`, { method: 'HEAD' }); if (!r.ok) return; bare = false; if (radio) spin(); else go(); told(); } catch { /* stays quiet */ } }
-function go() { if (!ac || !on || still) return; if (radio) { if (!now) spin(); return; } const id = hold || want?.L[idx % want.L.length]; if (id && now?.id !== id) start(id, { quick: want?.boss || /^battle|^boss/.test(id), hot: want?.hot, once: !hold && want?.once }); else if (now && !hold) pace(want?.hot); }
+async function look() {
+  if (looking || !base) return; looking = true;
+  try {
+    const r = await fetch(urlOf('music/main.mp3'), { method: 'HEAD', credentials: 'same-origin' });
+    if (!r.ok || /text\/html|application\/json/i.test(r.headers?.get?.('content-type') || '')) return;
+    bare = false; if (ac?.state === 'running') resume(); else told();
+  } catch { /* stays quiet */ } finally { looking = false; }
+}
+function go() {
+  if (!ac || ac.state === 'closed' || !on || still) return;
+  if (radio) { if (!now && want !== null) spin(); return; }
+  const id = hold || skipped || want?.L[idx % want.L.length];
+  if (id && now?.id !== id) start(id, { quick: want?.boss || /^battle|^boss/.test(id), hot: hold || skipped ? 0 : want?.hot, once: !hold && !skipped && want?.once });
+  else if (now && !hold && !skipped) pace(want?.hot);
+}
 /** The scene has moved. The same scene keeps its piece; a new one brings its own. */
 export function scene(o, seed = 0) {
-  if (o === null) { want = null; wantK = ''; if (radio) return; busy++; if (now) stop(now, 2); now = null; still = null; clearTimeout(timer); told(); return; }
-  const p = pick(o); if (p.k === wantK) { if (want && !want.once) want.hot = p.hot; if (!hold && !radio) pace(p.hot); return; }
-  wantK = p.k; if (p.once) p.after = pick({ ...o, won: false }).L; want = p; const same = p.L.indexOf(now?.id); idx = same >= 0 ? same : p.L.length > 1 && !p.boss ? Math.abs(seed) % p.L.length : 0; if (!hold && !radio) go(); told();
+  if (o === null) { want = null; wantK = ''; skipped = ''; pending = null; loading = ''; err = ''; busy++; if (now) stop(now, 1.5); now = null; still = null; clearTimeout(timer); told(); return; }
+  const wasNull = want === null;
+  const p = pick(o); if (p.k === wantK) { if (want && !want.once) want.hot = p.hot; if (!hold && !radio && !skipped) pace(p.hot); return; }
+  wantK = p.k; skipped = ''; if (p.once) p.after = pick({ ...o, won: false }).L; want = p; const same = p.L.indexOf(now?.id); idx = same >= 0 ? same : p.L.length > 1 && !p.boss ? Math.abs(seed) % p.L.length : 0;
+  if (radio) { if (wasNull && !now && !still && ac && on) spin(); }
+  else if (!hold) go();
+  told();
 }
 export function set(o) {
-  if ('on' in o) on = !!o.on; if ('vol' in o) vol = o.vol; if (gain) gain.gain.setTargetAtTime(on ? vol * ROOM : 0, ac.currentTime, 0.2);
-  if (!on) { busy++; if (now) { stop(now, 0.8); now = null; } still = null; clearTimeout(timer); BUF.clear(); told(); } else if (ac && !now) go();
+  if ('on' in o) on = !!o.on; if ('vol' in o) vol = o.vol;
+  if (gain && ac && ac.state !== 'closed') { const t = ac.currentTime; holdGain(gain.gain, t); gain.gain.setTargetAtTime(on ? vol * ROOM : 0, t, 0.2); }
+  if (!on) { busy++; pending = null; loading = ''; err = ''; if (now) { stop(now, 0.8); now = null; } still = null; clearTimeout(timer); BUF.clear(); told(); }
+  else if (ac && !now && !still) { err = ''; go(); }
 }
 /** Pause and go on. If the scene has changed meanwhile, it goes on with the piece that belongs there now. */
-export function pause(v = !still) {
-  if (v) { if (!now || still) return; still = { id: now.id, at: at() }; busy++; const old = now; now = null; stop(old, 0.15); clearTimeout(timer); told(); return; }
-  if (!still) { go(); return; } const p = still; still = null; if (radio || hold === p.id || (!hold && want?.L.includes(p.id))) { if (!hold && !radio) idx = want.L.indexOf(p.id); start(p.id, { from: p.at, hot: hold ? 0 : want?.hot, once: !hold && want?.once }); } else go(); told();
+export function pause(v = !still && !!(now || loading || pending)) {
+  if (v) {
+    if (still) return;
+    if (!now) { const id = loading || pending?.id; if (!id) return; still = { id, at: 0 }; pending = null; loading = ''; busy++; clearTimeout(timer); told(); return; }
+    still = { id: now.id, at: at() }; pending = null; loading = ''; busy++; const old = now; now = null; stop(old, 0.15); clearTimeout(timer); told(); return;
+  }
+  err = '';
+  if (!still) { go(); told(); return; }
+  const p = still; still = null;
+  if (radio || hold === p.id || skipped === p.id || (!hold && want?.L.includes(p.id))) {
+    if (!hold && !radio && !skipped) idx = want.L.indexOf(p.id);
+    start(p.id, { from: p.at, hot: hold || skipped ? 0 : want?.hot, once: !hold && !skipped && want?.once });
+  } else go();
+  told();
 }
 /** Jump to a second of the piece, forwards or back. */
-export function seek(x) { const id = now?.id || still?.id; if (!id) return; x = Math.max(0, Math.min(Number(x) || 0, span(id) - 1)); if (still) { still.at = x; told(); return; } start(id, { from: x, tight: true, hot: hold ? 0 : want?.hot, once: !hold && want?.once }); }
+export function seek(x) {
+  const id = now?.id || still?.id; if (!id) return;
+  const max = Math.max(0, (now?.loopEnd ?? span(id)) - 1);
+  x = Math.max(0, Math.min(Number(x) || 0, max));
+  if (still) { still.at = x; told(); return; }
+  start(id, { from: x, tight: true, hot: hold || skipped ? 0 : want?.hot, once: !hold && !skipped && want?.once });
+}
 /** Another piece for this place; if it has only one, one of the same kind. */
-export function skip() { still = null; if (radio) { spin(); return; } hold = null; if (!want) return; if (want.L.length > 1) next(); else { const id = now?.id || want.L[0], kin = Object.keys(TRACKS).filter((k) => k !== id && TRACKS[k][3] === TRACKS[id][3]); start(kin[Math.floor(Math.random() * kin.length)], {}); } }
+export function skip() {
+  still = null; pending = null; err = '';
+  if (radio) { spin(); return; }
+  hold = null;
+  if (want && want.L.length > 1) { skipped = ''; next(); return; }
+  const id = now?.id || want?.L[0] || 'main';
+  const kind = TRACKS[id]?.[3];
+  const pool = Object.keys(TRACKS).filter((k) => k !== id && (!kind || TRACKS[k][3] === kind));
+  const list = pool.length ? pool : Object.keys(TRACKS).filter((k) => k !== id);
+  if (!list.length) return;
+  const pickId = list[Math.floor(Math.random() * list.length)];
+  skipped = pickId;
+  start(pickId, {});
+}
 /** Back to the beginning; tapped again at the beginning, the piece before. */
-export function back() { if (at() > 3 || (!radio && !(want?.L.length > 1))) { seek(0); return; } if (radio) { const id = past.pop(); if (id) { if (now) deck.push(now.id); still = null; start(id, {}); } else seek(0); return; } still = null; hold = null; idx = (idx + want.L.length - 1) % want.L.length; start(want.L[idx]); }
+export function back() {
+  err = '';
+  if (at() > 3 || (!radio && !(want?.L.length > 1))) { seek(0); return; }
+  if (radio) { const id = past.pop(); if (id) { if (now) deck.push(now.id); still = null; start(id, {}); } else seek(0); return; }
+  still = null; hold = null; skipped = ''; idx = (idx + want.L.length - 1) % want.L.length; start(want.L[idx]);
+}
 /** One piece chosen by hand stays until it is let go. */
-export function play(id) { still = null; radio = false; hold = id && TRACKS[id] ? id : null; if (hold) start(hold, {}); else { idx = 0; if (now?.id !== want?.L[0]) go(); } told(); }
-export function duck() { if (!gain || !on) return; const t = ac.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(vol * ROOM * 0.45, t, 0.05); gain.gain.setTargetAtTime(vol * ROOM, t + 0.9, 0.5); }
+export function play(id) {
+  still = null; radio = false; skipped = ''; pending = null; err = '';
+  hold = id && TRACKS[id] ? id : null;
+  if (hold) start(hold, {});
+  else { idx = 0; if (now?.id !== want?.L[0]) go(); }
+  told();
+}
+export function duck() {
+  if (!gain || !on || !ac || ac.state !== 'running' || !now || still) return;
+  const t = ac.currentTime; holdGain(gain.gain, t); gain.gain.setTargetAtTime(vol * ROOM * 0.45, t, 0.05); gain.gain.setTargetAtTime(vol * ROOM, t + 0.9, 0.5);
+}
+export function dispose() {
+  busy++; clearTimeout(timer); timer = 0;
+  if (now) { stop(now, 0); now = null; }
+  try { gain?.disconnect(); } catch { /* gone */ }
+  ac = out = gain = still = pending = null; loading = ''; err = ''; skipped = ''; BUF.clear(); INFLIGHT.clear();
+}
 export const heard = (f) => { told = f; };
 export const title = (id) => TRACKS[id]?.[0] || '';
-export const state = () => { const id = now?.id || still?.id || ''; return { on, vol, bare, now: id, title: title(id), want: want?.L || [], scene: wantK, held: hold, paused: !!still, radio, at: at(), len: span(id), left: deck.length, rate: now?.rate || 1, buffers: BUF.size }; };
+export const state = () => {
+  const id = now?.id || still?.id || '';
+  return { on, vol, bare, now: id, title: title(id), want: want?.L || [], scene: wantK, held: hold, paused: !!still, radio, at: at(), len: span(id), left: deck.length, rate: now?.rate || 1, buffers: BUF.size, loading, loadingTitle: title(loading), error: err, awake: ac?.state === 'running' };
+};

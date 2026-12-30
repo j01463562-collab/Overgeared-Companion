@@ -15,7 +15,7 @@ const SIDES = ['n', 's', 'w', 'e', 'nw', 'ne', 'sw', 'se'];
 /** The edges and corners you pull. They lie on top of the panel and a little outside it, so a rounded corner can be caught too. */
 export function makeFrame(down, keys) {
   if (!document.getElementById('lw-win-style')) { const s = document.createElement('style'); s.id = 'lw-win-style'; s.textContent = STYLE; document.head.append(s); }
-  const frame = document.createElement('div'); frame.className = 'lw-frame';
+  const frame = document.createElement('div'); frame.className = 'lw-frame'; frame.dataset.ogFrame = '1';
   for (const s of SIDES) {
     const g = document.createElement('div'); g.className = `lw-grip ${s}`; g.dataset.grip = s;
     if (s === 'se') { g.tabIndex = 0; g.title = 'Drag to resize'; g.setAttribute('role', 'separator'); g.setAttribute('aria-label', 'Resize. Use the arrow keys.'); }
@@ -31,7 +31,10 @@ export function makeFrame(down, keys) {
     Object.assign(frame.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: getComputedStyle(box).zIndex });
   }
   const ends = ['transitionend', 'animationend']; // a panel that slides in ends up elsewhere without changing its size
-  return { around(b) { if (b !== box) { eye?.disconnect(); for (const n of ends) { box?.removeEventListener(n, sync); b?.addEventListener(n, sync); } box = b; if (b) eye?.observe(b); } sync(); } };
+  return {
+    around(b) { if (b !== box) { eye?.disconnect(); for (const n of ends) { box?.removeEventListener(n, sync); b?.addEventListener(n, sync); } box = b; if (b) eye?.observe(b); } sync(); },
+    destroy() { eye?.disconnect(); for (const n of ends) box?.removeEventListener(n, sync); box = null; frame.remove(); },
+  };
 }
 const fit = (v, lo, hi) => Math.max(lo, Math.min(Math.max(lo, hi), v));
 
@@ -107,5 +110,5 @@ export function makeWindow({ host, el, drag, get, set, min = [260, 180], small =
     set({ x: r.left, y: r.top, w: fit(r.width + step[0], min[0], innerWidth - r.left), h: fit(r.height + step[1], min[1], innerHeight - r.top) }, true); place();
   }
   host.addEventListener('pointerdown', down);
-  return { place };
+  return { place, destroy() { host.removeEventListener('pointerdown', down); frame.destroy(); } };
 }

@@ -1,10 +1,41 @@
-# Overgeared Companion 5.10
+# Overgeared Companion 6.1
 
 The game panel for the **Overgeared Living World** card, in SillyTavern and in Lumiverse. It reads the WORLD STATE and COMBAT panels the card writes, shows your hero and the world around them, and quietly tells the story what day it is, who's in the room, what the sky's doing and who has a reason to write to you. It never calls a model, needs no key and works offline. All pictures and maps are in this folder.
 
 You don't have to do anything. Install it once, press one button, play.
 
-The companion counts its own versions. It only gets a new number when something in it changes, so it needn't match the number of the card. This one belongs with card 6.3 and still reads chats from older cards.
+The companion counts its own versions. It only gets a new number when something in it changes, so it needn't match the number of the card. This one belongs with card 7.2 and still reads chats from older cards.
+
+## New in 6.1.0
+Made from a friend's version of the panel: the good parts came in, the heavy ones stayed out.
+- **People everywhere.** Named faces cross your path a bit more often, and a place is never empty only because none of them is in: the crowd in the market and the knights in the castle are there all the same. Alone in a cave you're still alone.
+- **Achievements notice themselves.** Plain milestones are seen by the panel, with a small pop-up and one short line to the story, once. 132 in all, with a filter for earned and not yet. The switch is under Settings, Rules.
+- **Pause means pause.** It also works while a piece is still loading, it quiets rain and tavern noise with the music, and nothing starts again until you press play.
+- **A tidier panel.** News and your phone have their own tab, the skills have a window with their level and effect, settings are sorted into World, Modes, Display, Rules and Build. The card's play modes can be tapped there.
+- Headers and skill lines with odd punctuation are read more reliably. The twenty places of the sequel have music of their own.
+
+## New in 6.0.0
+- **The spin-off and the sequel.** Twelve new arcs: 51 (worlds without Grid, from the spin-off) and 52 to 62 (Korea two hundred years later, from the sequel). 39 more events in the calendar and the Satisfy Record, 74 more people, 20 more places. They show up when your story gets there; before that the panel says nothing about them. The new people have letters instead of pictures for now.
+- **The edition for Tavo is rebuilt.** The old one kept your settings and your build in places that a page inside an app may not have, listened for the wrong signal and handed the story only part of what it had to say. A friend made a working port of version 5.10; it showed how Tavo really behaves, and this edition does it the same way: files for settings and builds, every signal passed on, every note handed over, small faces above the replies, and the pages of the world itself when a chat hasn't got the card's lorebook. A build from the old edition is taken over, if Tavo still has it. Use one Overgeared Companion at a time.
+- Clothes, weapons and faces of the new people follow the arcs, like everybody's.
+
+## New in 5.21.0
+- **Satisfy tells you what happened without you.** On the day a great event of the story ends, a Satisfy Record appears under the reply, wherever you are and whatever you're doing: what happened, who really did it, and what the world knows of it. Only you see it. Nobody in the story does.
+- **It stays in the chat**, so it's remembered. When somebody or something from an old record comes up again and the chat has grown too long to reach back, the companion reminds the story with one short line. It does the same for what happened before the day your story began.
+- **Your changes count.** If somebody the event needs is dead in your story, if you hold Grid's class, if you were there yourself, the companion doesn't print the version from the books. It asks the story to write what really came of it.
+- **It costs next to nothing.** No extra call to a model, one line an event, 122 events in twenty-nine years. The names in a new line don't wake their lorebook pages.
+- A line you delete stays deleted. The switch is under Settings: "Satisfy tells you what happened without you".
+
+## New in 5.20.0
+The best parts of a friend's version, made smaller and lighter. The number jumps to 5.20 because theirs is called 5.19.
+- **Sharper maps** of Satisfy, Korea, Seoul and the Earth, with clouds over what you don't know. A map opens whole, with Jeju on it. Phones get the lighter map by themselves; the ⚡ button switches.
+- **Leaderboard** with a podium, your own card and the next milestone. **Calendar** with the arcs as a timeline and the feasts of the year on their own page.
+- **Books and People** are simpler: a side menu, pictures, one search.
+- **Stat buttons**: +1, +5, +10 or any number. Special stats like Persistence have their own place.
+- **Luck can't be bought with points any more.** It grows by deeds, titles and gear, as in the novel. Points already spent on it stay.
+- **Titles.** You wear one, and the story knows what it does. Change it in the Bag tab.
+- **Quests with a hidden plan.** When you take one on, the story lays out two to five steps for itself. You only see where you are, never what's coming.
+- A skill with a comma in its name is one skill again. Spells say plainly what they do. 15 more monsters from the novel. Windows open at a size that fits and remember yours.
 
 ## New in 5.10.0
 - **Satisfy goes on without you, and your phone tells you.** While your character is logged out, whatever the whole world saw comes as a notification on the day it happens. The Life tab keeps the list. The arcs move with the clock on the wall outside: if the story forgets to move Satisfy's date, the companion reminds it. Write "I don't log in for a month" and the story gets the new date, the new arc and the headlines in the same turn. Nothing secret is ever sent.
@@ -74,7 +105,7 @@ On a phone the panel waits behind that round button, top right, so the story has
 - **Sky, seasons, sound.** Weather that the story knows about too, a background for the place you're in, and the music that belongs to it.
 - **Your sheet.** Level, bars, stats, skills, quests, bag, money on both sides of the capsule, titles.
 - **Your points.** A new level pays its points once, and the companion spends them for you by your class: new skills first, then stats, and it saves up when an ultimate is about to open. See "Points" below if you'd rather do it yourself.
-- **Luck.** The rating of the next loot or craft is rolled in the background from LUK and DEX.
+- **Luck.** The rating of the next loot or craft is rolled in the background from LUK and DEX. No point ever goes into LUK.
 
 ## The music
 
@@ -111,7 +142,7 @@ Gear menu, "This world": NPCs, letters, news, quests, story, danger, levels, rom
 - **World.** Date, how far the arc has gone, news, what towns think of you, the job board, your world rank, things of yours that are out there and who has them.
 - **Bonds.** Everybody you've dealt with. ◆ is friendship, -100 to 100. ♥ is romance, 0 to 100, and appears only once a grown person's heart has moved. A marriage with an NPC has its own box with ring, mood and month.
 - **Skills.** You only ever see the trees you own: 86 classes with 1,088 skills, skills of your blood, skills you made up. One point a level, an ultimate costs three. If you write in the story that a skill works, it wakes up here too.
-- **Quests.** A list of everything you've taken on: main, side, hidden, class and guild quests, with a clock on those that run out. Tap one for the whole page: who gave it, what to do, how far you are, the reward, the penalty, the time left by the story's own calendar. An offer waits at the top with Accept and Decline. Done, failed or out of time, it leaves the list and rests under "Finished".
+- **Quests.** A list of everything you've taken on, and the step you're at: main, side, hidden, class and guild quests, with a clock on those that run out. Tap one for the whole page: who gave it, what to do, how far you are, the reward, the penalty, the time left by the story's own calendar. An offer waits at the top with Accept and Decline. Done, failed or out of time, it leaves the list and rests under "Finished".
 - **Stats, Bag, Guild.** The guild has its own tree with 25 skills.
 - **Yours.** Home, shop, land with its five needles, mounts, pets. Each gets a page the moment you own one.
 - **Maps** of Satisfy, Korea and Seoul, and a globe of the whole Earth. They start nearly empty and fill as you travel or hear of places. 370 places with pictures.
@@ -134,7 +165,7 @@ Short notes per reply, together about 250 to 800 tokens. Nothing is added in cha
 - The build is saved inside the chat and follows its branches. It isn't a story save. For that, type `SAVE GAME` in the chat. Nothing is saved behind your back.
 - Changing the opening before you play starts a fresh build.
 - For 152 people the picture is official art or fan art of that person, by arc; where an arc has none you see the nearest one, an older one first, and the page says so. The others wear look-alike anime art by other artists. The page names the artist.
-- Drawn figures are gone. Only the maps and the guild crests are ours. The world map is our own drawing: the books give directions and neighbours, never a full map.
+- Drawn figures are gone. Only the maps and the guild crests are drawn. The world map is an own drawing: the books give directions and neighbours, never a full map.
 - Please keep the picture folder to yourself and don't repost it. Every artist and source is in CREDITS.md.
 - The music makes the folder big, about 165 MB. It plays from the folder, never from the internet.
 - iPhone and iPad: sound starts with your first tap and comes back after a call. The music should play with the silent switch on too. We could only test that with a stand-in for Safari, not on a real iPhone.

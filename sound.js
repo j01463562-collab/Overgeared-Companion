@@ -2,9 +2,21 @@
 // Browsers only allow sound after the first click or key, so it wakes with that. The music is in music.js; it shares this file's audio.
 // Three things with a switch and a volume each: the music, the effects (signals) and the ambience (rain, taverns, wind).
 import * as Music from './music.js';
-let ac = null, all = null, out = null, air = null, NOISE = null, want = {}, BEDS = {};
-const SW = { all: true, mus: true, fx: true, amb: true }, VOL = { mus: 0.5, fx: 0.35, amb: 0.3 }, live = (k) => SW.all && SW[k], HERE = new URL('.', import.meta.url).href;
+let ac = null, all = null, out = null, air = null, NOISE = null, want = {}, BEDS = {}, suspendTimer = 0, visHandler = null;
+const FADING = new Set();
+const SW = { all: true, mus: true, fx: true, amb: true }, VOL = { mus: 0.5, fx: 0.35, amb: 0.3 }, live = (k) => SW.all && SW[k];
+let HERE = new URL('.', import.meta.url).href;
 const rnd = (a, b) => a + Math.random() * (b - a);
+function ramp(param, value, tc, t = ac.currentTime) {
+  if (typeof param.cancelAndHoldAtTime === 'function') { try { param.cancelAndHoldAtTime(t); } catch { const cur = param.value; param.cancelScheduledValues(t); param.setValueAtTime(cur, t); } }
+  else { const cur = param.value; param.cancelScheduledValues(t); param.setValueAtTime(cur, t); }
+  param.setTargetAtTime(value, t, tc);
+}
+function stopBedNodes(b) {
+  b.dead = true; clearTimeout(b.t);
+  for (const n of b.n || []) for (const s of n.s || []) { try { s.stop(); } catch { /* already silent */ } }
+  try { b.g.disconnect(); } catch { /* gone */ }
+}
 
 function noise() {
   if (NOISE) return NOISE; const n = ac.sampleRate * 4, mk = (f) => { const b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); f(d); const k = Math.floor(ac.sampleRate * 0.05); for (let i = 0; i < k; i++) d[n - k + i] = d[n - k + i] * (1 - i / k) + d[i] * (i / k); return b; };
@@ -17,9 +29,9 @@ function noise() {
 function hiss(to, type, filters, gain) { const s = ac.createBufferSource(); s.buffer = noise()[type]; s.loop = true; let n = s; for (const [t, f, q] of filters) { const x = ac.createBiquadFilter(); x.type = t; x.frequency.value = f; if (q) x.Q.value = q; n.connect(x); n = x; } const g = ac.createGain(); g.gain.value = gain; n.connect(g); g.connect(to); s.start(0, rnd(0, 3)); return { s: [s], g, f: n }; }
 function lfo(param, hz, depth) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = hz; g.gain.value = depth; o.connect(g); g.connect(param); o.start(); return o; }
 /** Something that happens now and then for as long as the bed plays. */
-function now_and_then(bed, a, b, f) { const go = () => { if (bed.dead) return; if (ac.state === 'running' && !document.hidden) f(bed.g); bed.t = setTimeout(go, rnd(a, b) * 1000); }; bed.t = setTimeout(go, rnd(0.2, b) * 1000); }
-function ping(to, f0, f1, len, gain, type = 'sine', at = 0) { const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.02, len / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + 0.05); }
-function puff(to, freq, q, len, gain, at = 0) { const t = ac.currentTime + at, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise().pink; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + len * 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + len); s.connect(f); f.connect(g); g.connect(to); s.start(t, rnd(0, 3)); s.stop(t + len + 0.05); }
+function now_and_then(bed, a, b, f) { const go = () => { if (bed.dead || !ac || ac.state === 'closed') return; if (ac.state === 'running' && !globalThis.document?.hidden) f(bed.g); bed.t = setTimeout(go, rnd(a, b) * 1000); }; bed.t = setTimeout(go, rnd(0.2, b) * 1000); }
+function ping(to, f0, f1, len, gain, type = 'sine', at = 0) { if (!ac || ac.state === 'closed') return; const peak = Math.max(0.0001, gain), t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(Math.max(1, f0), t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + Math.min(0.02, len / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g); g.connect(to); o.start(t); o.stop(t + len + 0.05); }
+function puff(to, freq, q, len, gain, at = 0) { if (!ac || ac.state === 'closed') return; const peak = Math.max(0.0001, gain), t = ac.currentTime + at, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise().pink; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + len * 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + len); s.connect(f); f.connect(g); g.connect(to); s.start(t, rnd(0, 3)); s.stop(t + len + 0.05); }
 
 const MAKE = {
   rain: (g) => [hiss(g, 'pink', [['highpass', 700], ['lowpass', 7500]], 0.5)],
@@ -47,34 +59,61 @@ export function mix({ ground, roof, sky, hour, fight, spot } = {}) {
 }
 function apply() {
   if (!ac || ac.state !== 'running') return; const t = ac.currentTime;
-  for (const [k, v] of Object.entries(live('amb') ? want : {})) {
-    let b = BEDS[k]; if (!b) { const g = ac.createGain(); g.gain.value = 0; g.connect(air); b = BEDS[k] = { g, dead: false }; b.n = MAKE[k](g, b); }
-    b.g.gain.cancelScheduledValues(t); b.g.gain.setTargetAtTime(v, t, 1.4);
+  for (const [k, v] of Object.entries(live('amb') && !hushed ? want : {})) {
+    let b = BEDS[k]; if (!b) { const g = ac.createGain(); g.gain.value = 0; g.connect(air); b = BEDS[k] = { g, dead: false, v: -1 }; b.n = MAKE[k](g, b); }
+    if (b.v !== v) { b.v = v; ramp(b.g.gain, v, 1.4, t); }
   }
-  for (const [k, b] of Object.entries(BEDS)) if (!live('amb') || !want[k]) { delete BEDS[k]; b.dead = true; clearTimeout(b.t); b.g.gain.cancelScheduledValues(t); b.g.gain.setTargetAtTime(0, t, 0.7); setTimeout(() => { for (const n of b.n) for (const s of n.s) { try { s.stop(); } catch { /* already silent */ } } b.g.disconnect(); }, 4200); }
+  for (const [k, b] of Object.entries(BEDS)) if (!live('amb') || hushed || !want[k]) {
+    delete BEDS[k]; b.dead = true; clearTimeout(b.t); ramp(b.g.gain, 0, 0.7, t);
+    const rec = { b, t: 0 };
+    rec.t = setTimeout(() => { FADING.delete(rec); stopBedNodes(b); }, 4200);
+    FADING.add(rec);
+  }
 }
 let last = null;
+/** Optional host URL resolver override (e.g. Lumiverse L.assets.url). */
+export function configure({ url } = {}) { if (url) HERE = url; }
 /** Where the player is: the ambience around them, and the piece of music that belongs to it. */
 export function scene(o, music, seed) { last = o; want = mix(o); apply(); Music.scene(music === undefined ? null : music, seed); }
 /** { all, mus, fx, amb } are switches, { vmus, vfx, vamb } are volumes. */
+/** Pause stands for everything that goes on by itself: the piece and the sounds of the place. A chime still rings. */
+let hushed = false;
+export function hush(v) { if (hushed === !!v) return; hushed = !!v; apply(); }
 export function set(o) {
   for (const k of ['all', 'mus', 'fx', 'amb']) if (k in o) SW[k] = !!o[k]; for (const k of ['mus', 'fx', 'amb']) if (`v${k}` in o) VOL[k] = o[`v${k}`];
-  if (last) want = mix(last); Music.set({ on: live('mus'), vol: VOL.mus }); if (!ac) return; session(); const t = ac.currentTime; out.gain.setTargetAtTime(live('fx') ? VOL.fx : 0, t, 0.15); air.gain.setTargetAtTime(live('amb') ? VOL.amb : 0, t, 0.15); apply();
+  if (last) want = mix(last); Music.set({ on: live('mus'), vol: VOL.mus }); if (!ac || ac.state === 'closed') return;
+  clearTimeout(suspendTimer); suspendTimer = 0; session(); const t = ac.currentTime;
+  ramp(out.gain, live('fx') ? VOL.fx : 0, 0.15, t); ramp(air.gain, live('amb') ? VOL.amb : 0, 0.15, t); apply();
+  if (!any() && ac.state === 'running') suspendTimer = setTimeout(() => { suspendTimer = 0; if (!any() && ac?.state === 'running') ac.suspend()?.catch?.(() => {}); }, 1200);
 }
 const any = () => live('mus') || live('fx') || live('amb');
 /** On an iPhone the silent switch would mute the music too. As a player of music it stays audible; with effects alone it keeps to the switch and lets other apps play on. */
 const session = () => { try { const a = globalThis.navigator?.audioSession, t = live('mus') ? 'playback' : 'ambient'; if (a && a.type !== t) a.type = t; } catch { /* only Safari knows this */ } };
 let nudged = false;
+function onRunning() {
+  if (!ac || ac.state !== 'running') return;
+  nudged = true; apply(); Music.resume();
+}
 /** Called with the first click or key: only then may a page make a sound. */
 export function wake() {
   if (!any()) return; const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C) return;
-  if (!ac) {
-    ac = new C(); const bus = (v) => { const g = ac.createGain(); g.gain.value = v; return g; }, c = ac.createDynamicsCompressor(); all = bus(1); all.connect(ac.destination); c.connect(all);
-    out = bus(live('fx') ? VOL.fx : 0); air = bus(live('amb') ? VOL.amb : 0); out.connect(c); air.connect(c); Music.attach(ac, all, HERE);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) ac.suspend()?.catch?.(() => {}); else if (any()) ac.resume()?.then(apply, () => {}); });
+  clearTimeout(suspendTimer); suspendTimer = 0;
+  if (!ac || ac.state === 'closed') {
+    ac = new C(); nudged = false;
+    const bus = (v) => { const g = ac.createGain(); g.gain.value = v; return g; }, c = ac.createDynamicsCompressor();
+    all = bus(1); all.connect(ac.destination); c.connect(all);
+    out = bus(live('fx') ? VOL.fx : 0); air = bus(live('amb') ? VOL.amb : 0); out.connect(c); air.connect(c);
+    ac.addEventListener?.('statechange', () => { if (ac?.state === 'running') onRunning(); else Music.notify?.(); });
+    Music.attach(ac, all, HERE);
+    if (!visHandler && globalThis.document) {
+      visHandler = () => { if (!ac || ac.state === 'closed') return; if (document.hidden) ac.suspend()?.catch?.(() => {}); else if (any()) ac.resume()?.then(onRunning, () => {}); };
+      document.addEventListener('visibilitychange', visHandler);
+    }
   }
-  session(); if (ac.state === 'running') { apply(); return; }                 // an iPhone also says 'interrupted', after a call or another app
-  ac.resume()?.then(apply, () => {}); if (!nudged) { nudged = true; try { const n = ac.createBufferSource(); n.buffer = ac.createBuffer(1, 1, 22050); n.connect(ac.destination); n.start(0); } catch { /* not needed here */ } }
+  session();
+  if (ac.state === 'running') { if (!nudged) onRunning(); return; }               // an iPhone also says 'interrupted', after a call or another app
+  ac.resume()?.then(onRunning, () => {});
+  if (!nudged) { try { const n = ac.createBufferSource(); n.buffer = ac.createBuffer(1, 1, 22050); n.connect(ac.destination); n.start(0); } catch { /* not needed here */ } }
 }
 const tune = (L, type, gain, gap, len) => L.forEach((f, i) => { ping(out, f, f, len, gain, type, i * gap); ping(out, f * 2, f * 2, len * 0.7, gain * 0.25, 'sine', i * gap); });
 const CUES = {
@@ -83,5 +122,15 @@ const CUES = {
   found: () => tune([392, 587, 880], 'sine', 0.36, 0.17, 1.1), death: () => { ping(out, 220, 52, 1.9, 0.8, 'triangle'); puff(out, 120, 0.7, 1.6, 1); }, world: () => { for (const [m, g] of [[1, 0.5], [2.01, 0.22], [2.76, 0.16], [5.4, 0.05]]) ping(out, 130 * m, 130 * m * 0.995, 2.6 / Math.sqrt(m), g); },
 };
 export function cue(k) { if (live('fx') && ac?.state === 'running' && CUES[k]) { Music.duck(); CUES[k](); } }
+export function dispose() {
+  clearTimeout(suspendTimer); suspendTimer = 0;
+  if (visHandler && globalThis.document) { document.removeEventListener('visibilitychange', visHandler); visHandler = null; }
+  for (const [k, b] of Object.entries(BEDS)) { delete BEDS[k]; stopBedNodes(b); }
+  for (const rec of FADING) { clearTimeout(rec.t); stopBedNodes(rec.b); }
+  FADING.clear();
+  Music.dispose();
+  const ctx = ac; ac = all = out = air = NOISE = null; nudged = false;
+  try { ctx?.close?.()?.catch?.(() => {}); } catch { /* gone */ }
+}
 export const names = () => ({ beds: Object.keys(MAKE), cues: Object.keys(CUES) });
 export const state = () => ({ ...SW, vol: { ...VOL }, music: Music.state(), awake: ac?.state === 'running', want: { ...want }, playing: Object.keys(BEDS) });

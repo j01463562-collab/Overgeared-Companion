@@ -61,14 +61,34 @@ export function readEntry(q) {
 /** How far along, 0 to 1, if the progress has numbers. */
 export function share(p) { let m = String(p).match(/(\d+)\s*(?:\/|of)\s*(\d+)/i); if (m && Number(m[2])) return Math.min(1, Number(m[1]) / Number(m[2])); m = String(p).match(/(\d+(?:\.\d+)?)\s*%/); return m ? Math.min(1, Number(m[1]) / 100) : null; }
 
+// ---------------------------------------------------------------- questlines: the plan behind a quest, written once when it's taken on
+const MAXSTEPS = 12, tidy = (s, n) => { const t = String(s ?? '').replace(/\*\*|__/g, '').replace(/\s+/g, ' ').replace(/^[\s;,·"“]+|[\s;,·.]+$/g, '').trim(); return /^(?:none|nothing|n\/a|unknown|\.{2,}|[-–—…]*)$/i.test(t) ? '' : t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, '')}…` : t; };
+/** "1. Find the bellows; 2. Ask Khan": numbers count only in their order, so a "7. of May" in step one doesn't cut it. */
+function stepsOf(s) {
+  const t = String(s ?? ''), cut = []; for (const m of t.matchAll(/(?:^|[\s;,])\(?(\d{1,2})[.)]\s+/g)) if (Number(m[1]) === cut.length + 1) cut.push([m.index, m.index + m[0].length]);
+  const L = cut.length ? cut.map(([, a], i) => t.slice(a, cut[i + 1]?.[0])) : t.split(/\s*(?:;|\n|→|->|=>)\s*/); return L.map((x) => tidy(x, 120)).filter(Boolean).slice(0, MAXSTEPS);
+}
+/** The hidden lines of a reply: [OG-QUESTLINE: name | steps: 1. …; 2. … | secret: … | reward: …] and [OG-STEP: name | 2]. */
+export function readPlans(text) {
+  const o = [];
+  for (const m of String(text ?? '').matchAll(/\[OG-(QUESTLINE|STEP)\s*:\s*([^\]]+)\]/gi)) {
+    const P = m[2].split('|').map((x) => x.trim()), title = tidy(P[0].replace(/["“”]/g, ''), 90); if (!title) continue;
+    if (/^step$/i.test(m[1])) { const n = Number((String(P[1]).match(/\d+/) || [])[0]); if (n) o.push({ title, step: n }); continue; }
+    const f = {}, loose = ['steps', 'secret', 'reward'];
+    for (const x of P.slice(1)) { const q = x.match(/^[*_ ]*(steps?|secrets?|truth|rewards?)[*_ ]*:([\s\S]*)$/i), k = q ? (/^st/i.test(q[1]) ? 'steps' : /^r/i.test(q[1]) ? 'reward' : 'secret') : loose.find((y) => !(y in f)); if (k) f[k] = q ? q[2] : x; }
+    const steps = stepsOf(f.steps); if (steps.length) o.push({ title, steps, secret: tidy(f.secret, 200), reward: tidy(f.reward, 120) });
+  }
+  return o;
+}
+
 /** Walks the chat. open: running quests; offered: windows without an answer; past: the rest, newest first; clock: now. */
 export function questLog(chat, upto = (chat?.length || 0) - 1) {
   const L = []; let c = null, reply = 0;
-  const find = (t, live = true) => [...L].reverse().find((q) => (!live || q.state === 'open' || q.state === 'offered') && sameQuest(q.title, t)), start = (q) => { if (q.state !== 'open') { q.state = 'open'; q.from = c?.at ?? null; q.day = c?.day ?? null; q.missed = 0; if (q.limit && q.due == null) limit(q, q.limit); } };
+  const find = (t, live = true) => [...L].reverse().find((q) => (!live || q.state === 'open' || q.state === 'offered') && sameQuest(q.title, t)), start = (q) => { if (q.state !== 'open') { q.state = 'open'; q.from = c?.at ?? null; q.day = c?.day ?? null; q.missed = 0; q.began = reply; if (q.limit && q.due == null) limit(q, q.limit); } };
   const limit = (q, text) => { const n = minutesOf(text, c); q.due = n == null ? null : (c?.at ?? 0) + n; q.whole = n; }, end = (q, s, i) => { q.state = s; q.end = i; q.endDay = c?.day ?? null; };
   const add = (o, i) => { const q = { rank: '', title: '', kind: '', text: '', by: '', aim: '', reward: '', fail: '', limit: '', progress: '', state: 'offered', i, due: null, whole: null, from: null, day: c?.day ?? null, place: '', missed: 0, end: null, seen: reply, ...o }; L.push(q); return q; };
   for (let i = 0; i <= upto && i < (chat?.length || 0); i++) {
-    const m = chat[i]; if (!m || m.is_system) continue; const text = String(m.mes ?? ''); if (!text.trim() || /^\s*\[OG CATALOG PAGE\]/.test(text)) continue;
+    const m = chat[i]; if (!m || m.is_system) continue; const raw = String(m.mes ?? ''), text = m.is_user ? raw : K.openText(raw); if (!text.trim() || /^\s*\[OG CATALOG PAGE\]/.test(text)) continue;
     if (m.is_user) {
       for (const x of text.matchAll(/\bI (accept|take on|take|decline|refuse|give up|abandon|drop) (?:on )?the quest\s*["“]([^"”\n]+)["”]/gi)) { const yes = /^(?:accept|take)/i.test(x[1]), q = find(x[2]) || (yes ? add({ title: x[2].trim() }, i) : null); if (!q) continue; if (/^(?:accept|take)/i.test(x[1])) start(q); else end(q, q.state === 'open' ? 'left' : 'declined', i); }
       if (/^\s*(?:\*?\W?)?(?:I(?:'ll| will)? )?(?:accept|take it|decline|refuse)\b[^\n]{0,24}$/i.test(text)) { const w = L.filter((q) => q.state === 'offered'); if (w.length === 1) { if (/accept|take it/i.test(text)) start(w[0]); else end(w[0], 'declined', i); } }
@@ -98,12 +118,17 @@ export function questLog(chat, upto = (chat?.length || 0) - 1) {
       }
       for (const q of L) if (q.state === 'open' && !now.includes(q) && q.i < i && ++q.missed >= 2) end(q, 'off', i);      // twice missing from the header: it's settled, whatever the window said
     }
+    for (const p of readPlans(raw)) {                           // the hidden plan goes to its quest; under another name, to the only one it can mean
+      const run = L.filter((q) => q.state === 'open' && !!q.plan === !p.steps); let q = find(p.title) || (run.length === 1 ? run[0] : null);
+      if (!q && p.steps && !find(p.title, false)) start(q = add({ title: p.title }, i)); if (!q) continue;
+      if (p.steps) { q.plan = { steps: p.steps, secret: p.secret, reward: p.reward }; q.step = Math.min(q.step || 1, p.steps.length); } else if (q.plan) q.step = Math.min(Math.max(1, p.step), q.plan.steps.length);
+    }
     for (const q of L) { if (q.state === 'open' && q.due != null && c && c.at >= q.due) end(q, 'expired', i); if (q.state === 'offered' && reply - q.seen >= GONE) end(q, 'faded', i); }
     for (const [q, s, note] of done) { end(q, s, i); if (note) q.note = note; }                                         // cleared in the last minute is cleared
   }
   const past = L.filter((q) => q.end != null && q.state !== 'open' && q.state !== 'offered').sort((a, b) => b.end - a.end);
   for (const q of L) q.left = q.due == null || !c ? null : Math.max(0, q.due - c.at);
-  return { open: L.filter((q) => q.state === 'open').sort((a, b) => (a.left ?? 1e12) - (b.left ?? 1e12)), offered: L.filter((q) => q.state === 'offered'), past, clock: c, last: upto };
+  return { open: L.filter((q) => q.state === 'open').sort((a, b) => (a.left ?? 1e12) - (b.left ?? 1e12)), offered: L.filter((q) => q.state === 'offered'), past, clock: c, last: upto, reply };
 }
 export const keyOf = (q) => bare(q.title);
 /** What the story writer should still know: the terms of quests whose window has long scrolled away, the time left, and which quest has just run out. */
@@ -112,4 +137,11 @@ export function questPrompt(log, chat) {
   const run = log.open.map((q) => { const far = q.i < n - 8 && (q.aim || q.text), t = q.left == null ? '' : `${span(q.left)} left`; return far || t ? `${q.rank ? `[${q.rank}] ` : ''}${q.title}${far ? `: ${end(cut(q.aim || q.text, 170))}${q.by ? `, for ${end(cut(q.by, 40))}` : ''}${q.reward ? `; reward ${end(cut(q.reward, 90))}` : ''}${q.fail ? `; failure ${end(cut(q.fail, 70))}` : ''}` : ''}${t ? ` (${t})` : ''}` : ''; }).filter(Boolean).slice(0, 6);
   const out = log.past.filter((q) => q.state === 'expired' && q.end >= n - 2).slice(0, 2);
   return `${run.length ? `[OG-QUESTS, kept by the companion, silent: ${run.join(' · ')}. Keep them in the Quests line until one is cleared, failed or given up.]` : ''}${out.length ? `${run.length ? '\n' : ''}[OG-QUESTS: time is up for ${out.map((q) => `"${q.title}"${q.fail ? ` (failure: ${end(cut(q.fail, 90))})` : ''}`).join(' and ')}. Take it off the Quests line, print [Quest failed: name] once and let the consequence come.]` : ''}`;
+}
+/** The plans of the running quests, and a request for one that has just been taken on. Finished quests cost nothing: they only stay in the list. */
+export function planPrompt(log) {
+  const new1 = (a, b) => (b.began ?? 0) - (a.began ?? 0), run = log.open.filter((q) => q.plan).sort(new1).slice(0, 3), ask = log.open.filter((q) => !q.plan && q.began != null && log.reply - q.began < 3).sort(new1).slice(0, 2), o = [];
+  if (run.length) o.push(`[OG-PLANS, silent: ${run.map((q) => { const { steps: s, secret, reward } = q.plan, n = q.step; return `"${q.title}" ${n}/${s.length}: ${s[n - 1]}${s[n] ? `, then ${s[n]}` : ''}${secret ? `; secret: ${secret}` : ''}${n === s.length && reward ? `; reward: ${reward}` : ''}`; }).join(' · ')}. Show it only through clues, never name plan, secret or count; another way is fine. Step done: end with the line [OG-STEP: quest name | next number]. Last one done: [Quest cleared: quest name].]`);
+  if (ask.length) o.push(`[OG-PLAN-NEW, silent: ${ask.map((q) => `"${q.title}"`).join(' and ')} ${ask.length > 1 ? 'were' : 'was'} just taken on. End this reply with one plain line${ask.length > 1 ? ' for each' : ''}: [OG-QUESTLINE: quest name | steps: 1. …; 2. … | secret: … | reward: …]. Two to five steps of a few words each, an errand one step and "secret: none", true to its window and the lorebook. Not really taken on: leave it out.]`);
+  return o.join('\n');
 }

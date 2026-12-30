@@ -7,7 +7,7 @@ Unofficial, free fan work for private use. *Overgeared* was written by Park Saen
 - **Key visuals:** Anime Corner and Anime Trending.
 - **Fan art of Overgeared's own people:** the fan art pages of wuxiaworld.com, artists below.
 - **Look-alike art:** pictures by other artists of other characters, chosen because they look like people nobody has drawn. The artists have nothing to do with this project and haven't endorsed it. Each one is named below, with a link to where the picture comes from.
-- **Maps** of Satisfy, Korea and Seoul and the guild crests: drawn for this extension.
+- **Maps** of Satisfy, Korea, Seoul and the Earth: from a friend's version of this extension, made smaller here. The guild crests: drawn for this extension.
 - **Facts:** the novel first, then the wiki, then the anime. Text is in our own words.
 
 **Please don't repost, sell or upload these pictures anywhere.** They belong to the people below. If you like one, follow its link and tell the artist. If you own a picture and want it gone, delete the file; the extension then shows a letter instead.
